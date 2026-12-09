@@ -1750,9 +1750,9 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
     m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/); if(m){ var a=+m[1], b=+m[2], yy=+m[3]; if(yy<100) yy+=2000; var d=dmy?a:b, mo=dmy?b:a; if(mo>12){ var tmp=d; d=mo; mo=tmp; } return yy+'-'+pad(mo)+'-'+pad(d); }
     var dt=new Date(v); if(!isNaN(dt)) return dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate()); return ''; }
   function importCSV(api){ api.pickFile('.csv,text/csv,.tsv,.txt',function(text){ var st=api.state; var rows=api.parseCSV(text); if(rows.length<2){ api.toast(api.t('No rows found in that file')); return; }
-      var hi=0; for(var k=0;k<Math.min(rows.length,8);k++){ if(rows[k].some(function(c){return /date/i.test(c);})){ hi=k; break; } }
+      var hi=0; for(var k=0;k<Math.min(rows.length,8);k++){ if(rows[k].some(function(c){return /(date|created at)/i.test(c);})){ hi=k; break; } }
       var h=rows[hi].map(function(x){return String(x).trim().toLowerCase();}); var idx={};
-      var R={date:/date/,desc:/(desc|narrative|details|payee|merchant|item|title|product|name|memo|reference|transaction|particulars)/,amt:/^(amount|value|amt|sum|total|order total|sale price|price)/,out:/(debit|withdraw|paid out|money out|^out)/,inn:/(credit|deposit|paid in|money in|^in$)/,fees:/fee/,qty:/(qty|quantity)/,cust:/(buyer|customer|full name|ship name)/};
+      var R={date:/(date|created at|paid at)/,desc:/(desc|narrative|details|payee|merchant|item|title|product|name|memo|reference|transaction|particulars)/,amt:/^(amount|gross|value|amt|sum|total|order total|order value|sale price|price)/,out:/(debit|withdraw|paid out|money out|^out)/,inn:/(credit|deposit|paid in|money in|^in$)/,fees:/fee/,qty:/(qty|quantity)/,cust:/(buyer|customer|full name|ship name)/};
       h.forEach(function(x,i){ Object.keys(R).forEach(function(k2){ if(idx[k2]==null&&R[k2].test(x)) idx[k2]=i; }); });
       if(idx.date==null||(idx.amt==null&&idx.out==null&&idx.inn==null)){ api.toast(api.t('Could not find Date and Amount columns in that file')); return; }
       var body=rows.slice(hi+1); var dmy=['£','€','R','A$','NZ$','₹'].indexOf(st.setup.currency)>-1;
