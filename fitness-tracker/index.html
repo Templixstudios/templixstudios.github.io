@@ -2016,7 +2016,7 @@ window.TEMPLATES.fitness = {
       seed:[],
       summary:[
         {label:'Workouts', value:{agg:'count',where:{field:'done',eq:true}}},
-        {label:'Minutes', value:{agg:'sum',field:'mins'}},
+        {label:'Minutes', value:{agg:'sum',field:'mins',fmt:'num'}},
         {label:'This week', value:{agg:'fn',fn:'thisWeek'}}
       ]
     },
