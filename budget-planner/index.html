@@ -2371,14 +2371,22 @@ window.__CONFIG__=window.TEMPLATES.budget;
   function fxRowIn(){ if(!fxOK()) return; var trs=contentEl.querySelectorAll('tbody tr'); var tr=trs[trs.length-1]; if(!tr) return; tr.classList.add('fx-new'); try{ tr.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} var f=tr.querySelector('input[type=text],input:not([type])'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} setTimeout(function(){ tr.classList.remove('fx-new'); },600); }
 
   /* Header/print ornament. Wedding uses the leaf sprig; CONFIG.ornament = 'coins' (money) or 'chart' (business) swaps it. */
-  function pxOrn(cls,kind){ var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"'+(kind==='chart'?' stroke-width="2.4"':' opacity=".55"')+'/>';
+  function pxOrn(cls,kind){ var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"'+(kind==='chart'?' stroke-width="2.4"':(kind==='plane'?' stroke-dasharray="2 7" stroke-width="2.4" opacity=".6"':' opacity=".55"'))+'/>';
     for(var i=1;i<9;i++){ var q=i/9.5, x=20+180*q+Math.sin(q*3)*-8, y=205-187*q-Math.sin(q*3.1)*18, sz=15-i*.8;
-      if(kind==='coins'){ var off=(i%2?1:-1)*sz*1.25; var cx=x+off*.7, cy=y+off*.7;
+      if(kind==='check'){ var bx=sz*1.15, ox2=x+(i%2?1:-1)*sz*1.3, oy2=y+(i%2?1:-1)*sz*1.3;
+        out+='<rect x="'+(ox2-bx/2).toFixed(1)+'" y="'+(oy2-bx/2).toFixed(1)+'" width="'+bx.toFixed(1)+'" height="'+bx.toFixed(1)+'" rx="'+(bx*.28).toFixed(1)+'" fill="'+(i%3?'currentColor':'var(--surface,#fff)')+'" stroke="currentColor" stroke-width="2.2"/>'
+          +(i%3?'<path d="M'+(ox2-bx*.26).toFixed(1)+' '+oy2.toFixed(1)+'l'+(bx*.18).toFixed(1)+' '+(bx*.2).toFixed(1)+'l'+(bx*.34).toFixed(1)+' '+(-bx*.38).toFixed(1)+'" fill="none" stroke="var(--surface,#fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':''); }
+      else if(kind==='star'){ var r1=sz*.95, r2=r1*.38, sx=x+(i%2?1:-1)*sz*1.25, sy=y+(i%2?1:-1)*sz*1.25, d='';
+        for(var j=0;j<8;j++){ var a=Math.PI/4*j-Math.PI/2, rr=j%2?r2:r1; d+=(j?'L':'M')+(sx+Math.cos(a)*rr).toFixed(1)+' '+(sy+Math.sin(a)*rr).toFixed(1); }
+        out+='<path d="'+d+'Z" fill="currentColor"'+(i%3?'':' opacity=".55"')+'/>'; }
+      else if(kind==='plane'){ if(i<8) out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i%2?3.2:2.2)+'" fill="currentColor" opacity="'+(0.35+i*0.07).toFixed(2)+'"/>'; }
+      else if(kind==='coins'){ var off=(i%2?1:-1)*sz*1.25; var cx=x+off*.7, cy=y+off*.7;
         out+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+sz.toFixed(1)+'" fill="currentColor"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(sz*.62).toFixed(1)+'" fill="none" stroke="var(--surface,#fff)" stroke-width="1.3" opacity=".75"/>'; }
       else { if(i%2){ out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(sz*.62).toFixed(1)+'" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="3"/>'; }
         else { var k=sz*1.25, ox=x+sz*1.7, oy=y+sz*1.7; out+='<path d="M'+ox.toFixed(1)+' '+(oy-k).toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+(ox+k).toFixed(1)+' '+oy.toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+ox.toFixed(1)+' '+(oy+k).toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+(ox-k).toFixed(1)+' '+oy.toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+ox.toFixed(1)+' '+(oy-k).toFixed(1)+'Z" fill="currentColor"/>'; } } }
+    if(kind==='plane') return out+'<path d="M200 18l-26 9 9 4 3 10 4-8 8 5z" fill="currentColor" transform="rotate(8 190 28)"/></svg>';
     return out+'<circle cx="200" cy="18" r="'+(kind==='coins'?6:5)+'" fill="currentColor"/></svg>'; }
-  function pxSprig(cls){ if(CONFIG && (CONFIG.ornament==='coins'||CONFIG.ornament==='chart')) return pxOrn(cls,CONFIG.ornament); var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+  function pxSprig(cls){ if(CONFIG && CONFIG.ornament && CONFIG.ornament!=='sprig') return pxOrn(cls,CONFIG.ornament); var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
     for(var i=1;i<10;i++){ var q=i/10.5, x=20+180*q+Math.sin(q*3)*-8, y=205-187*q-Math.sin(q*3.1)*18, ang=-48+(i%2?62:-62), sz=15-i*.7;
       out+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+sz.toFixed(1)+'" ry="'+(sz*.42).toFixed(1)+'" transform="rotate('+ang+' '+x.toFixed(1)+' '+y.toFixed(1)+') translate('+(sz*.9).toFixed(1)+' 0)" fill="currentColor"/>'; }
     return out+'<circle cx="200" cy="18" r="4" fill="currentColor"/></svg>'; }
@@ -3150,7 +3158,7 @@ window.__CONFIG__=window.TEMPLATES.budget;
     var el=document.getElementById('printSheet'); if(!el){ el=document.createElement('div'); el.id='printSheet'; document.body.appendChild(el); }
     el.className='pd pd-'+id;
     el.innerHTML='<div class="pd-bar"><button class="pd-btn" data-pd-print>'+esc(t('Print or save as PDF'))+'</button><button class="pd-btn ghost" data-pd-close>'+esc(t('Close'))+'</button></div><div class="pd-page">'+d.build()+'</div>';
-    try{ el.querySelectorAll('.pd-head,.pd-card-in').forEach(function(x){ x.insertAdjacentHTML('afterbegin','<span class="pd-art" aria-hidden="true">'+pxSprig('pd-sprig a')+pxSprig('pd-sprig b')+'</span>'); }); el.querySelectorAll('.pd-head').forEach(function(x){ x.insertAdjacentHTML('beforeend','<div class="pd-orn" aria-hidden="true"><i></i><span>\u2665</span><i></i></div>'); }); }catch(e){}
+    try{ el.querySelectorAll('.pd-head,.pd-card-in').forEach(function(x){ x.insertAdjacentHTML('afterbegin','<span class="pd-art" aria-hidden="true">'+pxSprig('pd-sprig a')+pxSprig('pd-sprig b')+'</span>'); }); el.querySelectorAll('.pd-head').forEach(function(x){ x.insertAdjacentHTML('beforeend','<div class="pd-orn" aria-hidden="true"><i></i><span>'+(CONFIG&&CONFIG.ornament&&CONFIG.ornament!=='sprig'?'\u2726':'\u2665')+'</span><i></i></div>'); }); }catch(e){}
     document.body.classList.add('pd-on'); el.scrollTop=0;
     el.querySelector('[data-pd-close]').onclick=function(){ document.body.classList.remove('pd-on'); el.innerHTML=''; };
     el.querySelector('[data-pd-print]').onclick=function(){ window.print(); };

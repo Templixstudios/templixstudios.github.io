@@ -1958,12 +1958,12 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
     function pname(a){ return String(a.state.setup.p1||'').trim()||a.t('Your projects'); }
     function head(title,sub){ var a=A(); return '<header class="pd-head"><div class="pd-eyebrow">'+a.esc(a.t(title))+'</div><h1>'+a.esc(pname(a))+'</h1><div class="pd-meta">'+a.esc(sub||'')+'</div></header>'; }
     function box(a,txt){ return '<span class="pt-pbox">'+(txt?'✓':'')+'</span>'; }
-    function plist(a,list,showProj){ if(!list.length) return '<p class="pd-empty">'+a.esc(a.t('Nothing here.'))+'</p>'; return '<ul class="pt-plist">'+list.map(function(r){ return '<li>'+box(a,r.status==='Done')+'<span><b>'+a.esc(r.task)+'</b>'+(showProj&&r.project?' · '+a.esc(r.project):'')+(r.due?' · '+a.esc(a.fmtDate(r.due)):'')+(r.priority==='High'?' · <i>'+a.esc(a.t('High'))+'</i>':'')+'</span></li>'; }).join('')+'</ul>'; }
+    function plist(a,list,showProj,noDate){ if(!list.length) return '<p class="pd-empty">'+a.esc(a.t('Nothing here.'))+'</p>'; return '<ul class="pt-plist">'+list.map(function(r){ return '<li>'+box(a,r.status==='Done')+'<span><b>'+a.esc(r.task)+'</b>'+(showProj&&r.project?' · '+a.esc(r.project):'')+(r.due&&!noDate?' · '+a.esc(a.fmtDate(r.due)):'')+(r.priority==='High'?' · <i>'+a.esc(a.t('High'))+'</i>':'')+'</span></li>'; }).join('')+'</ul>'; }
     return [
       {id:'day',name:'Today & this week',what:'Your focus list, anything overdue, and every task due this week, day by day, with tick boxes. Pin it by your desk.',
         build:function(){ var a=A(), st=a.state, td=todayISO(), ws=weekStart(st); var foc=tasks(st).filter(function(r){ return r.focus&&r.status!=='Done'; }).sort(byUrgency); var late=open(st).filter(function(r){ return r.due&&r.due<td; }).sort(byUrgency);
           var out=head('Today & this week',a.fmtDate(td))+'<h2>'+a.esc(a.t('Today’s focus'))+'</h2>'+plist(a,foc,true)+'<h2>'+a.esc(a.t('Overdue'))+'</h2>'+plist(a,late,true)+'<h2>'+a.esc(a.t('This week'))+'</h2><div class="pt-pweek">';
-          for(var i=0;i<7;i++){ var iso=addD(ws,i); var l=tasks(st).filter(function(r){ return r.due===iso; }); out+='<div class="pt-pday"><h3>'+a.esc(wdName(a,iso,'long'))+' <em>'+dOf(iso).getDate()+'</em></h3>'+(l.length?plist(a,l,true):'<p class="pd-empty">–</p>')+'</div>'; }
+          for(var i=0;i<7;i++){ var iso=addD(ws,i); var l=tasks(st).filter(function(r){ return r.due===iso; }); out+='<div class="pt-pday"><h3>'+a.esc(wdName(a,iso,'long'))+' <em>'+dOf(iso).getDate()+'</em></h3>'+(l.length?plist(a,l,true,true):'<p class="pd-empty">–</p>')+'</div>'; }
           return out+'</div><h2>'+a.esc(a.t('Notes'))+'</h2><div class="pt-plines"></div>'; }},
       {id:'board',name:'Board snapshot',what:'Your To do, Doing, Waiting and Done columns on one landscape-friendly page. Good for a team catch-up.',
         build:function(){ var a=A(), st=a.state, cut=addD(todayISO(),-14);
@@ -3341,7 +3341,7 @@ window.__CONFIG__=window.TEMPLATES.projects;
     var el=document.getElementById('printSheet'); if(!el){ el=document.createElement('div'); el.id='printSheet'; document.body.appendChild(el); }
     el.className='pd pd-'+id;
     el.innerHTML='<div class="pd-bar"><button class="pd-btn" data-pd-print>'+esc(t('Print or save as PDF'))+'</button><button class="pd-btn ghost" data-pd-close>'+esc(t('Close'))+'</button></div><div class="pd-page">'+d.build()+'</div>';
-    try{ el.querySelectorAll('.pd-head,.pd-card-in').forEach(function(x){ x.insertAdjacentHTML('afterbegin','<span class="pd-art" aria-hidden="true">'+pxSprig('pd-sprig a')+pxSprig('pd-sprig b')+'</span>'); }); el.querySelectorAll('.pd-head').forEach(function(x){ x.insertAdjacentHTML('beforeend','<div class="pd-orn" aria-hidden="true"><i></i><span>\u2665</span><i></i></div>'); }); }catch(e){}
+    try{ el.querySelectorAll('.pd-head,.pd-card-in').forEach(function(x){ x.insertAdjacentHTML('afterbegin','<span class="pd-art" aria-hidden="true">'+pxSprig('pd-sprig a')+pxSprig('pd-sprig b')+'</span>'); }); el.querySelectorAll('.pd-head').forEach(function(x){ x.insertAdjacentHTML('beforeend','<div class="pd-orn" aria-hidden="true"><i></i><span>'+(CONFIG&&CONFIG.ornament&&CONFIG.ornament!=='sprig'?'\u2726':'\u2665')+'</span><i></i></div>'); }); }catch(e){}
     document.body.classList.add('pd-on'); el.scrollTop=0;
     el.querySelector('[data-pd-close]').onclick=function(){ document.body.classList.remove('pd-on'); el.innerHTML=''; };
     el.querySelector('[data-pd-print]').onclick=function(){ window.print(); };
