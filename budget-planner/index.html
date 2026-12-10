@@ -1807,6 +1807,7 @@ window.TEMPLATES = window.TEMPLATES || {};
 window.TEMPLATES.budget = {
   noTrend:true,
   setupPhoto:false,
+  ornament:'coins',
   ownerFallback:'Your budget',
   shareSlug:'budget',
   shareTitle:'Our budget',
@@ -2369,7 +2370,15 @@ window.__CONFIG__=window.TEMPLATES.budget;
   }
   function fxRowIn(){ if(!fxOK()) return; var trs=contentEl.querySelectorAll('tbody tr'); var tr=trs[trs.length-1]; if(!tr) return; tr.classList.add('fx-new'); try{ tr.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} var f=tr.querySelector('input[type=text],input:not([type])'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} setTimeout(function(){ tr.classList.remove('fx-new'); },600); }
 
-  function pxSprig(cls){ var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+  /* Header/print ornament. Wedding uses the leaf sprig; CONFIG.ornament = 'coins' (money) or 'chart' (business) swaps it. */
+  function pxOrn(cls,kind){ var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"'+(kind==='chart'?' stroke-width="2.4"':' opacity=".55"')+'/>';
+    for(var i=1;i<9;i++){ var q=i/9.5, x=20+180*q+Math.sin(q*3)*-8, y=205-187*q-Math.sin(q*3.1)*18, sz=15-i*.8;
+      if(kind==='coins'){ var off=(i%2?1:-1)*sz*1.25; var cx=x+off*.7, cy=y+off*.7;
+        out+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+sz.toFixed(1)+'" fill="currentColor"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(sz*.62).toFixed(1)+'" fill="none" stroke="var(--surface,#fff)" stroke-width="1.3" opacity=".75"/>'; }
+      else { if(i%2){ out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(sz*.62).toFixed(1)+'" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="3"/>'; }
+        else { var k=sz*1.25, ox=x+sz*1.7, oy=y+sz*1.7; out+='<path d="M'+ox.toFixed(1)+' '+(oy-k).toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+(ox+k).toFixed(1)+' '+oy.toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+ox.toFixed(1)+' '+(oy+k).toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+(ox-k).toFixed(1)+' '+oy.toFixed(1)+'Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+ox.toFixed(1)+' '+(oy-k).toFixed(1)+'Z" fill="currentColor"/>'; } } }
+    return out+'<circle cx="200" cy="18" r="'+(kind==='coins'?6:5)+'" fill="currentColor"/></svg>'; }
+  function pxSprig(cls){ if(CONFIG && (CONFIG.ornament==='coins'||CONFIG.ornament==='chart')) return pxOrn(cls,CONFIG.ornament); var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
     for(var i=1;i<10;i++){ var q=i/10.5, x=20+180*q+Math.sin(q*3)*-8, y=205-187*q-Math.sin(q*3.1)*18, ang=-48+(i%2?62:-62), sz=15-i*.7;
       out+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+sz.toFixed(1)+'" ry="'+(sz*.42).toFixed(1)+'" transform="rotate('+ang+' '+x.toFixed(1)+' '+y.toFixed(1)+') translate('+(sz*.9).toFixed(1)+' 0)" fill="currentColor"/>'; }
     return out+'<circle cx="200" cy="18" r="4" fill="currentColor"/></svg>'; }
@@ -3057,7 +3066,18 @@ window.__CONFIG__=window.TEMPLATES.budget;
     {id:'terracotta',name:'Terracotta',sw:['#c97b57','#8a4a2f','#f8f2ee'],light:{bg:'#f8f2ee',surface:'#fffcfa',ink:'#3b2a22',muted:'#8c7468',primary:'#8a4a2f',accent:'#c97b57',line:'#eedfd6'},dark:{bg:'#1b1512',surface:'#241c18',ink:'#f2e7e1',muted:'#ab968b',primary:'#e9b597',accent:'#d68c69',line:'#3a2d26',onAccent:'#1b1512'}},
     {id:'lavender',name:'Lavender',sw:['#a08cc0','#5e4a7a','#f5f3f8'],light:{bg:'#f5f3f8',surface:'#fefdff',ink:'#352d40',muted:'#81778d',primary:'#5e4a7a',accent:'#a08cc0',line:'#e6e0ee'},dark:{bg:'#18151d',surface:'#201c27',ink:'#ece7f2',muted:'#a297ae',primary:'#cdbde3',accent:'#b19dd1',line:'#322b3c',onAccent:'#18151d'}},
     {id:'gold',name:'Gold',sw:['#c2a265','#8a6a2f','#fbf9f5'],light:{bg:'#fbf9f5',surface:'#ffffff',ink:'#2b2419',muted:'#7a6e5c',primary:'#8a6a2f',accent:'#c2a265',line:'#ece5d8'},dark:{bg:'#15120d',surface:'#1d1a14',ink:'#f3ede2',muted:'#a89d8a',primary:'#e2c88f',accent:'#c9a868',line:'#322c22',onAccent:'#15120d'}},
-    {id:'blacktie',name:'Black Tie',sw:['#b08d57','#1f1f1f','#f4f3f1'],light:{bg:'#f4f3f1',surface:'#ffffff',ink:'#1c1c1c',muted:'#6e6a64',primary:'#1f1f1f',accent:'#b08d57',line:'#e4e1dc'},dark:{bg:'#121212',surface:'#1b1b1b',ink:'#f1eee9',muted:'#a39d94',primary:'#e6d3b1',accent:'#c4a26c',line:'#2e2c29',onAccent:'#121212'}}
+    {id:'blacktie',name:'Black Tie',sw:['#b08d57','#1f1f1f','#f4f3f1'],light:{bg:'#f4f3f1',surface:'#ffffff',ink:'#1c1c1c',muted:'#6e6a64',primary:'#1f1f1f',accent:'#b08d57',line:'#e4e1dc'},dark:{bg:'#121212',surface:'#1b1b1b',ink:'#f1eee9',muted:'#a39d94',primary:'#e6d3b1',accent:'#c4a26c',line:'#2e2c29',onAccent:'#121212'}},
+    {id:'eveningrose',name:'Evening Rose',sw:['#b87a8a','#5c3249','#f6f0f1'],light:{bg:'#f6f0f1',surface:'#fffcfc',ink:'#34222b',muted:'#85707a',primary:'#5c3249',accent:'#b87a8a',line:'#eadcdf'},dark:{bg:'#1a1317',surface:'#231a1f',ink:'#f1e6ea',muted:'#a8939c',primary:'#e0b8c6',accent:'#c98d9d',line:'#3a2a31',onAccent:'#1a1317'}},
+    {id:'quietluxury',name:'Quiet Luxury',sw:['#c4a184','#d9b2a9','#6b4a3a'],light:{bg:'#f8f4ef',surface:'#fffdfa',ink:'#33261f',muted:'#84756b',primary:'#6b4a3a',accent:'#c4a184',line:'#ece3da'},dark:{bg:'#19140f',surface:'#221b16',ink:'#f3ebe3',muted:'#a99a8e',primary:'#e6cbb0',accent:'#cfae90',line:'#362c24',onAccent:'#19140f'}},
+    {id:'pastelgarden',name:'Pastel Garden',sw:['#c0727e','#56685a','#f8f2f1'],light:{bg:'#f8f2f1',surface:'#fffdfc',ink:'#2f2a2a',muted:'#7d7373',primary:'#56685a',accent:'#c0727e',line:'#ecdfdd'},dark:{bg:'#171616',surface:'#201e1e',ink:'#efe8e7',muted:'#a29a99',primary:'#b9cbbb',accent:'#d48a95',line:'#353030',onAccent:'#171616'}},
+    {id:'irisgarden',name:'Iris Garden',sw:['#9d8bc4','#4f6352','#f4f5f1'],light:{bg:'#f4f5f1',surface:'#fdfefc',ink:'#2e2d36',muted:'#78778a',primary:'#4f6352',accent:'#9d8bc4',line:'#e3e4de'},dark:{bg:'#16161b',surface:'#1e1e25',ink:'#ecebf2',muted:'#9f9daf',primary:'#bfd0bf',accent:'#b0a0d6',line:'#2e2d38',onAccent:'#16161b'}},
+    {id:'olivegrove',name:'Olive Grove',sw:['#8c9456','#3f5233','#f5f4ec'],light:{bg:'#f5f4ec',surface:'#fefdf8',ink:'#2c2e22',muted:'#76786a',primary:'#3f5233',accent:'#8c9456',line:'#e5e3d6'},dark:{bg:'#14160f',surface:'#1c1f16',ink:'#eceee2',muted:'#9da08e',primary:'#c4cf9f',accent:'#a3ac68',line:'#2d3124',onAccent:'#14160f'}},
+    {id:'coastal',name:'Coastal Morning',sw:['#74b3a8','#3c6478','#f6f3ec'],light:{bg:'#f6f3ec',surface:'#fffdf9',ink:'#263238',muted:'#6f7c80',primary:'#3c6478',accent:'#74b3a8',line:'#e8e2d6'},dark:{bg:'#12171a',surface:'#192024',ink:'#e7eef0',muted:'#93a3a8',primary:'#a9cbe0',accent:'#82c2b6',line:'#283237',onAccent:'#12171a'}},
+    {id:'harborhaze',name:'Harbor Haze',sw:['#8a97a3','#b3a89b','#48525c'],light:{bg:'#f4f3f1',surface:'#fefefd',ink:'#272b30',muted:'#74777b',primary:'#48525c',accent:'#8a97a3',line:'#e3e1dd'},dark:{bg:'#141618',surface:'#1c1f22',ink:'#eceef0',muted:'#9a9fa5',primary:'#c5ced8',accent:'#9eabb8',line:'#2d3135',onAccent:'#141618'}},
+    {id:'moonlight',name:'Moonlight',sw:['#8190d6','#23305e','#f3f4f9'],light:{bg:'#f3f4f9',surface:'#fdfdff',ink:'#1f2438',muted:'#6f7590',primary:'#23305e',accent:'#8190d6',line:'#e1e4ef'},dark:{bg:'#10131f',surface:'#171b2b',ink:'#e8eaf6',muted:'#969cb8',primary:'#b9c3f0',accent:'#93a1e6',line:'#262c42',onAccent:'#10131f'}},
+    {id:'truffle',name:'Chocolate Truffle',sw:['#c08a55','#4a2f22','#f8f3ec'],light:{bg:'#f8f3ec',surface:'#fffcf8',ink:'#2f221b',muted:'#85766b',primary:'#4a2f22',accent:'#c08a55',line:'#ece2d6'},dark:{bg:'#17110d',surface:'#201813',ink:'#f3e9df',muted:'#ab9b8d',primary:'#e8c49e',accent:'#cc9763',line:'#372a21',onAccent:'#17110d'}},
+    {id:'winterberry',name:'Winter Berry',sw:['#a8344a','#2f4a3c','#f3f6f7'],light:{bg:'#f3f6f7',surface:'#fdfefe',ink:'#232a2c',muted:'#6e7779',primary:'#2f4a3c',accent:'#a8344a',line:'#dfe6e8'},dark:{bg:'#121617',surface:'#1a1f20',ink:'#e8eeef',muted:'#97a1a3',primary:'#a9c9b6',accent:'#d06478',line:'#2a3133',onAccent:'#121617'}},
+    {id:'inkwash',name:'Ink Wash',sw:['#6f747b','#2a2b2e','#f7f5ef'],light:{bg:'#f7f5ef',surface:'#fffefa',ink:'#1e1f21',muted:'#6d6c68',primary:'#2a2b2e',accent:'#6f747b',line:'#e6e3db'},dark:{bg:'#131313',surface:'#1b1b1c',ink:'#efede6',muted:'#a09e98',primary:'#e4e1d8',accent:'#a3a8ae',line:'#2d2d2e',onAccent:'#131313'}}
   ];
   function presetById(id){ for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].id===id) return PRESETS[i]; return null; }
   function themeCardsHTML(){ var cur=appearance.theme||'blush';
@@ -3194,7 +3214,7 @@ window.__CONFIG__=window.TEMPLATES.budget;
   /* ---------- 5. CSV import / export ---------- */
   function csvCell(v){ v=v==null?'':String(v); return /[",\n\r;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
   function exportCSV(s){ var cols=(s.cols||[]); var lines=[cols.map(function(c){return csvCell(tt(c.h));}).join(',')];
-    (state.data[s.id]||[]).forEach(function(r){ if(rowEmpty(s,r)) return; lines.push(cols.map(function(c){ var v=c.type==='calc'?calcCell(c,r):r[c.k]; if(c.type==='check') v=v?t('Yes'):''; else if(c.type==='select') v=tt(v); return csvCell(v); }).join(',')); });
+    (state.data[s.id]||[]).forEach(function(r){ if(rowEmpty(s,r)) return; lines.push(cols.map(function(c){ var v=c.type==='calc'?(window.PX_FMT&&window.PX_FMT[c.fmt]?fmtVal(calcCell(c,r),c.fmt):calcCell(c,r)):r[c.k]; if(c.type==='check') v=v?t('Yes'):''; else if(c.type==='select') v=tt(v); return csvCell(v); }).join(',')); });
     downloadBlob(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}), slug(tt(s.label))+'.csv'); toast(t('Exported')+' '+tt(s.label)); }
   function parseCSV(text){ text=String(text).replace(/^﻿/,''); var first=text.split(/\r?\n/)[0]||''; var d=(first.split('\t').length>first.split(',').length)?'\t':(first.split(';').length>first.split(',').length?';':',');
     var rows=[],row=[],cell='',q=false; for(var i=0;i<text.length;i++){ var ch=text[i];
