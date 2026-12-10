@@ -2032,7 +2032,7 @@ window.TEMPLATES.meal = {
       summary:[
         {label:'Jobs', value:{agg:'count'}},
         {label:'Done', value:{agg:'count',where:{field:'done',eq:true}}},
-        {label:'Minutes', value:{agg:'sum',field:'mins'}}
+        {label:'Minutes', value:{agg:'sum',field:'mins',fmt:'num'}}
       ]
     },
     { id:'spend', label:'Food Spend', addLabel:'shop', defaultSort:{key:'date',dir:-1}, icon:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
