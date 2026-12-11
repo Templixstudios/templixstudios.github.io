@@ -1,0 +1,28 @@
+{
+  "name": "Cleaning & Home Planner",
+  "short_name": "Cleaning",
+  "description": "A sparkle house that shows how fresh every room is, today's reset, a family chore rota with points, a 30-day declutter and home upkeep.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
