@@ -2043,6 +2043,7 @@ window.__CONFIG__=window.TEMPLATES.cleaning;
 })();
 
 </script>
+<script>window.__CONFIG__&&(window.__CONFIG__.defaultTheme='coastal');</script>
 <script>
 
 /* ============================================================
@@ -2183,7 +2184,7 @@ window.__CONFIG__=window.TEMPLATES.cleaning;
 
   /* ---------- theme / appearance ---------- */
   var APP_KEY = KEY+'-appearance';
-  var appearance = (function(){ if(PREVIEW){ var a=window.__ACCENT__?{accent:window.__ACCENT__}:{}; if(Q.get('theme')) a.theme=Q.get('theme'); return a; } try{ return JSON.parse(localStorage.getItem(APP_KEY))||{}; }catch(e){ return {}; } })();
+  var appearance = (function(){ if(PREVIEW){ var a=window.__ACCENT__?{accent:window.__ACCENT__}:{}; if(Q.get('theme')) a.theme=Q.get('theme'); return a; } try{ return JSON.parse(localStorage.getItem(APP_KEY))||{}; }catch(e){ return {}; } })(); if(!appearance.theme&&!appearance.accent&&CONFIG.defaultTheme) appearance.theme=CONFIG.defaultTheme;
   function applyTheme(){
     var root=document.documentElement, L=THEME.light||{}, D=THEME.dark||{};
     var PR=(appearance.theme&&typeof presetById==='function')?presetById(appearance.theme):null; if(PR&&PR.light){ L=Object.assign({},L,PR.light); D=Object.assign({},D,PR.dark||{}); }
@@ -3080,7 +3081,7 @@ window.__CONFIG__=window.TEMPLATES.cleaning;
     {id:'inkwash',name:'Ink Wash',sw:['#6f747b','#2a2b2e','#f7f5ef'],light:{bg:'#f7f5ef',surface:'#fffefa',ink:'#1e1f21',muted:'#6d6c68',primary:'#2a2b2e',accent:'#6f747b',line:'#e6e3db'},dark:{bg:'#131313',surface:'#1b1b1c',ink:'#efede6',muted:'#a09e98',primary:'#e4e1d8',accent:'#a3a8ae',line:'#2d2d2e',onAccent:'#131313'}}
   ];
   function presetById(id){ for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].id===id) return PRESETS[i]; return null; }
-  function themeCardsHTML(){ var cur=appearance.theme||'blush';
+  function themeCardsHTML(){ var cur=appearance.theme||CONFIG.defaultTheme||'blush';
     return '<div class="nav-label" style="padding:0 0 9px">'+esc(t('Colour theme'))+'</div><div class="th-grid">'+PRESETS.map(function(p){
       return '<button class="th-card'+(p.id===cur&&!appearance.accent?' on':'')+'" data-preset="'+p.id+'"><span class="th-sw">'+p.sw.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span><span class="th-name">'+esc(t(p.name))+'</span></button>'; }).join('')+'</div>'
       + '<div class="nav-label" style="padding:22px 0 9px">'+esc(t('Or pick any accent colour'))+'</div>'; }

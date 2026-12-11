@@ -1957,6 +1957,7 @@ window.__CONFIG__=window.TEMPLATES.reading;
 })();
 
 </script>
+<script>window.__CONFIG__&&(window.__CONFIG__.defaultTheme='truffle');</script>
 <script>
 
 /* ============================================================
@@ -2097,7 +2098,7 @@ window.__CONFIG__=window.TEMPLATES.reading;
 
   /* ---------- theme / appearance ---------- */
   var APP_KEY = KEY+'-appearance';
-  var appearance = (function(){ if(PREVIEW){ var a=window.__ACCENT__?{accent:window.__ACCENT__}:{}; if(Q.get('theme')) a.theme=Q.get('theme'); return a; } try{ return JSON.parse(localStorage.getItem(APP_KEY))||{}; }catch(e){ return {}; } })();
+  var appearance = (function(){ if(PREVIEW){ var a=window.__ACCENT__?{accent:window.__ACCENT__}:{}; if(Q.get('theme')) a.theme=Q.get('theme'); return a; } try{ return JSON.parse(localStorage.getItem(APP_KEY))||{}; }catch(e){ return {}; } })(); if(!appearance.theme&&!appearance.accent&&CONFIG.defaultTheme) appearance.theme=CONFIG.defaultTheme;
   function applyTheme(){
     var root=document.documentElement, L=THEME.light||{}, D=THEME.dark||{};
     var PR=(appearance.theme&&typeof presetById==='function')?presetById(appearance.theme):null; if(PR&&PR.light){ L=Object.assign({},L,PR.light); D=Object.assign({},D,PR.dark||{}); }
@@ -2228,7 +2229,7 @@ window.__CONFIG__=window.TEMPLATES.reading;
   function fxRowIn(){ if(!fxOK()) return; var trs=contentEl.querySelectorAll('tbody tr'); var tr=trs[trs.length-1]; if(!tr) return; tr.classList.add('fx-new'); try{ tr.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} var f=tr.querySelector('input[type=text],input:not([type])'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} setTimeout(function(){ tr.classList.remove('fx-new'); },600); }
 
   /* Header/print ornament. Wedding uses the leaf sprig; CONFIG.ornament = 'coins' (money) or 'chart' (business) swaps it. */
-  function pxOrn(cls,kind){ var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"'+(kind==='chart'?' stroke-width="2.4"':(kind==='plane'?' stroke-dasharray="2 7" stroke-width="2.4" opacity=".6"':' opacity=".55"'))+'/>';
+  function pxOrn(cls,kind){ var ORN2={'house':'<path d="M3 11l9-8 9 8v10H3z" fill="currentColor"/><rect x="10" y="14" width="4" height="7" fill="var(--surface,#fff)"/>','hardhat':'<path d="M3 17a9 9 0 0118 0z" fill="currentColor"/><rect x="1.5" y="17" width="21" height="3" rx="1.5" fill="currentColor"/><path d="M12 8v6" stroke="var(--surface,#fff)" stroke-width="1.6"/>','stethoscope':'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/>','spark':'<path d="M4 4h16a2 2 0 012 2v10a2 2 0 01-2 2h-9l-5 4v-4H4a2 2 0 01-2-2V6a2 2 0 012-2z" fill="currentColor"/><path d="M12 14.5l-3.2-3a2 2 0 012.9-2.7l.3.3.3-.3a2 2 0 012.9 2.7z" fill="var(--surface,#fff)"/>','dumbbell':'<rect x="1" y="8" width="4" height="8" rx="1" fill="currentColor"/><rect x="19" y="8" width="4" height="8" rx="1" fill="currentColor"/><rect x="4.5" y="5.5" width="3.2" height="13" rx="1" fill="currentColor"/><rect x="16.3" y="5.5" width="3.2" height="13" rx="1" fill="currentColor"/><rect x="7" y="10.8" width="10" height="2.4" fill="currentColor"/>','leaf':'<path d="M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-1 4-1c7 0 11-6 11-15z" fill="currentColor"/><path d="M5 20C9 14 13 10 17 7" stroke="var(--surface,#fff)" stroke-width="1.4" fill="none"/>','snowflake':'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>','shield':'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor"/><path d="M8 12l3 3 5-6" stroke="var(--surface,#fff)" stroke-width="1.8" fill="none" stroke-linecap="round"/>','sprout':'<path d="M12 22V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 12C12 7 9 4 3 4c0 5 3 8 9 8zM12 10c0-4 3-7 9-7 0 5-3 7-9 7z" fill="currentColor"/>'}; var out='<svg class="'+cls+'" viewBox="0 0 220 220" aria-hidden="true"><path d="M20 205 C 70 150, 110 110, 200 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"'+(kind==='chart'?' stroke-width="2.4"':(kind==='plane'?' stroke-dasharray="2 7" stroke-width="2.4" opacity=".6"':' opacity=".55"'))+'/>';
     for(var i=1;i<9;i++){ var q=i/9.5, x=20+180*q+Math.sin(q*3)*-8, y=205-187*q-Math.sin(q*3.1)*18, sz=15-i*.8;
       if(kind==='check'){ var bx=sz*1.15, ox2=x+(i%2?1:-1)*sz*1.3, oy2=y+(i%2?1:-1)*sz*1.3;
         out+='<rect x="'+(ox2-bx/2).toFixed(1)+'" y="'+(oy2-bx/2).toFixed(1)+'" width="'+bx.toFixed(1)+'" height="'+bx.toFixed(1)+'" rx="'+(bx*.28).toFixed(1)+'" fill="'+(i%3?'currentColor':'var(--surface,#fff)')+'" stroke="currentColor" stroke-width="2.2"/>'
@@ -2285,6 +2286,9 @@ window.__CONFIG__=window.TEMPLATES.reading;
       else if(kind==='apple'){ var ax=x+(i%2?1:-1)*sz*1.25, ay=y+(i%2?1:-1)*sz*1.25;
         if(i%2) out+='<path d="M'+ax.toFixed(1)+' '+(ay-sz*.45).toFixed(1)+'c'+(-sz*.9).toFixed(1)+' '+(-sz*.5).toFixed(1)+' '+(-sz*1.4).toFixed(1)+' '+(sz*.3).toFixed(1)+' '+(-sz*.9).toFixed(1)+' '+(sz*1.1).toFixed(1)+'c'+(sz*.3).toFixed(1)+' '+(sz*.5).toFixed(1)+' '+(sz*.6).toFixed(1)+' '+(sz*.5).toFixed(1)+' '+(sz*.9).toFixed(1)+' '+(sz*.3).toFixed(1)+'c'+(sz*.3).toFixed(1)+' '+(sz*.2).toFixed(1)+' '+(sz*.6).toFixed(1)+' '+(sz*.2).toFixed(1)+' '+(sz*.9).toFixed(1)+' '+(-sz*.3).toFixed(1)+'c'+(sz*.5).toFixed(1)+' '+(-sz*.8).toFixed(1)+' '+(0).toFixed(1)+' '+(-sz*1.6).toFixed(1)+' '+(-sz*.9).toFixed(1)+' '+(-sz*1.1).toFixed(1)+'z" fill="currentColor"/><path d="M'+ax.toFixed(1)+' '+(ay-sz*.45).toFixed(1)+'q'+(sz*.1).toFixed(1)+' '+(-sz*.4).toFixed(1)+' '+(sz*.45).toFixed(1)+' '+(-sz*.55).toFixed(1)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
         else out+='<circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="'+(sz*.28).toFixed(1)+'" fill="currentColor" opacity=".6"/>'; }
+      else if(ORN2[kind]){ var gx=x+(i%2?1:-1)*sz*1.25, gy=y+(i%2?1:-1)*sz*1.25;
+        if(i%2) out+='<g transform="translate('+(gx-sz).toFixed(1)+' '+(gy-sz).toFixed(1)+') scale('+(sz/12).toFixed(3)+')">'+ORN2[kind]+'</g>';
+        else out+='<circle cx="'+gx.toFixed(1)+'" cy="'+gy.toFixed(1)+'" r="'+(sz*.28).toFixed(1)+'" fill="currentColor" opacity=".6"/>'; }
       else if(kind==='plane'){ if(i<8) out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i%2?3.2:2.2)+'" fill="currentColor" opacity="'+(0.35+i*0.07).toFixed(2)+'"/>'; }
       else if(kind==='coins'){ var off=(i%2?1:-1)*sz*1.25; var cx=x+off*.7, cy=y+off*.7;
         out+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+sz.toFixed(1)+'" fill="currentColor"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(sz*.62).toFixed(1)+'" fill="none" stroke="var(--surface,#fff)" stroke-width="1.3" opacity=".75"/>'; }
@@ -2994,7 +2998,7 @@ window.__CONFIG__=window.TEMPLATES.reading;
     {id:'inkwash',name:'Ink Wash',sw:['#6f747b','#2a2b2e','#f7f5ef'],light:{bg:'#f7f5ef',surface:'#fffefa',ink:'#1e1f21',muted:'#6d6c68',primary:'#2a2b2e',accent:'#6f747b',line:'#e6e3db'},dark:{bg:'#131313',surface:'#1b1b1c',ink:'#efede6',muted:'#a09e98',primary:'#e4e1d8',accent:'#a3a8ae',line:'#2d2d2e',onAccent:'#131313'}}
   ];
   function presetById(id){ for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].id===id) return PRESETS[i]; return null; }
-  function themeCardsHTML(){ var cur=appearance.theme||'blush';
+  function themeCardsHTML(){ var cur=appearance.theme||CONFIG.defaultTheme||'blush';
     return '<div class="nav-label" style="padding:0 0 9px">'+esc(t('Colour theme'))+'</div><div class="th-grid">'+PRESETS.map(function(p){
       return '<button class="th-card'+(p.id===cur&&!appearance.accent?' on':'')+'" data-preset="'+p.id+'"><span class="th-sw">'+p.sw.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span><span class="th-name">'+esc(t(p.name))+'</span></button>'; }).join('')+'</div>'
       + '<div class="nav-label" style="padding:22px 0 9px">'+esc(t('Or pick any accent colour'))+'</div>'; }
