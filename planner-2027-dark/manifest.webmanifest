@@ -1,0 +1,28 @@
+{
+  "name": "2027 Planner Dark Mode",
+  "short_name": "2027 Dark",
+  "description": "A dated 2027 daily, weekly and monthly planner in a sleek dark mode.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
