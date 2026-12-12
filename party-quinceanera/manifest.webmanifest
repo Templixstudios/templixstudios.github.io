@@ -1,0 +1,28 @@
+{
+  "name": "Quincea\u00f1era Planner",
+  "short_name": "Quincea\u00f1era",
+  "description": "A quincea\u00f1era invitation with a live countdown, RSVPs, court of honour and padrinos, budget, food amounts and a run sheet for the big day, in one offline app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
