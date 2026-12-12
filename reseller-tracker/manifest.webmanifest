@@ -1,0 +1,28 @@
+{
+  "name": "Reseller Tracker",
+  "short_name": "Reseller",
+  "description": "Reseller inventory and profit tracker: items from haul to sold, platform fees, real profit per flip, sell-through, stale stock and haul ROI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

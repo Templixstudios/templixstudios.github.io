@@ -1,0 +1,28 @@
+{
+  "name": "Pregnancy Planner",
+  "short_name": "Pregnancy",
+  "description": "A week-by-week pregnancy planner with baby's size, appointments, kick counter, contraction timer, hospital bag, baby list, names and birth plan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Bookkeeping Planner",
+  "short_name": "Bookkeeping",
+  "description": "Simple small business bookkeeping: income, expenses, receipts, mileage, invoices, profit and loss by month and a quarterly tax set-aside.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
