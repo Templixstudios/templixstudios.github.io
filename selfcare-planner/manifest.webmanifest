@@ -1,0 +1,28 @@
+{
+  "name": "Self-Care Planner",
+  "short_name": "Self-Care",
+  "description": "A self-care flower that blooms with every kind thing you do, daily check-ins, a mood year in pixels, a self-care menu and optional cycle tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
