@@ -1,0 +1,28 @@
+{
+  "name": "Engagement Party Planner",
+  "short_name": "Engagement",
+  "description": "An engagement party invitation with a live countdown, RSVPs, food amounts, budget, speeches run sheet and thank-yous, in one offline app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f2",
+  "theme_color": "#f7f3f2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
