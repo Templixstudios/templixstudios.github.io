@@ -2295,6 +2295,70 @@ td:has(>.pxr){white-space:nowrap;width:1%}
 .pxb-low span.out{color:var(--bad,#c0392b);font-weight:600}
 .pxb-ok{margin:0;font-size:13px;color:var(--muted)}
 
+/* More pages: calendar, coming up, reports, year in review */
+.pxf-empty{margin:0;font-size:13px;color:var(--muted)}
+.pxc-top{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pxc-top b{font-family:var(--display-font,'Cormorant Garamond',serif);font-size:24px;font-weight:500;color:var(--ink);min-width:190px;text-align:center}
+.pxc-top button,.pxy-top button{border:1px solid var(--line,rgba(0,0,0,.1));background:var(--surface);color:var(--ink);font:600 15px/1 inherit;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.pxc-top .pxc-now{width:auto;padding:0 14px;font-size:12px;border-radius:999px}
+.pxc-n{margin-left:auto;font-size:12px;color:var(--muted)}
+.pxc-wd,.pxc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pxc-wd span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;font-weight:600;padding-bottom:4px}
+.pxc-d{min-height:92px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.06));padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0;background:var(--surface)}
+.pxc-d.out{border:0;background:transparent}
+.pxc-d>b{font-size:12px;color:var(--muted);font-weight:600}
+.pxc-d.has>b{color:var(--ink)}
+.pxc-d.today{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.pxc-d.today>b{color:var(--accent)}
+.pxc-i{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--ink);font:500 11px/1.25 inherit;padding:3px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.pxc-i.done{opacity:.7}
+.pxc-i.done::before{content:"✓ ";font-weight:700}
+.pxc-d small{font-size:10.5px;color:var(--muted)}
+.pxc-leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px;color:var(--muted)}
+.pxc-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+@media(max-width:640px){.pxc-d{min-height:58px;padding:4px}.pxc-i{font-size:0;height:6px;padding:0;border-left:0;background:var(--c)}.pxc-top b{min-width:0;font-size:20px}}
+.pxg{display:flex;flex-direction:column;gap:16px}
+.pxg-grp.late .pxf-h b{color:var(--bad,#c0392b)}
+.pxg-grp .pxf-card{padding:6px 10px}
+.pxg-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line,rgba(0,0,0,.06));background:none;color:var(--ink);padding:9px 4px;font:inherit;cursor:pointer}
+.pxg-i:last-child{border-bottom:0}
+.pxg-dt{width:44px;flex:none;text-align:center;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));padding:5px 0}
+.pxg-dt b{display:block;font-size:17px;line-height:1}
+.pxg-dt small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pxg-t{flex:1;min-width:0}
+.pxg-t b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxg-t small{font-size:12px;color:var(--muted)}
+.pxg-t small i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.pxg-i em{font-style:normal;font-weight:600;font-size:13px}
+.pxr{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.pxr-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;color:var(--ink)}
+.pxr-h:hover b{color:var(--accent)}
+.pxr-h b{font-family:var(--display-font,'Cormorant Garamond',serif);font-size:20px;font-weight:500;text-align:left}
+.pxr-h span{color:var(--muted);font-size:12px;white-space:nowrap}
+.pxr-k{display:flex;gap:18px;margin:10px 0}
+.pxr-k b{display:block;font-size:20px;color:var(--ink)}
+.pxr-k small,.pxr-br>small,.pxr-cap{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pxr-sp{display:flex;align-items:flex-end;gap:3px;height:44px;margin-top:6px}
+.pxr-sp i{flex:1;border-radius:3px 3px 1px 1px;opacity:.8;min-height:3px}
+.pxr-br{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.pxr-row{display:grid;grid-template-columns:minmax(0,110px) 1fr auto;gap:8px;align-items:center;font-size:12px;color:var(--ink)}
+.pxr-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxr-row i{height:7px;border-radius:7px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}
+.pxr-row u{display:block;height:100%;border-radius:7px}
+.pxr-row em{font-style:normal;font-weight:600}
+.pxy{display:flex;flex-direction:column;gap:14px}
+.pxy-top{display:flex;align-items:center;gap:10px;justify-content:center}
+.pxy-top b{font-family:var(--display-font,'Cormorant Garamond',serif);font-size:30px;font-weight:500;color:var(--ink)}
+.pxy-k{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.pxy-k small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pxy-k b{display:block;font-family:var(--display-font,'Cormorant Garamond',serif);font-size:28px;font-weight:500;color:var(--ink);margin-top:4px}
+.pxy-g{overflow-x:auto}
+.pxy-row{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(12,minmax(30px,1fr));gap:4px;align-items:center;min-width:560px;padding:2px 0}
+.pxy-row>span{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxy-row.hd b,.pxy-row.ft b{font-size:11px;color:var(--muted);text-align:center;font-weight:600}
+.pxy-row.ft{border-top:1px solid var(--line,rgba(0,0,0,.08));margin-top:4px;padding-top:6px}
+.pxy-row i{height:26px;border-radius:6px;font-style:normal;font-size:11px;font-weight:600;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--c) calc(var(--o)*100%),color-mix(in srgb,var(--ink) 4%,transparent))}
+
 /* Feature: savings goal jars */
 .gj-wrap{margin:4px 0 18px}
 .gj-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 2px 12px}
@@ -2903,6 +2967,421 @@ td:has(>.pxr){white-space:nowrap;width:1%}
     if (s.id === 'invoices') { var ag = aging(a); if (ag) P.place(a, P.el('pxb-strip', '<div class="pxf-h"><b>' + P.esc(T(a, 'Money owed to you')) + '</b></div>' + ag)); }
     if (s.id === 'products') { var ls = lowStock(a); if (ls && ls.n) P.place(a, P.el('pxb-strip', '<div class="pxf-h"><b>' + P.esc(T(a, 'Low stock')) + '</b><span>' + ls.n + ' ' + P.esc(T(a, 'to reorder')) + '</span></div><div class="pxf-card">' + ls.html + '</div>')); }
   });
+})();
+
+/* More pages for every app (2026-12-13, Adam: every app should have about as many pages as the Wedding Planner).
+   1. Four pages built from the app's own data: Calendar, Coming Up, Reports, Year in Review.
+   2. A library of useful list pages, picked per kind of app (money, business, clients, habits, health, school,
+      party, home, family, travel, planner, reading, social, Christmas, baby), then shared ones (goals, to-do,
+      contacts, notes, documents, weekly review) until the app has about 18 pages.
+   Pages are only added where the app has no page like it already. Sample rows are added in demo mode. */
+(function(){
+  var P = window.PXF; if (!P) return;
+  var TARGET = 18;
+  function T(a, s){ return a.t ? a.t(s) : s; }
+  function ids(C){ return (C.sections || []).map(function(s){ return s.id; }); }
+  function hasAny(C, list){ var I = ids(C); return list.some(function(x){ return I.indexOf(x) > -1; }); }
+  function content(C){ return (C.sections || []).filter(function(s){ return !/^__/.test(s.id); }).length; }
+  function dateCol(s){ var c = (s.cols || []).filter(function(c){ return c.type === 'date'; })[0]; return c ? c.k : null; }
+  function moneyCol(s){ var c = (s.cols || []).filter(function(c){ return c.type === 'money' || (c.type === 'calc' && c.fmt === 'money'); })[0]; return c ? c.k : null; }
+  function selCol(s){ var c = (s.cols || []).filter(function(c){ return c.type === 'select' && c.options && c.options.length > 1; })[0]; return c ? c.k : null; }
+  function isDone(s, r){
+    var dk = (s.cols || []).filter(function(c){ return c.type === 'check' && /^(done|paid|got|booked|complete|completed|recd|sent|thx|finished|ok|asked|ready|packed|tried|bought|moved)$/i.test(c.k); })[0];
+    if (dk && r[dk.k]) return true;
+    var st = (s.cols || []).filter(function(c){ return c.type === 'select' && /^(status|state|stage)$/i.test(c.k); })[0];
+    return !!(st && /^(done|paid|complete|completed|closed|sent|booked|delivered|achieved|finished|cancelled|canceled|won|lost|accepted|declined)$/i.test(String(r[st.k] || '')));
+  }
+  function actionable(s){ return (s.cols || []).some(function(c){ return (c.type === 'check' && /^(done|paid|got|booked|complete|completed|recd|sent|thx|finished|ok|asked|ready|packed|tried|bought)$/i.test(c.k)) || (c.type === 'select' && /^(status|state|stage)$/i.test(c.k)); }); }
+  function ttl(s, r){ var k = (s.cols || []).filter(function(c){ return (c.type === 'text' || !c.type) && !/note|desc|detail|link|url|email|phone/i.test(c.k); })[0]; return k ? String(r[k.k] || '') : ''; }
+  function dated(a){ var out = [];
+    P.secs(a).forEach(function(s, si){ var dk = dateCol(s); if (!dk) return; var mk = moneyCol(s);
+      P.rows(a, s.id).forEach(function(r){ var d = P.date(r[dk]); if (!d) return; var t = ttl(s, r); if (!t) return; out.push({ d: d, k: P.iso(d), s: s, si: si, r: r, t: t, m: mk && /^(date|paid|day|when)$/.test(dk) ? P.n(r[mk]) : 0, done: isDone(s, r) }); }); });
+    return out.sort(function(x, y){ return x.d - y.d; });
+  }
+  // demo mode: if the sample data sits in another month or year, centre the page on it
+  function anchor(a, items, now, inWin){ if (!a.DEMO || !items.length || items.some(inWin)) return now; var it = items[Math.min(items.length - 1, Math.floor(items.length * 0.7))]; return new Date(it.d); }
+  var HUES = ['var(--accent)', '#5b8def', '#e0a23a', '#3fa37a', '#c0587e', '#8a6fd1', '#d9693c', '#3a9fb3', '#7a8b3c', '#b35c9c'];
+  function hue(i){ return HUES[i % HUES.length]; }
+  function secLab(a, s){ return a.tt ? a.tt(s.label) : s.label; }
+  var MON = function(d, a){ return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }); };
+
+  /* ---------- 1. pages built from the app's own data ---------- */
+  P.kind('pxCal', function(s, a){
+    var x = P.x(a), items0 = dated(a), now = P.now(a); now = anchor(a, items0, now, function(it){ return it.d.getMonth() === now.getMonth() && it.d.getFullYear() === now.getFullYear(); }); var m = x.calM ? new Date(x.calM + '-01T00:00') : new Date(now.getFullYear(), now.getMonth(), 1);
+    var items = items0, first = new Date(m.getFullYear(), m.getMonth(), 1), off = (first.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    var by = {}; items.forEach(function(it){ (by[it.k] = by[it.k] || []).push(it); });
+    var used = {}; var cells = '';
+    for (var i = 0; i < off; i++) cells += '<div class="pxc-d out"></div>';
+    for (var dd = 1; dd <= days; dd++) { var d = new Date(m.getFullYear(), m.getMonth(), dd), k = P.iso(d), L = by[k] || [];
+      L.forEach(function(it){ used[it.s.id] = it.si; });
+      cells += '<div class="pxc-d' + (k === P.iso(now) ? ' today' : '') + (L.length ? ' has' : '') + '"><b>' + dd + '</b>' + L.slice(0, 3).map(function(it){ return '<button type="button" class="pxc-i' + (it.done ? ' done' : '') + '" style="--c:' + hue(it.si) + '" data-go="' + it.s.id + '" title="' + P.esc(secLab(a, it.s) + ': ' + it.t) + '">' + P.esc(it.t) + '</button>'; }).join('') + (L.length > 3 ? '<small>+' + (L.length - 3) + ' ' + P.esc(T(a, 'more')) + '</small>' : '') + '</div>'; }
+    var wd = []; for (var w = 0; w < 7; w++) { var z = new Date(2024, 0, 1 + w); wd.push('<span>' + P.esc(z.toLocaleDateString(undefined, { weekday: 'short' })) + '</span>'); }
+    var legend = Object.keys(used).map(function(id){ var sc = P.sec(a, id); return '<span><i style="background:' + hue(used[id]) + '"></i>' + P.esc(secLab(a, sc)) + '</span>'; }).join('');
+    var mc = items.filter(function(it){ return it.d.getMonth() === m.getMonth() && it.d.getFullYear() === m.getFullYear(); });
+    P.page(a, s, '<div class="pxf-card pxc"><div class="pxc-top"><button type="button" data-m="-1" aria-label="' + P.esc(T(a, 'Previous month')) + '">‹</button><b>' + P.esc(MON(m)) + '</b><button type="button" data-m="1" aria-label="' + P.esc(T(a, 'Next month')) + '">›</button><button type="button" class="pxc-now" data-m="0">' + P.esc(T(a, 'Today')) + '</button><span class="pxc-n">' + mc.length + ' ' + P.esc(T(a, mc.length === 1 ? 'entry' : 'entries')) + '</span></div><div class="pxc-wd">' + wd.join('') + '</div><div class="pxc-g">' + cells + '</div>' + (legend ? '<div class="pxc-leg">' + legend + '</div>' : '<p class="pxf-empty">' + P.esc(T(a, 'Anything you add with a date shows up here.')) + '</p>') + '</div>');
+    a.content.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ var v = +b.getAttribute('data-m'), n = v ? new Date(m.getFullYear(), m.getMonth() + v, 1) : new Date(now.getFullYear(), now.getMonth(), 1); x.calM = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2); a.renderActive(); }; });
+    a.content.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ a.go(b.getAttribute('data-go'), b.textContent); }; });
+  });
+
+  P.kind('pxAgenda', function(s, a){
+    var all = dated(a), now = P.now(a); now = anchor(a, all, now, function(it){ var dd = (it.d - now) / 864e5; return !it.done && dd >= 0 && dd <= 90; }); var t0 = now.getTime(), items = all.filter(function(it){ var dd = (it.d - t0) / 864e5; return !it.done && dd <= 90 && (dd >= 0 || (dd >= -30 && actionable(it.s))); });
+    var G = [['Overdue', -1e9, -1], ['Today', 0, 0], ['Next 7 days', 1, 7], ['Next 30 days', 8, 30], ['Later', 31, 1e9]];
+    var html = G.map(function(g){ var L = items.filter(function(it){ var dd = Math.round((it.d - t0) / 864e5); return dd >= g[1] && dd <= g[2]; }); if (!L.length) return '';
+      return '<div class="pxg-grp' + (g[0] === 'Overdue' ? ' late' : '') + '"><div class="pxf-h"><b>' + P.esc(T(a, g[0])) + '</b><span>' + L.length + '</span></div><div class="pxf-card">' + L.slice(0, 40).map(function(it){ var dd = Math.round((it.d - t0) / 864e5);
+        return '<button type="button" class="pxg-i" data-go="' + it.s.id + '" data-q="' + P.esc(it.t) + '"><span class="pxg-dt"><b>' + it.d.getDate() + '</b><small>' + P.esc(it.d.toLocaleDateString(undefined, { month: 'short' })) + '</small></span><span class="pxg-t"><b>' + P.esc(it.t) + '</b><small><i style="background:' + hue(it.si) + '"></i>' + P.esc(secLab(a, it.s)) + ' · ' + P.esc(dd < 0 ? (-dd) + ' ' + T(a, 'days ago') : dd === 0 ? T(a, 'today') : dd === 1 ? T(a, 'tomorrow') : T(a, 'in') + ' ' + dd + ' ' + T(a, 'days')) + '</small></span>' + (it.m ? '<em>' + a.money(it.m) + '</em>' : '') + '</button>'; }).join('') + '</div></div>'; }).join('');
+    P.page(a, s, '<div class="pxg">' + (html || '<div class="pxf-card"><p class="pxf-empty">' + P.esc(T(a, 'Nothing coming up. Anything you add with a date will appear here, soonest first.')) + '</p></div>') + '</div>');
+    a.content.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ a.go(b.getAttribute('data-go'), b.getAttribute('data-q')); }; });
+  });
+
+  P.kind('pxReport', function(s, a){
+    var now = P.now(a), cards = P.secs(a).filter(function(sc){ return P.rows(a, sc.id).length && !sc.__pxlib; }).concat(P.secs(a).filter(function(sc){ return P.rows(a, sc.id).length && sc.__pxlib; })).map(function(sc, i){
+      var rows = P.rows(a, sc.id), mk = moneyCol(sc), sk = selCol(sc), dk = dateCol(sc), tot = mk ? rows.reduce(function(x, r){ return x + P.n(r[mk]); }, 0) : 0;
+      var dn = rows.filter(function(r){ return isDone(sc, r); }).length, hasDone = (sc.cols || []).some(function(c){ return c.type === 'check'; }) || (sc.cols || []).some(function(c){ return /^(status|state|stage)$/.test(c.k); });
+      var br = '';
+      if (sk) { var g = {}; rows.forEach(function(r){ var v = r[sk] || T(a, 'Not set'); g[v] = (g[v] || 0) + (mk ? P.n(r[mk]) : 1); }); var ks = Object.keys(g).sort(function(p, q){ return g[q] - g[p]; }).slice(0, 5), mx = Math.max.apply(null, ks.map(function(k){ return g[k]; }).concat([1]));
+        br = '<div class="pxr-br"><small>' + P.esc(T(a, 'By')) + ' ' + P.esc((sc.cols.filter(function(c){ return c.k === sk; })[0] || {}).h || sk).toLowerCase() + '</small>' + ks.map(function(k){ return '<div class="pxr-row"><span>' + P.esc(k) + '</span><i><u style="width:' + (g[k] / mx * 100).toFixed(1) + '%;background:' + hue(i) + '"></u></i><em>' + (mk ? a.money(g[k]) : g[k]) + '</em></div>'; }).join('') + '</div>'; }
+      var sp = '';
+      if (dk) { var M = []; for (var j = 11; j >= 0; j--) { var d = new Date(now.getFullYear(), now.getMonth() - j, 1); M.push({ k: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2), v: 0 }); } var mi = {}; M.forEach(function(o){ mi[o.k] = o; });
+        rows.forEach(function(r){ var o = mi[String(r[dk] || '').slice(0, 7)]; if (o) o.v += mk ? P.n(r[mk]) : 1; }); var mx2 = Math.max.apply(null, M.map(function(o){ return o.v; }).concat([1]));
+        if (M.some(function(o){ return o.v; })) sp = '<div class="pxr-sp" title="' + P.esc(T(a, 'Last 12 months')) + '">' + M.map(function(o){ return '<i style="height:' + Math.max(4, o.v / mx2 * 100).toFixed(1) + '%;background:' + hue(i) + '"></i>'; }).join('') + '</div><small class="pxr-cap">' + P.esc(T(a, 'Last 12 months')) + '</small>'; }
+      return '<div class="pxf-card pxr-c"><div class="pxr-h" role="link" tabindex="0" data-go="' + sc.id + '"><b>' + P.esc(secLab(a, sc)) + '</b><span>' + P.esc(T(a, 'Open')) + ' →</span></div><div class="pxr-k"><div><b>' + rows.length + '</b><small>' + P.esc(T(a, 'entries')) + '</small></div>' + (mk ? '<div><b>' + a.money(tot) + '</b><small>' + P.esc(T(a, 'total')) + '</small></div>' : '') + (hasDone ? '<div><b>' + Math.round(dn / rows.length * 100) + '%</b><small>' + P.esc(T(a, 'done')) + '</small></div>' : '') + '</div>' + sp + br + '</div>';
+    });
+    P.page(a, s, cards.length ? '<div class="pxr">' + cards.join('') + '</div>' : '<div class="pxf-card"><p class="pxf-empty">' + P.esc(T(a, 'Reports fill in as you add entries.')) + '</p></div>');
+    a.content.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ a.go(b.getAttribute('data-go')); }; });
+  });
+
+  P.kind('pxYear', function(s, a){
+    var x = P.x(a), all = dated(a), now = P.now(a); now = anchor(a, all, now, function(it){ return it.d.getFullYear() === now.getFullYear(); }); var y = x.revY || now.getFullYear(), items = all.filter(function(it){ return it.d.getFullYear() === y; });
+    var secs = []; items.forEach(function(it){ if (secs.indexOf(it.s) < 0) secs.push(it.s); });
+    var grid = {}, mt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], mm = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    items.forEach(function(it){ var k = it.s.id + '|' + it.d.getMonth(); grid[k] = (grid[k] || 0) + 1; mt[it.d.getMonth()]++; mm[it.d.getMonth()] += it.m; });
+    var mx = Math.max.apply(null, Object.keys(grid).map(function(k){ return grid[k]; }).concat([1])), best = mt.indexOf(Math.max.apply(null, mt));
+    var ML = []; for (var i = 0; i < 12; i++) ML.push(new Date(y, i, 1).toLocaleDateString(undefined, { month: 'short' }));
+    var done = items.filter(function(it){ return it.done; }).length, money = mm.reduce(function(p, q){ return p + q; }, 0);
+    var html = '<div class="pxy-top"><button type="button" data-y="-1">‹</button><b>' + y + '</b><button type="button" data-y="1">›</button></div>'
+      + '<div class="pxy-k"><div class="pxf-card"><small>' + P.esc(T(a, 'Entries this year')) + '</small><b>' + items.length + '</b></div><div class="pxf-card"><small>' + P.esc(T(a, 'Done or complete')) + '</small><b>' + done + '</b></div><div class="pxf-card"><small>' + P.esc(T(a, 'Busiest month')) + '</small><b>' + (items.length ? P.esc(new Date(y, best, 1).toLocaleDateString(undefined, { month: 'long' })) : '–') + '</b></div>' + (money ? '<div class="pxf-card"><small>' + P.esc(T(a, 'Money logged')) + '</small><b>' + a.money(money) + '</b></div>' : '') + '</div>'
+      + (secs.length ? '<div class="pxf-card pxy-g" style="--n:' + 12 + '"><div class="pxy-row hd"><span></span>' + ML.map(function(l){ return '<b>' + P.esc(l) + '</b>'; }).join('') + '</div>'
+        + secs.map(function(sc){ var si = P.secs(a).indexOf(sc); return '<div class="pxy-row"><span>' + P.esc(secLab(a, sc)) + '</span>' + ML.map(function(_, mI){ var v = grid[sc.id + '|' + mI] || 0; return '<i style="--c:' + hue(si) + ';--o:' + (v ? (0.18 + 0.82 * v / mx).toFixed(2) : 0) + '" title="' + v + '">' + (v || '') + '</i>'; }).join('') + '</div>'; }).join('')
+        + '<div class="pxy-row ft"><span>' + P.esc(T(a, 'Total')) + '</span>' + mt.map(function(v){ return '<b>' + (v || '') + '</b>'; }).join('') + '</div></div>' : '<div class="pxf-card"><p class="pxf-empty">' + P.esc(T(a, 'Your year fills in as you add dated entries.')) + '</p></div>');
+    P.page(a, s, '<div class="pxy">' + html + '</div>');
+    a.content.querySelectorAll('[data-y]').forEach(function(b){ b.onclick = function(){ x.revY = y + (+b.getAttribute('data-y')); a.renderActive(); }; });
+  });
+
+  /* ---------- 2. list-page library ---------- */
+  var IC = {
+    goal: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 17a5 5 0 100-10 5 5 0 000 10zM12 13a1 1 0 100-2 1 1 0 000 2',
+    list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', check: 'M4 12l5 5L20 6',
+    people: 'M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8M22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8',
+    note: 'M4 4h16v12l-4 4H4zM16 16v4M8 8h8M8 12h5', doc: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6', star: 'M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1-5.5-2.9-5.5 2.9 1-6.1L3 9.5l6.3-.9z',
+    coin: 'M12 22a10 10 0 100-20 10 10 0 000 20zM15 9a3 3 0 00-3-1.5c-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 01-3-1.5M12 6v1.5M12 16.5V18',
+    cart: 'M6 6h15l-2 8H8L6 3H3M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2', heart: 'M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z',
+    cal: 'M8 2v4M16 2v4M3 9h18M5 5h14v16H5z', clock: 'M12 22a10 10 0 100-20 10 10 0 000 20zM12 6v6l4 2', home: 'M3 11l9-8 9 8M5 10v10h14V10',
+    tool: 'M14.7 6.3a4 4 0 01-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 015.4-5.4l-2.6 2.6-2-2z', book: 'M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z',
+    chart: 'M3 3v18h18M7 15l4-4 3 3 5-6', mood: 'M12 22a10 10 0 100-20 10 10 0 000 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01', pin: 'M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12zM12 12a2 2 0 100-4 2 2 0 000 4',
+    gift: 'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z', bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+    shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', cup: 'M17 8h1a4 4 0 010 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4zM6 1v3M10 1v3M14 1v3', plane: 'M2 16l20-8-20-8 4 8zM6 8h8'
+  };
+  function c(k, h, type, w, opts){ var o = { k: k, h: h, type: type || 'text', w: w || 150 }; if (opts) o.options = opts; return o; }
+  var AREAS = ['Health', 'Money', 'Home', 'Work', 'Family', 'Learning', 'Fun', 'Other'];
+  var L = {
+    goals: { ali: /^(goals?|resolutions|dreams|bizgoals|intentions)$/, label: 'Goals', add: 'goal', icon: IC.goal, sub: 'Big things you want this year. Nudge the progress and break each one into next steps.',
+      cols: [c('goal', 'Goal', 'text', 220), c('area', 'Area', 'select', 120, AREAS), c('by', 'By', 'date', 140), c('prog', 'Progress %', 'num', 100), c('step', 'Next step', 'text', 220), c('done', 'Done', 'check')],
+      sum: [['Goals', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ goal: 'Build a 3-month safety net', area: 'Money', by: D(200), prog: 45, step: 'Automate a transfer on payday' }, { goal: 'Get organised at home', area: 'Home', by: D(90), prog: 70, step: 'Clear the hallway cupboard' }, { goal: 'Walk 8,000 steps a day', area: 'Health', by: D(60), prog: 30, step: 'Lunchtime loop' }, { goal: 'Learn a new skill', area: 'Learning', by: D(240), prog: 100, done: true }]; } },
+    todo: { ali: /^(todo|tasks?|checklist|actions|chores?|jobs|chorelist|prep)$/, label: 'To-Do List', add: 'task', icon: IC.check, sub: 'Everything you need to get done in one list. Sort by due date and tick things off.',
+      cols: [c('task', 'Task', 'text', 240), c('pri', 'Priority', 'select', 110, ['High', 'Medium', 'Low']), c('due', 'Due', 'date', 140), c('who', 'Who', 'text', 120), c('done', 'Done', 'check')],
+      sum: [['Tasks', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ task: 'Book the next appointment', pri: 'High', due: D(2), who: 'Me' }, { task: 'Sort out the paperwork pile', pri: 'Medium', due: D(5), who: 'Me' }, { task: 'Order replacements', pri: 'Low', due: D(9), who: 'Sam' }, { task: 'Back up the app', pri: 'Medium', due: D(-1), who: 'Me', done: true }]; } },
+    contacts: { ali: /^(contacts?|people|crew|clients|members|addresses|supers|suppliers|team)$/, label: 'Contacts', add: 'contact', icon: IC.people, sub: 'Names and numbers you need, all in one place.',
+      cols: [c('name', 'Name', 'text', 180), c('role', 'Who they are', 'text', 160), c('phone', 'Phone', 'text', 140), c('email', 'Email', 'text', 200), c('notes', 'Notes', 'text', 200)],
+      sum: [['Contacts', 'count']],
+      demo: function(){ return [{ name: 'Alex Morgan', role: 'Main contact', phone: '07700 900123', email: 'alex@example.com' }, { name: 'Priya Shah', role: 'Helper', phone: '07700 900456', email: 'priya@example.com' }, { name: 'Jordan Lee', role: 'Back-up', phone: '07700 900789', email: 'jordan@example.com', notes: 'Weekdays only' }]; } },
+    notes: { ali: /^(notes|ideas|journal|dump|log)$/, label: 'Notes & Ideas', add: 'note', icon: IC.note, sub: 'Ideas, thoughts and anything you want to remember. Tag them to find them fast.',
+      cols: [c('date', 'Date', 'date', 140), c('title', 'Title', 'text', 200), c('tag', 'Tag', 'select', 120, ['Idea', 'Reminder', 'Question', 'Plan', 'Other']), c('note', 'Note', 'text', 320), c('pin', 'Pinned', 'check')],
+      sum: [['Notes', 'count']],
+      demo: function(D){ return [{ date: D(-6), title: 'Try a weekly reset', tag: 'Idea', note: 'Sunday evening, 20 minutes, look at the week ahead.', pin: true }, { date: D(-3), title: 'Ask about the discount', tag: 'Question', note: 'Is there a cheaper yearly plan?' }, { date: D(-1), title: 'Things that worked this month', tag: 'Plan', note: 'Short lists, early starts, one thing at a time.' }]; } },
+    docs: { ali: /^(docs|documents|records|paperwork)$/, label: 'Documents & Links', add: 'document', icon: IC.doc, sub: 'Where every important document lives: links, paper copies and renewal dates.',
+      cols: [c('name', 'Document', 'text', 200), c('kind', 'Type', 'select', 120, ['Link', 'Paper copy', 'Email', 'Cloud file', 'Other']), c('where', 'Where it is', 'text', 200), c('renew', 'Renew or expires', 'date', 150), c('notes', 'Notes', 'text', 200)],
+      sum: [['Documents', 'count']],
+      demo: function(D){ return [{ name: 'Insurance policy', kind: 'Cloud file', where: 'Drive > Home > Insurance', renew: D(120) }, { name: 'Receipts folder', kind: 'Paper copy', where: 'Blue box file, office shelf' }, { name: 'Account login notes', kind: 'Other', where: 'Password manager', notes: 'Never write passwords here' }]; } },
+    review: { ali: /^(reviews?|weekly|reflections)$/, label: 'Weekly Review', add: 'review', icon: IC.star, sub: 'Ten minutes a week: what went well, what was hard and what to focus on next.',
+      cols: [c('week', 'Week of', 'date', 140), c('score', 'Week score (1-10)', 'num', 120), c('wins', 'Wins', 'text', 240), c('hard', 'What was hard', 'text', 220), c('next', 'Focus next week', 'text', 220)],
+      sum: [['Reviews', 'count'], ['Average score', { agg: 'avg', field: 'score' }]],
+      demo: function(D){ return [{ week: D(-14), score: 6, wins: 'Kept to the plan most days', hard: 'Late nights', next: 'Earlier bedtime' }, { week: D(-7), score: 8, wins: 'Finished the big job', hard: 'Too many errands', next: 'Batch errands on Saturday' }]; } },
+    savegoals: { ali: /^(goals|savegoals|funds|savings|sinking)$/, label: 'Savings Goals', add: 'goal', icon: IC.goal, sub: 'Every pot you are saving for, with how much is left and what to put away each month.',
+      cols: [c('goal', 'Goal', 'text', 200), c('target', 'Target', 'money', 110), c('saved', 'Saved', 'money', 110), c('by', 'By', 'date', 140), c('notes', 'Notes', 'text', 200)],
+      sum: [['Saved', { agg: 'sum', field: 'saved' }], ['Target', { agg: 'sum', field: 'target' }]],
+      demo: function(D){ return [{ goal: 'Emergency fund', target: 3000, saved: 1250, by: D(240) }, { goal: 'Holiday', target: 1800, saved: 760, by: D(150) }, { goal: 'New laptop', target: 900, saved: 900, by: D(30) }]; } },
+    debts: { ali: /^(debts?|loans)$/, label: 'Debts', add: 'debt', icon: IC.chart, sub: 'What you owe, the interest and the minimums. Watch the balances come down.',
+      cols: [c('debt', 'Debt', 'text', 190), c('start', 'Starting balance', 'money', 130), c('bal', 'Balance now', 'money', 120), c('rate', 'Interest %', 'num', 100), c('min', 'Minimum', 'money', 100), c('due', 'Due day', 'num', 90)],
+      sum: [['Owed now', { agg: 'sum', field: 'bal' }], ['Minimums', { agg: 'sum', field: 'min' }]],
+      demo: function(){ return [{ debt: 'Credit card', start: 2400, bal: 1380, rate: 22.9, min: 60, due: 14 }, { debt: 'Car loan', start: 8200, bal: 5100, rate: 6.4, min: 210, due: 1 }, { debt: 'Store card', start: 600, bal: 0, rate: 29.9, min: 25, due: 20 }]; } },
+    sinking: { ali: /^(sinking|setasides|funds)$/, label: 'Sinking Funds', add: 'fund', icon: IC.coin, sub: 'Save a little each month for big yearly costs so they never catch you out.',
+      cols: [c('fund', 'Fund', 'text', 190), c('target', 'Target', 'money', 110), c('saved', 'Saved so far', 'money', 120), c('by', 'Needed by', 'date', 140), c('notes', 'Notes', 'text', 200)],
+      sum: [['Saved', { agg: 'sum', field: 'saved' }], ['Targets', { agg: 'sum', field: 'target' }]],
+      demo: function(D){ return [{ fund: 'Car tax & service', target: 650, saved: 280, by: D(140) }, { fund: 'Birthdays & gifts', target: 500, saved: 210, by: D(100) }, { fund: 'Home repairs', target: 1200, saved: 450, by: D(300) }]; } },
+    subs: { ali: /^(subs|subscriptions)$/, label: 'Subscriptions', add: 'subscription', icon: IC.list, sub: 'Every subscription and what it really costs a year. Mark the ones to cancel.',
+      cols: [c('name', 'Subscription', 'text', 190), c('cost', 'Cost', 'money', 100), c('freq', 'Every', 'select', 110, ['Month', 'Year', 'Week', 'Quarter']), c('renews', 'Renews', 'date', 140), c('keep', 'Keep?', 'select', 110, ['Keep', 'Review', 'Cancel'])],
+      sum: [['Subscriptions', 'count'], ['A year', { agg: 'fn', fn: 'pxSubYear' }]],
+      demo: function(D){ return [{ name: 'Streaming', cost: 10.99, freq: 'Month', renews: D(6), keep: 'Keep' }, { name: 'Music', cost: 11.99, freq: 'Month', renews: D(12), keep: 'Review' }, { name: 'Cloud storage', cost: 24.99, freq: 'Year', renews: D(80), keep: 'Keep' }, { name: 'Gym app', cost: 7.99, freq: 'Month', renews: D(3), keep: 'Cancel' }]; } },
+    wishlist: { ali: /^(wishlist|wants)$/, label: 'Wishlist', add: 'item', icon: IC.heart, sub: 'Things you want, with a cooling-off date. If you still want it then, plan for it.',
+      cols: [c('item', 'Item', 'text', 200), c('price', 'Price', 'money', 100), c('want', 'How much I want it', 'select', 150, ['Need it', 'Really want', 'Nice to have']), c('wait', 'Wait until', 'date', 140), c('bought', 'Bought', 'check')],
+      sum: [['Items', 'count'], ['Total', { agg: 'sum', field: 'price' }]],
+      demo: function(D){ return [{ item: 'Winter coat', price: 120, want: 'Need it', wait: D(7) }, { item: 'Coffee machine', price: 180, want: 'Nice to have', wait: D(30) }, { item: 'Running shoes', price: 95, want: 'Really want', wait: D(-2), bought: true }]; } },
+    shopping: { ali: /^(shopping|groceries|supplies)$/, label: 'Shopping List', add: 'item', icon: IC.cart, sub: 'Plan the shop and see the total before you go. Tick things off as you buy them.',
+      cols: [c('item', 'Item', 'text', 200), c('where', 'Shop', 'text', 140), c('qty', 'Qty', 'num', 70), c('price', 'Price each', 'money', 110), c('got', 'Got it', 'check')],
+      sum: [['Items', 'count'], ['Estimate', { agg: 'fn', fn: 'pxShopTot' }]],
+      demo: function(){ return [{ item: 'Bread', where: 'Supermarket', qty: 2, price: 1.4, got: true }, { item: 'Fruit', where: 'Market', qty: 1, price: 4.5 }, { item: 'Batteries', where: 'Supermarket', qty: 1, price: 5 }, { item: 'Storage boxes', where: 'Home store', qty: 3, price: 6 }]; } },
+    networth: { ali: /^(networth|snapshots|assets)$/, label: 'Net Worth', add: 'snapshot', icon: IC.chart, sub: 'Once a month, note what you own and what you owe. Watch the gap grow.',
+      cols: [c('date', 'Date', 'date', 140), c('assets', 'What I own', 'money', 130), c('owe', 'What I owe', 'money', 130), { k: 'net', h: 'Net worth', type: 'calc', calc: { op: 'sub', a: 'assets', b: 'owe' }, fmt: 'money', w: 120 }, c('notes', 'Notes', 'text', 200)],
+      sum: [['Snapshots', 'count']],
+      demo: function(D){ return [{ date: D(-90), assets: 14200, owe: 9800 }, { date: D(-60), assets: 14900, owe: 9300 }, { date: D(-30), assets: 15600, owe: 8700 }, { date: D(-1), assets: 16450, owe: 8150, notes: 'Best month yet' }]; } },
+    invest: { ali: /^(invest|investments|pensions)$/, label: 'Investments & Pensions', add: 'account', icon: IC.chart, sub: 'Pensions, ISAs and investments with what you pay in each month.',
+      cols: [c('name', 'Account', 'text', 190), c('type', 'Type', 'select', 120, ['Pension', 'ISA', 'Shares', 'Savings', 'Other']), c('value', 'Value', 'money', 120), c('monthly', 'Paid in monthly', 'money', 130), c('notes', 'Notes', 'text', 200)],
+      sum: [['Total value', { agg: 'sum', field: 'value' }], ['Monthly', { agg: 'sum', field: 'monthly' }]],
+      demo: function(){ return [{ name: 'Work pension', type: 'Pension', value: 18400, monthly: 220 }, { name: 'Stocks ISA', type: 'ISA', value: 5200, monthly: 150 }, { name: 'Easy-access saver', type: 'Savings', value: 2600, monthly: 100 }]; } },
+    challenge52: { ali: /^(challenge|challenge52|weeks)$/, label: '52-Week Challenge', add: 'week', icon: IC.coin, sub: 'Save a set amount each week and tick it off. Small steps add up to a big pot.',
+      cols: [c('week', 'Week', 'num', 80), c('date', 'Week of', 'date', 140), c('amt', 'Amount', 'money', 110), c('done', 'Saved', 'check')],
+      sum: [['Saved', { agg: 'fn', fn: 'pxDoneSum' }], ['Weeks done', 'done']],
+      demo: function(D){ var o = []; for (var i = 1; i <= 12; i++) o.push({ week: i, date: D(-7 * (8 - i)), amt: i * 5, done: i <= 8 }); return o; } },
+    suppliers: { ali: /^(suppliers|vendors)$/, label: 'Suppliers', add: 'supplier', icon: IC.people, sub: 'Who you buy from, what they supply, their terms and how to reach them.',
+      cols: [c('name', 'Supplier', 'text', 180), c('what', 'Supplies', 'text', 170), c('contact', 'Contact', 'text', 180), c('terms', 'Terms', 'text', 140), c('rating', 'Rating', 'select', 100, ['5', '4', '3', '2', '1'])],
+      sum: [['Suppliers', 'count']],
+      demo: function(){ return [{ name: 'Northline Packaging', what: 'Boxes and mailers', contact: 'orders@example.com', terms: '30 days', rating: '5' }, { name: 'Craft Wholesale Co.', what: 'Raw materials', contact: '0161 496 0000', terms: 'Card on order', rating: '4' }]; } },
+    pricing: { ali: /^(pricing)$/, label: 'Pricing Calculator', add: 'product', icon: IC.coin, sub: 'Work out a fair price: materials, your time and fees, then see your profit.',
+      cols: [c('item', 'Product', 'text', 180), c('mat', 'Materials', 'money', 100), c('hrs', 'Hours', 'num', 80), c('rate', 'Hourly rate', 'money', 100), c('fees', 'Fees', 'money', 90), c('price', 'Price', 'money', 100), { k: 'profit', h: 'Profit', type: 'calc', calc: { fn: 'pxPriceProfit' }, fmt: 'money', w: 100 }],
+      sum: [['Products', 'count']],
+      demo: function(){ return [{ item: 'Small print', mat: 3.5, hrs: 0.25, rate: 15, fees: 1.6, price: 18 }, { item: 'Gift bundle', mat: 11, hrs: 0.75, rate: 15, fees: 3.9, price: 45 }, { item: 'Custom order', mat: 18, hrs: 2, rate: 18, fees: 7.2, price: 95 }]; } },
+    marketing: { ali: /^(marketing|content|posts)$/, label: 'Marketing Plan', add: 'idea', icon: IC.bolt, sub: 'Plan launches, posts and promotions, and see what actually brought sales in.',
+      cols: [c('date', 'Date', 'date', 140), c('channel', 'Channel', 'select', 130, ['Instagram', 'TikTok', 'Email', 'Pinterest', 'Website', 'In person', 'Other']), c('idea', 'Idea', 'text', 240), c('status', 'Status', 'select', 110, ['Idea', 'Planned', 'Done']), c('result', 'Result', 'text', 180)],
+      sum: [['Ideas', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ date: D(-10), channel: 'Email', idea: 'Spring launch newsletter', status: 'Done', result: '14 orders' }, { date: D(3), channel: 'Instagram', idea: 'Behind the scenes reel', status: 'Planned' }, { date: D(12), channel: 'Pinterest', idea: 'Gift guide pins', status: 'Idea' }]; } },
+    taxsets: { ali: /^(taxsets|taxpay|tax)$/, label: 'Tax Set-Aside', add: 'period', icon: IC.shield, sub: 'Put money aside for tax as you earn, so the bill is never a shock.',
+      cols: [c('period', 'Period', 'text', 140), c('profit', 'Profit', 'money', 120), c('rate', 'Rate %', 'num', 80), { k: 'aside', h: 'Put aside', type: 'calc', calc: { fn: 'pxTaxAside' }, fmt: 'money', w: 110 }, c('moved', 'Moved to tax pot', 'check')],
+      sum: [['Profit', { agg: 'sum', field: 'profit' }]],
+      demo: function(){ return [{ period: 'Q1', profit: 4200, rate: 20, moved: true }, { period: 'Q2', profit: 5100, rate: 20, moved: true }, { period: 'Q3', profit: 3800, rate: 20 }]; } },
+    followups: { ali: /^(followups|log|leads|actions)$/, label: 'Follow-Ups', add: 'follow-up', icon: IC.clock, sub: 'Who to get back to and when, so no lead or client slips through.',
+      cols: [c('who', 'Who', 'text', 180), c('about', 'About', 'text', 220), c('when', 'When', 'date', 140), c('how', 'How', 'select', 110, ['Call', 'Email', 'Text', 'Meet']), c('done', 'Done', 'check')],
+      sum: [['Follow-ups', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ who: 'Sam Carter', about: 'Send the quote', when: D(1), how: 'Email' }, { who: 'Lena Brooks', about: 'Check in after first month', when: D(4), how: 'Call' }, { who: 'Mo Patel', about: 'Thank you note', when: D(-2), how: 'Text', done: true }]; } },
+    templates: { ali: /^(templates|scripts|hashtags)$/, label: 'Message Templates', add: 'template', icon: IC.note, sub: 'Ready-to-use messages and replies. Copy, tweak and send in seconds.',
+      cols: [c('name', 'Template', 'text', 180), c('use', 'Use it for', 'select', 130, ['Enquiry', 'Follow-up', 'Thank you', 'Reminder', 'Other']), c('text', 'Message', 'text', 380)],
+      sum: [['Templates', 'count']],
+      demo: function(){ return [{ name: 'First reply', use: 'Enquiry', text: 'Thanks so much for getting in touch! Here is what happens next...' }, { name: 'Gentle reminder', use: 'Reminder', text: 'Just a friendly reminder about...' }, { name: 'Thank you', use: 'Thank you', text: 'Thank you for choosing us. It was a pleasure...' }]; } },
+    clients: { ali: /^(clients|customers|contacts|people)$/, label: 'Customers', add: 'customer', icon: IC.people, sub: 'Your customers, what they bought and when to get back in touch.',
+      cols: [c('name', 'Name', 'text', 180), c('email', 'Email', 'text', 200), c('first', 'First order', 'date', 140), c('spent', 'Spent', 'money', 110), c('notes', 'Notes', 'text', 200)],
+      sum: [['Customers', 'count'], ['Spent', { agg: 'sum', field: 'spent' }]],
+      demo: function(D){ return [{ name: 'Harper Lane', email: 'harper@example.com', first: D(-120), spent: 240 }, { name: 'Noor Haddad', email: 'noor@example.com', first: D(-60), spent: 410, notes: 'Repeat buyer' }]; } },
+    mileage: { ali: /^(mileage|trips)$/, label: 'Mileage Log', add: 'trip', icon: IC.pin, sub: 'Log work trips as you go. The claim works itself out at tax time.',
+      cols: [c('date', 'Date', 'date', 140), c('trip', 'From and to', 'text', 220), c('why', 'Purpose', 'text', 180), c('dist', 'Distance', 'num', 90)],
+      sum: [['Trips', 'count'], ['Distance', { agg: 'sum', field: 'dist', fmt: 'num' }]],
+      demo: function(D){ return [{ date: D(-12), trip: 'Home to post office', why: 'Posting orders', dist: 6 }, { date: D(-5), trip: 'Home to supplier', why: 'Collect stock', dist: 24 }]; } },
+    moodlog: { ali: /^(moodlog|checkins|mood|days|wellness)$/, label: 'Mood & Energy Log', add: 'day', icon: IC.mood, sub: 'A quick daily check-in. Over time you will spot what lifts you and what drains you.',
+      cols: [c('date', 'Date', 'date', 140), c('mood', 'Mood', 'select', 110, ['Great', 'Good', 'Okay', 'Low', 'Rough']), c('energy', 'Energy', 'select', 110, ['High', 'Medium', 'Low']), c('sleep', 'Sleep (hrs)', 'num', 100), c('note', 'What affected it', 'text', 240)],
+      sum: [['Days logged', 'count'], ['Average sleep', { agg: 'avg', field: 'sleep' }]],
+      demo: function(D){ var M = ['Good', 'Okay', 'Great', 'Good', 'Low', 'Good', 'Great'], E = ['Medium', 'Low', 'High', 'Medium', 'Low', 'High', 'High']; return M.map(function(m, i){ return { date: D(i - 7), mood: m, energy: E[i], sleep: [7, 6, 8, 7.5, 5.5, 7, 8][i], note: ['', 'Late night', 'Morning walk', '', 'Busy day', '', 'Saw friends'][i] }; }); } },
+    journal: { ali: /^(journal|diary|gratitude|stories)$/, label: 'Journal', add: 'entry', icon: IC.book, sub: 'A few lines a day. Use a prompt if you are stuck.',
+      cols: [c('date', 'Date', 'date', 140), c('prompt', 'Prompt', 'select', 200, ['Today I am grateful for', 'A small win', 'Something I learned', 'What I want to let go of', 'Free write']), c('entry', 'Entry', 'text', 380)],
+      sum: [['Entries', 'count']],
+      demo: function(D){ return [{ date: D(-2), prompt: 'A small win', entry: 'Got up on the first alarm and had a calm morning.' }, { date: D(-1), prompt: 'Today I am grateful for', entry: 'A long phone call with an old friend.' }]; } },
+    challenges: { ali: /^(challenges|challenge)$/, label: '30-Day Challenges', add: 'challenge', icon: IC.bolt, sub: 'Pick a challenge, set a start date and count the days you stick to it.',
+      cols: [c('name', 'Challenge', 'text', 200), c('start', 'Started', 'date', 140), c('days', 'Days', 'num', 80), c('doneN', 'Days done', 'num', 90), { k: 'pct', h: 'Progress', type: 'calc', calc: { fn: 'pxChalPct' }, w: 100 }, c('done', 'Finished', 'check')],
+      sum: [['Challenges', 'count'], ['Finished', 'done']],
+      demo: function(D){ return [{ name: 'No phone after 10pm', start: D(-18), days: 30, doneN: 15 }, { name: 'Drink 2 litres a day', start: D(-9), days: 30, doneN: 8 }, { name: 'Daily stretch', start: D(-40), days: 30, doneN: 30, done: true }]; } },
+    routinesT: { ali: /^(routines?|runner)$/, label: 'Routines', add: 'routine', icon: IC.clock, sub: 'Morning, evening and weekly routines written down, so they run on autopilot.',
+      cols: [c('name', 'Routine', 'text', 180), c('when', 'When', 'select', 120, ['Morning', 'Evening', 'Weekly', 'Monthly']), c('steps', 'Steps', 'text', 320), c('mins', 'Minutes', 'num', 90)],
+      sum: [['Routines', 'count'], ['Minutes', { agg: 'sum', field: 'mins', fmt: 'num' }]],
+      demo: function(){ return [{ name: 'Morning start', when: 'Morning', steps: 'Water; stretch; make bed; check today\'s plan', mins: 15 }, { name: 'Wind down', when: 'Evening', steps: 'Tidy 10 mins; lay out clothes; phone away', mins: 20 }, { name: 'Sunday reset', when: 'Weekly', steps: 'Laundry; meal plan; review week', mins: 60 }]; } },
+    mealplan: { ali: /^(mealplan|meals|menu|recipes)$/, label: 'Meal Plan', add: 'meal', icon: IC.cup, sub: 'Plan the week\'s meals once and the evenings take care of themselves.',
+      cols: [c('date', 'Day', 'date', 140), c('meal', 'Meal', 'select', 110, ['Breakfast', 'Lunch', 'Dinner', 'Snack']), c('dish', 'Dish', 'text', 220), c('notes', 'Notes', 'text', 200)],
+      sum: [['Meals planned', 'count']],
+      demo: function(D){ return [{ date: D(0), meal: 'Dinner', dish: 'Veggie chilli' }, { date: D(1), meal: 'Dinner', dish: 'Chicken traybake' }, { date: D(2), meal: 'Dinner', dish: 'Pasta bake', notes: 'Make double, freeze half' }, { date: D(3), meal: 'Dinner', dish: 'Fish tacos' }]; } },
+    appts: { ali: /^(appts|appointments|visits|showings|sessions)$/, label: 'Appointments', add: 'appointment', icon: IC.cal, sub: 'Every appointment with time, place and what to bring.',
+      cols: [c('date', 'Date', 'date', 140), c('time', 'Time', 'text', 80), c('what', 'Appointment', 'text', 200), c('where', 'Where', 'text', 160), c('bring', 'Bring or ask', 'text', 200), c('done', 'Done', 'check')],
+      sum: [['Appointments', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ date: D(3), time: '09:30', what: 'Dentist check-up', where: 'High St Dental' }, { date: D(10), time: '14:00', what: 'GP review', where: 'Health centre', bring: 'List of questions' }, { date: D(-6), time: '11:00', what: 'Eye test', where: 'Optician', done: true }]; } },
+    meds: { ali: /^(meds|medications)$/, label: 'Medications', add: 'medication', icon: IC.shield, sub: 'What to take, how much and when, plus when to reorder.',
+      cols: [c('name', 'Medication', 'text', 180), c('dose', 'Dose', 'text', 110), c('when', 'When', 'text', 140), c('reorder', 'Reorder by', 'date', 140), c('notes', 'Notes', 'text', 200)],
+      sum: [['Medications', 'count']],
+      demo: function(D){ return [{ name: 'Vitamin D', dose: '1 tablet', when: 'Morning', reorder: D(25) }, { name: 'Allergy relief', dose: '10 mg', when: 'As needed', reorder: D(60) }]; } },
+    questions: { ali: /^(questions)$/, label: 'Questions to Ask', add: 'question', icon: IC.note, sub: 'Write questions down as you think of them, then note the answers.',
+      cols: [c('q', 'Question', 'text', 260), c('for', 'Ask who', 'text', 140), c('answer', 'Answer', 'text', 260), c('asked', 'Asked', 'check')],
+      sum: [['Questions', 'count'], ['Asked', 'done']],
+      demo: function(){ return [{ q: 'What are the next steps?', for: 'Main contact' }, { q: 'Is there anything I should avoid?', for: 'Specialist', answer: 'Keep a daily log for two weeks', asked: true }]; } },
+    timetable: { ali: /^(timetable|classes|schedule)$/, label: 'Timetable', add: 'slot', icon: IC.cal, sub: 'Your week at a glance: classes, lessons and regular commitments.',
+      cols: [c('day', 'Day', 'select', 120, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']), c('time', 'Time', 'text', 90), c('what', 'What', 'text', 200), c('where', 'Where', 'text', 140), c('notes', 'Notes', 'text', 180)],
+      sum: [['Slots', 'count']],
+      demo: function(){ return [{ day: 'Monday', time: '09:00', what: 'Maths', where: 'Room 4' }, { day: 'Tuesday', time: '11:00', what: 'English', where: 'Library' }, { day: 'Wednesday', time: '14:00', what: 'Science lab', where: 'Lab 2' }, { day: 'Thursday', time: '16:00', what: 'Club', where: 'Hall' }]; } },
+    readinglist: { ali: /^(reading|readinglist|books)$/, label: 'Reading List', add: 'book', icon: IC.book, sub: 'Books to read, reading now and finished, with a quick rating.',
+      cols: [c('title', 'Title', 'text', 220), c('author', 'Author', 'text', 160), c('status', 'Status', 'select', 120, ['To read', 'Reading', 'Finished']), c('rating', 'Rating', 'select', 90, ['5', '4', '3', '2', '1']), c('notes', 'Notes', 'text', 200)],
+      sum: [['Books', 'count'], ['Finished', 'done']],
+      demo: function(){ return [{ title: 'Atomic Habits', author: 'James Clear', status: 'Finished', rating: '5' }, { title: 'Deep Work', author: 'Cal Newport', status: 'Reading' }, { title: 'The Psychology of Money', author: 'Morgan Housel', status: 'To read' }]; } },
+    revision: { ali: /^(revision|studylog|exams)$/, label: 'Revision Plan', add: 'topic', icon: IC.check, sub: 'Break each exam into topics and rate how confident you feel.',
+      cols: [c('topic', 'Topic', 'text', 200), c('subject', 'Subject', 'text', 140), c('conf', 'Confidence', 'select', 130, ['Not started', 'Shaky', 'Getting there', 'Confident']), c('next', 'Revise again', 'date', 140), c('done', 'Done', 'check')],
+      sum: [['Topics', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ topic: 'Algebra', subject: 'Maths', conf: 'Getting there', next: D(2) }, { topic: 'Cell biology', subject: 'Science', conf: 'Shaky', next: D(1) }, { topic: 'Poetry', subject: 'English', conf: 'Confident', done: true }]; } },
+    extras: { ali: /^(extras|activities|clubs)$/, label: 'Activities & Clubs', add: 'activity', icon: IC.star, sub: 'Clubs, sports, volunteering and achievements worth remembering.',
+      cols: [c('name', 'Activity', 'text', 200), c('role', 'Role', 'text', 140), c('hrs', 'Hours a week', 'num', 110), c('from', 'Since', 'date', 140), c('notes', 'Achievements', 'text', 220)],
+      sum: [['Activities', 'count'], ['Hours a week', { agg: 'sum', field: 'hrs', fmt: 'num' }]],
+      demo: function(D){ return [{ name: 'Football club', role: 'Player', hrs: 3, from: D(-400) }, { name: 'Food bank', role: 'Volunteer', hrs: 2, from: D(-200), notes: '100 hours award' }]; } },
+    decor: { ali: /^(decor|theme)$/, label: 'Theme & Decor', add: 'item', icon: IC.star, sub: 'Colours, decorations and who is making or buying each piece.',
+      cols: [c('item', 'Item', 'text', 200), c('area', 'Where', 'text', 140), c('cost', 'Cost', 'money', 100), c('who', 'Who', 'text', 120), c('got', 'Sorted', 'check')],
+      sum: [['Items', 'count'], ['Cost', { agg: 'sum', field: 'cost' }]],
+      demo: function(){ return [{ item: 'Balloon arch', area: 'Entrance', cost: 45, who: 'Me', got: true }, { item: 'Table centrepieces', area: 'Tables', cost: 60, who: 'Jo' }, { item: 'Fairy lights', area: 'Garden', cost: 25, who: 'Me' }]; } },
+    games: { ali: /^(games|activities|entertainment)$/, label: 'Games & Activities', add: 'activity', icon: IC.bolt, sub: 'What happens when, what you need for it and who is running it.',
+      cols: [c('time', 'Time', 'text', 90), c('name', 'Activity', 'text', 200), c('need', 'What you need', 'text', 200), c('who', 'Who runs it', 'text', 130), c('ready', 'Ready', 'check')],
+      sum: [['Activities', 'count'], ['Ready', 'done']],
+      demo: function(){ return [{ time: '14:30', name: 'Welcome game', need: 'Name cards, pens', who: 'Jo', ready: true }, { time: '15:15', name: 'Quiz', need: 'Questions, prizes', who: 'Sam' }, { time: '16:00', name: 'Cake and photos', need: 'Candles, lighter', who: 'Me' }]; } },
+    thankyou: { ali: /^(thankyou|gifts|giftsrec)$/, label: 'Gifts & Thank-Yous', add: 'gift', icon: IC.gift, sub: 'Note each gift as it arrives and tick off the thank-you.',
+      cols: [c('from', 'From', 'text', 180), c('gift', 'Gift', 'text', 200), c('recd', 'Received', 'date', 140), c('thx', 'Thanked', 'check')],
+      sum: [['Gifts', 'count'], ['Thanked', 'done']],
+      demo: function(D){ return [{ from: 'Aunt May', gift: 'Photo frame', recd: D(-3), thx: true }, { from: 'The Lees', gift: 'Gift card', recd: D(-2) }, { from: 'Chris', gift: 'Flowers', recd: D(-1) }]; } },
+    photos: { ali: /^(photos|shotlist)$/, label: 'Photo Shot List', add: 'shot', icon: IC.star, sub: 'The photos you don\'t want to miss, and who is taking them.',
+      cols: [c('shot', 'Shot', 'text', 240), c('who', 'Who is in it', 'text', 180), c('when', 'When', 'text', 110), c('done', 'Got it', 'check')],
+      sum: [['Shots', 'count'], ['Done', 'done']],
+      demo: function(){ return [{ shot: 'Everyone together', who: 'All guests', when: 'Start' }, { shot: 'Cake moment', who: 'Host and family', when: 'Middle' }, { shot: 'Decor details', who: '', when: 'Before guests', done: true }]; } },
+    packing: { ali: /^(packing|bag)$/, label: 'Packing List', add: 'item', icon: IC.check, sub: 'Everything to bring, by bag, ticked off as it goes in.',
+      cols: [c('item', 'Item', 'text', 200), c('bag', 'Bag', 'select', 120, ['Main bag', 'Hand luggage', 'Car', 'Box', 'Other']), c('qty', 'Qty', 'num', 70), c('packed', 'Packed', 'check')],
+      sum: [['Items', 'count'], ['Packed', 'done']],
+      demo: function(){ return [{ item: 'Chargers', bag: 'Hand luggage', qty: 2, packed: true }, { item: 'Snacks', bag: 'Car', qty: 4 }, { item: 'First aid kit', bag: 'Main bag', qty: 1 }]; } },
+    inventory: { ali: /^(inventory|boxes|items|stock)$/, label: 'Home Inventory', add: 'item', icon: IC.home, sub: 'What you own, where it lives and what it is worth: handy for insurance and moves.',
+      cols: [c('item', 'Item', 'text', 200), c('room', 'Room', 'text', 130), c('value', 'Value', 'money', 100), c('bought', 'Bought', 'date', 140), c('serial', 'Serial or model', 'text', 160)],
+      sum: [['Items', 'count'], ['Value', { agg: 'sum', field: 'value' }]],
+      demo: function(D){ return [{ item: 'TV', room: 'Living room', value: 650, bought: D(-500), serial: 'LG 55-UQ' }, { item: 'Washing machine', room: 'Kitchen', value: 420, bought: D(-900) }, { item: 'Laptop', room: 'Office', value: 900, bought: D(-300) }]; } },
+    maint: { ali: /^(maint|maintenance|upkeep|repairs)$/, label: 'Maintenance Schedule', add: 'job', icon: IC.tool, sub: 'Regular jobs that keep things running: when they were last done and when they are due.',
+      cols: [c('job', 'Job', 'text', 200), c('every', 'Every', 'select', 110, ['Month', '3 months', '6 months', 'Year']), c('last', 'Last done', 'date', 140), c('next', 'Next due', 'date', 140), c('who', 'Who', 'text', 120)],
+      sum: [['Jobs', 'count']],
+      demo: function(D){ return [{ job: 'Boiler service', every: 'Year', last: D(-300), next: D(65), who: 'Gas engineer' }, { job: 'Clean gutters', every: '6 months', last: D(-150), next: D(30) }, { job: 'Test smoke alarms', every: 'Month', last: D(-28), next: D(2) }]; } },
+    warranties: { ali: /^(warranties|manuals)$/, label: 'Warranties & Manuals', add: 'item', icon: IC.shield, sub: 'Warranty end dates and where the manual is, for everything you\'d need to claim on.',
+      cols: [c('item', 'Item', 'text', 200), c('ends', 'Warranty ends', 'date', 150), c('where', 'Receipt or manual', 'text', 200), c('notes', 'Notes', 'text', 180)],
+      sum: [['Items', 'count']],
+      demo: function(D){ return [{ item: 'Fridge freezer', ends: D(400), where: 'Kitchen drawer' }, { item: 'Vacuum', ends: D(90), where: 'Email: order 18822' }]; } },
+    trades: { ali: /^(trades|contractors|crew|quotes)$/, label: 'Tradespeople', add: 'trade', icon: IC.tool, sub: 'Plumbers, electricians and helpers you trust, with quotes and notes.',
+      cols: [c('name', 'Name', 'text', 180), c('trade', 'Trade', 'text', 130), c('phone', 'Phone', 'text', 140), c('quote', 'Last quote', 'money', 110), c('rating', 'Rating', 'select', 90, ['5', '4', '3', '2', '1'])],
+      sum: [['Contacts', 'count']],
+      demo: function(){ return [{ name: 'Dan Price', trade: 'Plumber', phone: '07700 900111', quote: 180, rating: '5' }, { name: 'Bright Sparks', trade: 'Electrician', phone: '07700 900222', quote: 320, rating: '4' }]; } },
+    school: { ali: /^(school|schools)$/, label: 'School Info', add: 'item', icon: IC.book, sub: 'Term dates, clubs, kit days and the key school contacts for each child.',
+      cols: [c('child', 'Child', 'text', 130), c('what', 'What', 'text', 220), c('date', 'Date', 'date', 140), c('notes', 'Notes', 'text', 220)],
+      sum: [['Items', 'count']],
+      demo: function(D){ return [{ child: 'Mia', what: 'PE kit day (Tuesdays)', notes: 'Trainers too' }, { child: 'Leo', what: 'School trip payment', date: D(6) }, { child: 'Mia', what: 'Parents evening', date: D(14) }]; } },
+    places: { ali: /^(places|restaurants|food)$/, label: 'Places to Eat', add: 'place', icon: IC.cup, sub: 'Restaurants and cafés to try, with booking details and what to order.',
+      cols: [c('name', 'Place', 'text', 180), c('area', 'Area', 'text', 130), c('when', 'Booked for', 'date', 140), c('order', 'What to order', 'text', 200), c('tried', 'Tried', 'check')],
+      sum: [['Places', 'count'], ['Tried', 'done']],
+      demo: function(D){ return [{ name: 'Harbour Café', area: 'Old town', when: D(5), order: 'Seafood platter' }, { name: 'Little Pasta', area: 'Centre', order: 'Cacio e pepe', tried: true }]; } },
+    emergency: { ali: /^(emergency|safety)$/, label: 'Emergency Info', add: 'item', icon: IC.shield, sub: 'Emergency numbers, insurance, medical notes and embassy details, ready offline.',
+      cols: [c('what', 'What', 'text', 200), c('detail', 'Details', 'text', 260), c('phone', 'Phone', 'text', 150)],
+      sum: [['Items', 'count']],
+      demo: function(){ return [{ what: 'Emergency number', detail: 'Local emergency services', phone: '112' }, { what: 'Travel insurance', detail: 'Policy TRV-55102', phone: '+44 20 7946 0000' }, { what: 'Allergies', detail: 'Sam: penicillin' }]; } },
+    series: { ali: /^(series)$/, label: 'Series Tracker', add: 'series', icon: IC.book, sub: 'Keep track of where you are in every series and what comes next.',
+      cols: [c('name', 'Series', 'text', 200), c('author', 'Author', 'text', 150), c('read', 'Books read', 'num', 100), c('total', 'Books in series', 'num', 120), c('next', 'Next book', 'text', 200)],
+      sum: [['Series', 'count']],
+      demo: function(){ return [{ name: 'The Thursday Murder Club', author: 'Richard Osman', read: 3, total: 4, next: 'The Last Devil to Die' }, { name: 'Discworld', author: 'Terry Pratchett', read: 9, total: 41, next: 'Guards! Guards!' }]; } },
+    bookclub: { ali: /^(bookclub|club)$/, label: 'Book Club', add: 'meeting', icon: IC.people, sub: 'Book club picks, dates, hosts and what everyone thought.',
+      cols: [c('date', 'Date', 'date', 140), c('book', 'Book', 'text', 200), c('host', 'Host', 'text', 130), c('verdict', 'Group verdict', 'text', 220)],
+      sum: [['Meetings', 'count']],
+      demo: function(D){ return [{ date: D(-25), book: 'Tomorrow, and Tomorrow, and Tomorrow', host: 'Jess', verdict: 'Loved it, 4.5' }, { date: D(5), book: 'Lessons in Chemistry', host: 'Me' }]; } },
+    traditions: { ali: /^(traditions|advent)$/, label: 'Traditions & Activities', add: 'tradition', icon: IC.star, sub: 'Family traditions and festive activities, with dates so none get missed.',
+      cols: [c('name', 'Tradition', 'text', 220), c('date', 'Date', 'date', 140), c('who', 'Who', 'text', 140), c('done', 'Done', 'check')],
+      sum: [['Traditions', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ name: 'Decorate the tree', date: D(3), who: 'Everyone' }, { name: 'Bake gingerbread', date: D(8), who: 'Kids' }, { name: 'Light trail walk', date: D(12), who: 'Family' }]; } },
+    babyshop: { ali: /^(babyshop|prep|bag)$/, label: 'Baby Essentials', add: 'item', icon: IC.cart, sub: 'Everything to get before baby arrives, with prices and what is already sorted.',
+      cols: [c('item', 'Item', 'text', 200), c('room', 'For', 'select', 120, ['Nursery', 'Feeding', 'Changing', 'Out and about', 'Bath', 'Clothes']), c('price', 'Price', 'money', 100), c('got', 'Got it', 'check')],
+      sum: [['Items', 'count'], ['Cost', { agg: 'sum', field: 'price' }]],
+      demo: function(){ return [{ item: 'Cot and mattress', room: 'Nursery', price: 180, got: true }, { item: 'Car seat', room: 'Out and about', price: 150 }, { item: 'Bottles set', room: 'Feeding', price: 35 }]; } },
+    bucket: { ali: /^(bucket|dreams|yearlist)$/, label: 'Bucket List', add: 'dream', icon: IC.star, sub: 'Big and small things you want to do, see and try.',
+      cols: [c('dream', 'Dream', 'text', 240), c('kind', 'Type', 'select', 120, ['Travel', 'Experience', 'Learn', 'Make', 'Give']), c('when', 'Hoping by', 'date', 140), c('done', 'Done', 'check')],
+      sum: [['Dreams', 'count'], ['Done', 'done']],
+      demo: function(D){ return [{ dream: 'See the northern lights', kind: 'Travel', when: D(300) }, { dream: 'Learn to swim properly', kind: 'Learn', when: D(180) }, { dream: 'Run a 10k', kind: 'Experience', done: true }]; } },
+    brand: { ali: /^(brand|collabs|deals)$/, label: 'Brand Deals', add: 'deal', icon: IC.coin, sub: 'Brand collaborations with fees, deadlines and what you owe them.',
+      cols: [c('brand', 'Brand', 'text', 180), c('deliver', 'Deliverables', 'text', 200), c('fee', 'Fee', 'money', 100), c('due', 'Due', 'date', 140), c('status', 'Status', 'select', 110, ['Pitched', 'Agreed', 'Delivered', 'Paid'])],
+      sum: [['Deals', 'count'], ['Fees', { agg: 'sum', field: 'fee' }]],
+      demo: function(D){ return [{ brand: 'Bloom Skincare', deliver: '1 reel + 3 stories', fee: 450, due: D(9), status: 'Agreed' }, { brand: 'Mug & Co', deliver: '2 posts', fee: 200, due: D(-5), status: 'Paid' }]; } },
+    pbs: { ali: /^(pbs|records|bests)$/, label: 'Personal Bests', add: 'record', icon: IC.star, sub: 'Your best times, weights and distances. Beat them one by one.',
+      cols: [c('what', 'What', 'text', 200), c('best', 'Best', 'text', 120), c('date', 'Date', 'date', 140), c('next', 'Next target', 'text', 140)],
+      sum: [['Records', 'count']],
+      demo: function(D){ return [{ what: '5k run', best: '27:40', date: D(-20), next: '26:59' }, { what: 'Plank', best: '2:15', date: D(-8), next: '3:00' }]; } },
+    foodlog: { ali: /^(foodlog|meals|food)$/, label: 'Food & Water Log', add: 'day', icon: IC.cup, sub: 'What you ate and drank each day. Spot patterns with how you feel.',
+      cols: [c('date', 'Date', 'date', 140), c('meals', 'Meals', 'text', 260), c('water', 'Glasses of water', 'num', 130), c('feel', 'How I felt', 'select', 120, ['Great', 'Fine', 'Sluggish', 'Unwell'])],
+      sum: [['Days', 'count'], ['Average water', { agg: 'avg', field: 'water' }]],
+      demo: function(D){ return [{ date: D(-2), meals: 'Oats; soup; stir fry', water: 7, feel: 'Great' }, { date: D(-1), meals: 'Toast; sandwich; pizza', water: 4, feel: 'Sluggish' }]; } }
+  };
+  window.PX_AGG = window.PX_AGG || {}; window.PX_CALC = window.PX_CALC || {};
+  window.PX_AGG.pxSubYear = function(rows, st, a){ var F = { Month: 12, Year: 1, Week: 52, Quarter: 4 }; return a.money(rows.filter(function(r){ return r.keep !== 'Cancel'; }).reduce(function(x, r){ return x + P.n(r.cost) * (F[r.freq] || 12); }, 0)); };
+  window.PX_AGG.pxShopTot = function(rows, st, a){ return a.money(rows.reduce(function(x, r){ return x + P.n(r.qty || 1) * P.n(r.price); }, 0)); };
+  window.PX_AGG.pxDoneSum = function(rows, st, a){ return a.money(rows.filter(function(r){ return r.done; }).reduce(function(x, r){ return x + P.n(r.amt); }, 0)); };
+  window.PX_CALC.pxPriceProfit = function(r){ return P.n(r.price) - P.n(r.mat) - P.n(r.hrs) * P.n(r.rate) - P.n(r.fees); };
+  window.PX_CALC.pxTaxAside = function(r){ return P.n(r.profit) * P.n(r.rate || 20) / 100; };
+  window.PX_CALC.pxChalPct = function(r){ return P.n(r.days) ? Math.min(100, Math.round(P.n(r.doneN) / P.n(r.days) * 100)) + '%' : ''; };
+
+  /* which list pages suit which app (by the app's own sections) */
+  function family(C){
+    var I = ids(C), h = function(){ for (var i = 0; i < arguments.length; i++) if (I.indexOf(arguments[i]) > -1) return true; return false; };
+    if (h('guests') && h('runsheet')) return ['decor', 'games', 'thankyou', 'photos', 'packing', 'contacts', 'todo', 'notes'];
+    if (h('giftlist', 'advent')) return ['traditions', 'decor', 'thankyou', 'wishlist', 'packing', 'contacts', 'notes'];
+    if (h('debts') && h('payments')) return ['sinking', 'subs', 'savegoals', 'networth', 'challenge52', 'wishlist', 'shopping'];
+    if (h('funds', 'deposits')) return ['challenge52', 'wishlist', 'debts', 'subs', 'networth', 'shopping', 'sinking'];
+    if (h('assets') && h('snapshots')) return ['invest', 'savegoals', 'sinking', 'subs', 'challenge52', 'wishlist'];
+    if (h('bills') && h('spending', 'subs', 'payments') || h('paychecks')) return ['savegoals', 'debts', 'sinking', 'subs', 'wishlist', 'shopping', 'networth', 'challenge52'];
+    if (h('dump', 'plate', 'wins')) return ['mealplan', 'appts', 'challenges', 'shopping', 'journal', 'bucket', 'readinglist', 'contacts'];
+    if (h('feeds', 'names', 'bag')) return ['babyshop', 'appts', 'questions', 'journal', 'shopping', 'contacts', 'docs'];
+    if (h('meds', 'flares', 'periods')) return ['appts', 'moodlog', 'foodlog', 'questions', 'journal', 'meds', 'contacts'];
+    if (h('assignments', 'lessons', 'colleges', 'studylog', 'students')) return ['timetable', 'revision', 'readinglist', 'extras', 'appts', 'todo', 'contacts'];
+    if (h('members', 'kids', 'handovers')) return ['mealplan', 'appts', 'school', 'shopping', 'contacts', 'todo', 'docs'];
+    if (h('stops', 'crew')) return ['places', 'emergency', 'packing', 'docs', 'contacts', 'todo'];
+    if (h('chores', 'boxes', 'rooms', 'plants', 'properties', 'units', 'bookings')) return ['inventory', 'maint', 'warranties', 'trades', 'shopping', 'todo', 'contacts', 'docs'];
+    if (h('sales', 'orders', 'income', 'items', 'shifts', 'livestock', 'quotes') && h('expenses', 'costs', 'materials')) return ['suppliers', 'pricing', 'marketing', 'taxsets', 'clients', 'mileage', 'followups', 'templates', 'goals'];
+    if (h('meetings')) return ['followups', 'templates', 'goals', 'docs', 'review', 'notes', 'readinglist', 'moodlog'];
+    if (h('clients', 'contacts', 'leads', 'applications', 'deals', 'hours')) return ['followups', 'templates', 'appts', 'goals', 'mileage', 'todo', 'notes'];
+    if (h('posts')) return ['brand', 'templates', 'marketing', 'followups', 'challenges', 'goals', 'todo', 'notes'];
+    if (h('habits')) return ['moodlog', 'journal', 'challenges', 'routinesT', 'goals', 'readinglist', 'bucket'];
+    if (h('workouts')) return ['mealplan', 'foodlog', 'moodlog', 'challenges', 'appts', 'journal', 'shopping'];
+    if (h('checkins', 'days')) return ['appts', 'moodlog', 'foodlog', 'questions', 'journal', 'meds', 'contacts'];
+    if (h('recipes')) return ['foodlog', 'challenges', 'goals', 'notes', 'contacts'];
+    if (h('books')) return ['series', 'bookclub', 'challenges', 'bucket', 'notes'];
+    if (h('people', 'unions')) return ['docs', 'questions', 'todo', 'notes'];
+    if (h('resolutions', 'events', 'tasks', 'dreams')) return ['moodlog', 'journal', 'challenges', 'routinesT', 'readinglist', 'bucket', 'mealplan'];
+    return [];
+  }
+  function avg(f){ var n = 'pxAvg_' + f; window.PX_AGG[n] = window.PX_AGG[n] || function(rows){ var v = rows.map(function(r){ return parseFloat(r[f]); }).filter(function(x){ return !isNaN(x); }); return v.length ? String(Math.round(v.reduce(function(p, q){ return p + q; }, 0) / v.length * 10) / 10) : '–'; }; return { agg: 'fn', fn: n }; }
+  var SHARED = ['goals', 'todo', 'contacts', 'notes', 'docs', 'review'];
+  function hasLike(C, id){ var a = L[id].ali; return (C.sections || []).some(function(s){ return s.id === id || s.id === 'px_' + id || (a && a.test(s.id)); }); }
+  function hasKind(C, re){ return (C.sections || []).some(function(s){ return s.kind && re.test(s.kind) || re.test(s.id); }); }
+
+  P.pack(function(C){ return content(C) < TARGET - 1 && (C.sections || []).some(function(s){ return s.cols; }); }, function(C){
+    var G = C.navGroups = C.navGroups || null, start = content(C);
+    var datedApp = (C.sections || []).some(function(s){ return dateCol(s); });
+    function group(label, at){ if (!G) return; if (G.some(function(g){ return g.label === label; })) return; G.splice(Math.min(at, G.length), 0, { label: label, ids: [] }); }
+    group('Insights', 1); group('Organise', 99);
+    var gen = [];
+    if (datedApp && !hasKind(C, /^(calendar|month|billcal|pxCal|cal)$/)) gen.push({ id: 'pxcal', kind: 'pxCal', label: 'Calendar', sub: 'Everything with a date, on one month calendar. Tap an entry to open it.', icon: IC.cal });
+    if (datedApp) gen.push({ id: 'pxagenda', kind: 'pxAgenda', label: 'Coming Up', sub: 'What is overdue, due today and coming up next, from every list in the app.', icon: IC.clock });
+    gen.push({ id: 'pxreport', kind: 'pxReport', label: 'Reports', sub: 'Totals, breakdowns and 12-month trends for every list, worked out for you.', icon: IC.chart });
+    if (datedApp && !hasKind(C, /^(year|pxYear|review)$/)) gen.push({ id: 'pxyear', kind: 'pxYear', label: 'Year in Review', sub: 'Your year month by month: how busy each list was and your biggest months.', icon: IC.star });
+    gen.forEach(function(sec){ if (content(C) < TARGET) P.addPage(C, sec, null, 'Insights'); });
+    var want = family(C).concat(SHARED), added = [];
+    for (var i = 0; i < want.length && content(C) < TARGET; i++) { var id = want[i]; if (!L[id] || added.indexOf(id) > -1 || hasLike(C, id)) continue;
+      var d = L[id], sec = { id: 'px_' + id, label: d.label, addLabel: d.add, sub: d.sub, icon: d.icon, cols: JSON.parse(JSON.stringify(d.cols)), __pxlib: id,
+        summary: (d.sum || []).map(function(s){ return { label: s[0], value: s[1] === 'count' ? { agg: 'count' } : s[1] === 'done' ? { agg: 'fn', fn: 'pxDoneN' } : s[1].agg === 'avg' ? avg(s[1].field) : s[1] }; }) };
+      P.addPage(C, sec, null, 'Organise'); added.push(id); }
+    C.__pxAdded = added;
+  });
+  window.PX_AGG.pxDoneN = function(rows){ var n = 0; rows.forEach(function(r){ for (var k in r) if (/^(done|got|packed|thx|asked|tried|ready|bought|moved|pin)$/.test(k) && r[k] === true) { n++; return; } if (/^(Finished|Done|Paid|Delivered)$/.test(r.status || '')) n++; }); return String(n); };
+
+  /* sample rows for the new list pages (demo mode only), dated around the app's own sample data */
+  var dw;
+  function wrapDemo(){
+    var d0 = window.PX_DEMO;
+    window.PX_DEMO = function(st, dI){
+      if (d0) d0(st, dI); else if (window.WEDDING_DEMO) window.WEDDING_DEMO(st, dI);
+      var C = window.__CONFIG__ || {}, best = '';
+      Object.keys(st.data || {}).forEach(function(k){ var r = st.data[k]; if (!Array.isArray(r)) return; r.forEach(function(x){ for (var f in x) { var v = x[f]; if (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && v > best && v < '2031') best = v; } }); });
+      var real = new Date(); real.setHours(0, 0, 0, 0); var anchor = best && new Date(best + 'T00:00') > real ? new Date(best + 'T00:00') : real;
+      function D(off){ var x = new Date(anchor); x.setDate(x.getDate() + off); return P.iso(x); }
+      (C.sections || []).forEach(function(s){ if (!s.__pxlib || !L[s.__pxlib] || !L[s.__pxlib].demo) return; if ((st.data[s.id] || []).length) return;
+        st.data[s.id] = L[s.__pxlib].demo(D).map(function(r, i){ r._id = r._id || ('pxd' + s.id + i); return r; }); });
+    };
+  }
+  P.pack(function(C){ return C.__pxAdded && C.__pxAdded.length; }, function(){ if (!dw) { dw = 1; wrapDemo(); } });
 })();
 
 /* Feature: savings goal jars (2026-12-13 sample).
