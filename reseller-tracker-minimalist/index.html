@@ -1465,7 +1465,163 @@ html.dark.st-minimal .main{background-image:radial-gradient(color-mix(in srgb,va
 .st-minimal .nav-item .nav-label{letter-spacing:inherit!important;color:inherit!important;font:inherit!important;opacity:1!important;border:0!important;padding:0!important;text-transform:none!important}
 .st-minimal .nav-group{letter-spacing:.32em;font-size:9.5px;font-weight:700;color:var(--ink)}
 
-</style></head><body>
+</style><!--px-fit--><style id="px-fit-css">
+/* px-fit (2026-12-13): keep content inside its box in every app and style edition */
+.brand{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.08;min-width:0}
+.brand small{white-space:normal;line-height:1.35}
+.side-top{align-items:flex-start}
+.sidebar .collapse{flex:none}
+#content :where(img,svg,canvas,video,select){max-width:100%}
+#content :where(.home,.pk-grid,.bp-grid)>*{min-width:0}
+#content :where(.dcard,.dx-card,.card,.pk) :where(table){max-width:100%}
+/* product spots */
+#content form input,#content form select{min-width:0;max-width:100%}
+.rj-shelf{overflow-x:auto!important}
+.st-retro .dx-hero .dx-btn.ghost{background:var(--surface)}
+.dx-hero>.dx-hero-main,.dx-hero>.dx-hero-side{position:relative;z-index:1}
+@media(min-width:641px) and (max-width:1100px){.dx-hero.bp-hero{grid-template-columns:minmax(0,1fr) auto}.dx-hero.bp-hero .dx-hero-main{min-width:0}.dx-hero.bp-hero .dx-hero-main>*{flex-wrap:wrap}}
+@media(max-width:560px){.je-tab{grid-template-columns:1fr}.je-tab b{grid-row:auto;font-size:19px;margin-top:2px}}
+.pxfit-ell{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;max-width:100%!important}
+.pxfit-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.pxfit-ib{display:inline-block!important;vertical-align:bottom}
+</style><script id="px-fit-js">
+/* px-fit: after every render, find text that runs outside its card, chip or bar and fit it:
+   short text (numbers, %) is scaled down, a count that sticks out of its own bar widens the bar,
+   longer text is shortened with "..." (full text on hover). */
+(function(){
+  if (window.__pxFit) return; window.__pxFit = 1;
+  var busy = false, timer = 0;
+  function isBox(cs){
+    var bg = cs.backgroundColor, hasBg = bg && bg !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(bg);
+    var bw = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    return hasBg || (bw > 0 && cs.borderLeftStyle !== 'none') || (cs.boxShadow && cs.boxShadow !== 'none') || /(hidden|clip)/.test(cs.overflowX);
+  }
+  function ownText(e){ for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) return n.textContent.trim(); return ''; }
+  function textRect(e){ var r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+  function fit(){
+    busy = true;
+    try {
+      var root = document.querySelector('.shell') || document.body;
+      // 0. containers: rows that are wider than their box wrap, grids let their columns shrink,
+      //    and tables wider than their card scroll sideways inside it instead of spilling out
+      var cont = root.querySelectorAll('#content *');
+      for (var j = 0; j < cont.length; j++) {
+        var c = cont[j], ccs = getComputedStyle(c);
+        if (c.tagName === 'TABLE') {
+          var pp = c.parentElement; if (!pp || pp.classList.contains('pxfit-scroll')) continue;
+          var sc = false; for (var q = pp, m = 0; q && m < 4; q = q.parentElement, m++) if (/(auto|scroll)/.test(getComputedStyle(q).overflowX)) { sc = true; break; }
+          if (!sc && c.getBoundingClientRect().width > pp.clientWidth + 2) { var w = document.createElement('div'); w.className = 'pxfit-scroll'; pp.insertBefore(w, c); w.appendChild(c); }
+          continue;
+        }
+        if (ccs.display === 'none' || /(auto|scroll)/.test(ccs.overflowX) || c.closest('svg')) continue;
+        if (c.scrollWidth <= c.clientWidth + 2 || c.clientWidth < 20) continue;
+        // only act when an in-flow child really sticks out (not an absolutely placed label)
+        var cr = c.getBoundingClientRect(), lim = cr.right - parseFloat(ccs.borderRightWidth) + 1, sticks = false;
+        for (var y = 0; y < c.children.length; y++) { var ch = c.children[y], chs = getComputedStyle(ch); if (chs.position === 'absolute' || chs.position === 'fixed' || chs.display === 'none') continue; if (ch.getBoundingClientRect().right > lim + 1) { sticks = true; break; } }
+        if (!sticks) continue;
+        // a row inside that is wider than this box: let that row wrap
+        var fixedRow = false;
+        for (var y2 = 0; y2 < c.children.length; y2++) { var k2 = c.children[y2], ks = getComputedStyle(k2);
+          if (k2.getBoundingClientRect().right > lim + 1 && /flex/.test(ks.display) && !/column/.test(ks.flexDirection) && ks.flexWrap === 'nowrap' && ks.position !== 'absolute' && k2.children.length > 1) { k2.style.flexWrap = 'wrap'; k2.style.maxWidth = '100%'; fixedRow = true; } }
+        if (fixedRow || !/flex|grid/.test(ccs.display) || /column/.test(ccs.flexDirection)) continue;
+        var inScroll = false; for (var u = c.parentElement, v = 0; u && v < 8; u = u.parentElement, v++) if (/(auto|scroll)/.test(getComputedStyle(u).overflowX)) { inScroll = true; break; }
+        if (inScroll) continue;
+        var twin = 0, pa = c.parentElement; if (pa && c.className) for (var z = 0; z < pa.children.length; z++) if (pa.children[z] !== c && pa.children[z].className === c.className) twin++;
+        if (twin >= 2 && c.children.length > 4) {
+          // one row of a week/day grid: scroll the whole grid sideways together instead of breaking the rows
+          if (!/(auto|scroll)/.test(getComputedStyle(pa).overflowX)) { pa.style.overflowX = 'auto'; pa.style.maxWidth = '100%'; }
+        } else if (/flex/.test(ccs.display) && !/column/.test(ccs.flexDirection) && ccs.flexWrap === 'nowrap' && c.children.length > 1) {
+          var ov = false, prev = null;
+          for (var h = 0; h < c.children.length; h++) { var hr = c.children[h].getBoundingClientRect(); if (!hr.width) continue; if (prev && hr.left < prev - 2) { ov = true; break; } prev = hr.right; }
+          if (ov) { var zr = c.clientWidth / c.scrollWidth; if (c.children.length <= 6 && zr >= 0.7) c.style.zoom = zr.toFixed(3); } // overlapping pieces (e.g. circles): shrink the group a little to fit
+          else c.style.flexWrap = 'wrap';
+        }
+        else if (/grid/.test(ccs.display)) {
+          var tracks = ccs.gridTemplateColumns.split(' ').map(parseFloat).filter(function (v) { return v > 0; });
+          if (tracks.length > 2 && c.children.length > tracks.length * 1.5) { c.style.overflowX = 'auto'; continue; } // a table-like grid (rows x columns): scroll it sideways
+          for (var g = 0; g < c.children.length; g++) if (c.children[g].getBoundingClientRect().right > lim + 1) c.children[g].style.minWidth = '0';
+          var placed = /(^|\s)(home|dx|pk-grid|bp-grid|pk)(\s|$)/.test(c.className);
+          for (var g2 = 0; g2 < c.children.length && !placed; g2++) { var gs = getComputedStyle(c.children[g2]); if (gs.gridColumnStart !== 'auto' || gs.gridColumnEnd !== 'auto') placed = true; }
+          if (!placed && c.scrollWidth > c.clientWidth + 2 && tracks.length > 1) {
+            // one row of fixed-width cards that does not fit: let them flow onto more rows
+            var mn = Math.max(60, Math.min.apply(null, tracks)); c.style.gridTemplateColumns = 'repeat(auto-fill,minmax(' + Math.round(mn) + 'px,1fr))';
+          }
+        }
+      }
+      var els = root.querySelectorAll('#content *, .sidebar *');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i], tag = e.tagName;
+        if (/^(SCRIPT|STYLE|INPUT|SELECT|TEXTAREA|OPTION|svg|text|tspan|TD|TH)$/i.test(tag) || e.closest('svg')) continue;
+        if (e.closest('[aria-hidden="true"],.no-fit')) continue;
+        var t = ownText(e); if (!t) continue;
+        var cs = getComputedStyle(e);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed' || cs.color === 'rgba(0, 0, 0, 0)') continue;
+        var isAbs = cs.position === 'absolute';
+        var tr = textRect(e); if (tr.width < 1) continue;
+        if (e.getBoundingClientRect().height < 4) continue;
+        // 1. text spilling out of its own pill or bar
+        var er = e.getBoundingClientRect();
+        var self = isBox(cs) ? Math.max(er.left - tr.left, tr.right - er.right) : 0;
+        // 2. text running outside the card/chip that holds it
+        var box = null, over = 0, abs = false;
+        for (var a = e.parentElement, k = 0; a && k < 6 && a !== root; a = a.parentElement, k++) {
+          var acs = getComputedStyle(a);
+          if (/(auto|scroll)/.test(acs.overflowX)) break;
+          if (isBox(acs)) { var ar = a.getBoundingClientRect(); over = Math.max(ar.left - tr.left, tr.right - ar.right); box = a; break; }
+          if (acs.position === 'absolute' || acs.position === 'fixed') { abs = true; }
+        }
+        if ((abs || isAbs) && self <= 2) continue;
+        if (self > 2 && (isAbs || abs) && t.length <= 8) { if (!e.title) e.title = t; e.style.fontSize = '0'; continue; } // label too big for a positioned bar: hide it, keep the bar
+        if (self <= 2 && over <= 2) continue;
+        if (!e.title && t.length > 3) e.title = e.textContent.trim();
+        if (self > 2 && /^(BUTTON|A)$/.test(tag)) {
+          // a button squeezed narrower than its label: stop it shrinking and let its row wrap
+          e.style.flexShrink = '0'; var bp = e.parentElement, bpc = bp && getComputedStyle(bp);
+          if (bpc && /flex/.test(bpc.display) && bpc.flexWrap === 'nowrap') bp.style.flexWrap = 'wrap';
+          var tr3 = textRect(e), er3 = e.getBoundingClientRect(); if (Math.max(er3.left - tr3.left, tr3.right - er3.right) <= 2) continue;
+        }
+        if (self > 2 && t.length <= 6) {
+          // widen the bar/pill so its number fits
+          var need = Math.ceil(tr.width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4);
+          e.style.minWidth = need + 'px'; e.style.flexShrink = '0'; continue;
+        }
+        if (t.length <= 8) {
+          var outBy = function(){ var x = textRect(e), y = box ? box.getBoundingClientRect() : e.getBoundingClientRect(); return Math.max(y.left - x.left, x.right - y.right); };
+          // a short value (number, %) squeezed beside a label: let the row wrap so it drops onto its own line
+          var pe = e.parentElement, pcs0 = pe && getComputedStyle(pe);
+          if (pcs0 && /flex/.test(pcs0.display) && !/column/.test(pcs0.flexDirection) && pcs0.flexWrap === 'nowrap') {
+            pe.style.flexWrap = 'wrap'; if (outBy() <= 2) continue; pe.style.flexWrap = '';
+          }
+          // otherwise scale it down a little, then fall through to "..." if it still does not fit
+          var fs = parseFloat(cs.fontSize), avail = (box ? box.getBoundingClientRect().width : er.width) - 6;
+          var scale = Math.max(0.72, Math.min(1, avail / (tr.width + 2) * 0.98, (tr.width - Math.max(self, over)) / tr.width));
+          if (scale < 0.999) { e.style.fontSize = (fs * scale).toFixed(1) + 'px'; tr = textRect(e); er = e.getBoundingClientRect(); }
+          var still = box ? Math.max(box.getBoundingClientRect().left - tr.left, tr.right - box.getBoundingClientRect().right) : Math.max(er.left - tr.left, tr.right - er.right);
+          if (still <= 2) continue;
+        }
+        if (cs.display === 'inline') e.classList.add('pxfit-ib');
+        e.classList.add('pxfit-ell');
+        // an ellipsis needs a width limit: let the flex/grid parent shrink it
+        var p = e.parentElement; if (p && /flex|grid/.test(getComputedStyle(p).display)) e.style.minWidth = '0';
+        if (box) { var br = box.getBoundingClientRect(), bcs = getComputedStyle(box), r2 = e.getBoundingClientRect();
+          var room = Math.floor(br.right - parseFloat(bcs.paddingRight) - parseFloat(bcs.borderRightWidth) - Math.max(r2.left, br.left + parseFloat(bcs.paddingLeft)));
+          if (room > 8 && r2.width > room) e.style.maxWidth = room + 'px'; }
+      }
+    } catch (err) { }
+    busy = false;
+  }
+  function soon(){ if (busy) return; clearTimeout(timer); timer = setTimeout(function(){ requestAnimationFrame(fit); }, 60); }
+  function start(){
+    soon();
+    try { new MutationObserver(function(){ soon(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    addEventListener('resize', soon);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+    window.__pxFitRun = fit;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script><!--/px-fit-->
+</head><body>
   <div class="scrim" id="scrim"></div>
   <div class="shell">
     <aside class="sidebar" id="sidebar">
