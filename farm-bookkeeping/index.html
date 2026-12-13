@@ -1467,12 +1467,33 @@ html.dark .pk-tag.warn{background:#3d3220;color:#e9cf98}html.dark .pk-tag.bad{ba
   .ux-modal .ux-card{transition:transform .34s var(--pxm-spring),opacity .2s var(--pxm-ease)}
   .ux-modal:not(.show) .ux-card{transform:translateY(10px) scale(.96)}
   .save-state.pxm-saved::before{animation:pxmSaved .6s var(--pxm-spring)}
+  /* hover: every interactive thing answers the pointer */
+  @media (hover:hover){
+    .nav-item{transition:transform .22s var(--pxm-ease),background-color .2s var(--pxm-ease),color .2s var(--pxm-ease)}
+    .nav-item .nav-ic{transition:transform .28s var(--pxm-spring)}
+    .nav-item:not(.active):hover{transform:translateX(3px)}
+    .nav-item:hover .nav-ic{transform:scale(1.14) rotate(-6deg)}
+    :is(#content,.topbar,.top,header) button:not(:disabled):not(.rowdel):not(.nav-item):hover{translate:0 -1px;box-shadow:0 6px 16px color-mix(in srgb,var(--ink,#000) 12%,transparent)}
+    #content tbody tr>td{transition:background-color .18s var(--pxm-ease)}
+    #content tbody tr:hover>td{background-color:color-mix(in srgb,var(--accent,#c58) 6%,transparent)}
+    #content .rowdel{transition:transform .25s var(--pxm-spring),color .2s,background-color .2s}
+    #content .rowdel:hover{transform:rotate(90deg) scale(1.15);color:var(--bad,#c0392b)}
+    #content :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not(:focus):hover{border-color:color-mix(in srgb,var(--accent,#c58) 50%,transparent)!important}
+    #content input[type=checkbox]:hover{transform:scale(1.12)}
+    #content :is(.chip,.pill,.tag,[class*="-chip"],[class*="-pill"],[class*="-tag"]):hover{translate:0 -1px}
+    #content :is(.chip,.pill,.tag,[class*="-chip"],[class*="-pill"],[class*="-tag"]){transition:translate .2s var(--pxm-ease),box-shadow .2s var(--pxm-ease)}
+    #content .pxm-card{transition:translate .3s var(--pxm-ease),box-shadow .3s var(--pxm-ease)}
+    #content .pxm-card:hover{translate:0 -3px;box-shadow:0 14px 34px color-mix(in srgb,var(--ink,#000) 11%,transparent)}
+    #content a{transition:color .2s,opacity .2s}
+  }
+  #content input[type=checkbox]{transition:transform .2s var(--pxm-spring)}
   #content :is(input,select,textarea):focus{transition:box-shadow .2s var(--pxm-ease),border-color .2s var(--pxm-ease)}
 }
 @keyframes pxmSaved{0%{transform:scale(1)}40%{transform:scale(1.9);background:var(--good,#3c9a6b)}100%{transform:scale(1)}}
 .pxm-flash{border-radius:6px;animation:pxmFlash 1.1s var(--pxm-ease)}
 @keyframes pxmFlash{0%{background:color-mix(in srgb,var(--accent,#c58) 26%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#c58) 26%,transparent)}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
 .pxm-num{font-variant-numeric:tabular-nums}
+.pxm-burst{position:fixed;z-index:150;pointer-events:none;border-radius:50%;border:2px solid var(--accent,#c58);width:22px;height:22px;margin:-11px 0 0 -11px}
 .pxm-nav-ghost{position:fixed;z-index:3;pointer-events:none;border-radius:10px}
 .nav-item.pxm-nav-in{background:transparent!important;box-shadow:none!important}
 .pxm-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.18;transform:scale(0)}
@@ -1483,7 +1504,8 @@ html.dark .pk-tag.warn{background:#3d3220;color:#e9cf98}html.dark .pk-tag.bad{ba
 .pxm-toast button{all:unset;cursor:pointer;font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--surface,#fff) 16%,transparent);color:inherit;letter-spacing:.02em}
 .pxm-toast button:hover{background:color-mix(in srgb,var(--surface,#fff) 26%,transparent)}
 .pxm-toast i{position:absolute;left:0;bottom:0;height:2px;background:var(--accent,#c58);width:100%;transform-origin:left}
-@media print{.pxm-toasts,.pxm-nav-ghost{display:none!important}}
+@media print{.pxm-toasts,.pxm-burst{position:fixed;z-index:150;pointer-events:none;border-radius:50%;border:2px solid var(--accent,#c58);width:22px;height:22px;margin:-11px 0 0 -11px}
+.pxm-nav-ghost{display:none!important}}
 </style><script id="px-motion-js">
 /* px-motion: reacts to what the buyer does.
    - opening a tab: cards rise in one after another, numbers count up, bars and rings fill
@@ -1493,6 +1515,7 @@ html.dark .pk-tag.warn{background:#3d3220;color:#e9cf98}html.dark .pk-tag.bad{ba
    - sidebar: the highlight slides to the new tab; buttons ripple; "saved" dot pulses */
 (function(){
   if (window.__pxMotion) return; window.__pxMotion = 1;
+  try { if (/[?&]nofx=1/.test(location.search)) window.__NOFX = 1; } catch(e){}   // clean captures: ?nofx=1 turns all motion off
   function ok(){ try { return !window.__NOFX && !(matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return true; } }
   function api(){ try { return window.__PXAPI && window.__PXAPI(); } catch(e){ return null; } }
   function tr(s){ var a = api(); try { return a && a.t ? a.t(s) : s; } catch(e){ return s; } }
@@ -1685,6 +1708,34 @@ html.dark .pk-tag.warn{background:#3d3220;color:#e9cf98}html.dark .pk-tag.bad{ba
     an.onfinish = function(){ a.classList.remove('pxm-nav-in'); g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).onfinish = function(){ g.remove(); }; };
   }
 
+  /* ---------- ticks, dropdowns, cards ---------- */
+  function burst(el){
+    var r = el.getBoundingClientRect(); if (!r.width) return; var b = document.createElement('div'); b.className = 'pxm-burst'; b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + r.height / 2) + 'px'; document.body.appendChild(b);
+    b.animate([{ transform: 'scale(.4)', opacity: .7 }, { transform: 'scale(2.4)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = function(){ b.remove(); };
+  }
+  function tick(el, on){
+    try { el.animate(on ? [{ transform: 'scale(.6)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }] : [{ transform: 'scale(1)' }, { transform: 'scale(.8)' }, { transform: 'scale(1)' }], { duration: on ? 420 : 260, easing: 'cubic-bezier(.34,1.56,.64,1)' }); } catch(e){}
+    if (on) burst(el);
+    var row = el.closest('tr, li, label, .pk-li, [class*="item"], [class*="row"]');
+    if (row && row !== content && row.offsetHeight < 140) try { row.animate([{ backgroundColor: 'color-mix(in srgb, var(--accent) ' + (on ? 16 : 8) + '%, transparent)' }, { backgroundColor: 'transparent' }], { duration: 900, easing: 'ease-out' }); } catch(e){}
+  }
+  function pulse(el){ try { el.animate([{ transform: 'scale(1)', boxShadow: '0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent)' }, { transform: 'scale(1.04)', boxShadow: '0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.34,1.56,.64,1)' }); } catch(e){} }
+  // a checkbox that is NOT redrawn by the app (custom lists, setup toggles) still reacts
+  document.addEventListener('change', function(e){ var el = e.target; if (!ok() || !el || el.type !== 'checkbox') return; setTimeout(function(){ if (el.isConnected && !seen.has(el) && !el.classList.contains('fx-pop')) { seen.add(el); tick(el, el.checked); setTimeout(function(){ seen.delete(el); }, 600); } }, 0); }, true);
+  var cardTagged = new WeakSet();
+  function tagCards(){
+    var n = 0; (function walk(node, depth){
+      for (var c = node.firstElementChild; c && n < 120; c = c.nextElementSibling) {
+        if (/^(TABLE|svg|SCRIPT|INPUT|SELECT|TEXTAREA|BUTTON)$/.test(c.tagName)) continue;
+        if (cardTagged.has(c)) { n++; continue; }
+        if (depth >= 1 && c.offsetHeight < 420 && isCard(c) && !c.querySelector('table,input,textarea,select')) { cardTagged.add(c); c.classList.add('pxm-card'); n++; }
+        else if (depth < 6) walk(c, depth + 1);
+      }
+    })(content, 0);
+  }
+  var softUntil = 0;
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#content button, #content [role=tab], #content a, #content [data-m], #content [data-tab]'); if (b && !DEL.test(b.className + ' ' + (b.title || ''))) softUntil = Date.now() + 600; }, true);
+
   /* ---------- after every render ---------- */
   function scan(){
     if (!content) return;
@@ -1700,7 +1751,7 @@ html.dark .pk-tag.warn{background:#3d3220;color:#e9cf98}html.dark .pk-tag.bad{ba
         var dl = el.getBoundingClientRect(); if (dl.top > innerHeight * 1.3) return;
         rollNum(el, 0, p, Math.min(1000, 560 + Math.log10(Math.abs(p.n) + 1) * 90));
       } else if (k in prev && prev[k] !== p.n && flashes < 30) {
-        if (p.n > prev[k] && Math.abs(p.n) < 1000) { var lab = (el.parentElement && el.parentElement.textContent || '').slice(0, 80); if (/reached|achieved|completed?|done|paid off|finished|booked|confirmed|cleared/i.test(lab) && !/over|late|overdue|left|to do|todo/i.test(lab)) goal = /reach|goal|achiev/i.test(lab) ? 'g' : 'w'; }
+        if (p.n > prev[k] && Math.abs(p.n) < 1000) { var lab = (el.parentElement && el.parentElement.textContent || '').slice(0, 80); if (/reached|achieved|paid off|debts? cleared|goals? (met|hit)/i.test(lab) && !/over|late|overdue|left|to do|todo/i.test(lab)) goal = 'g'; }
         flashes++; rollNum(el, prev[k], p, 480); el.classList.remove('pxm-flash'); void el.offsetWidth; el.classList.add('pxm-flash');
         setTimeout(function(){ el.classList.remove('pxm-flash'); }, 1200);
       }
@@ -1717,6 +1768,30 @@ html.dark .pk-tag.warn{background:#3d3220;color:#e9cf98}html.dark .pk-tag.bad{ba
       if (entering) animRing(el, 0, r, 120 + Math.min(300, i * 40));
       else if (k in prev && Math.abs(prev[k] - r.pct) > .2) { animRing(el, prev[k], r, 0); if (prev[k] < 99.5 && r.pct >= 99.5 && GOODCTX.test(ctxText(el)) && !BADCTX.test(ctxText(el))) goal = true; }
     });
+    // checkboxes and dropdowns: react when their value changed in this render
+    var tb = 0, tbFlash = [];
+    content.querySelectorAll('input[type=checkbox], select').forEach(function(el, i){
+      if (i > 1500) return; var k = 'c' + keyOf(el), v = el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value; next[k] = v;
+      if (!motion || entering || !(k in prev) || prev[k] === v || seen.has(el)) return; seen.add(el);
+      if (el.type === 'checkbox') tick(el, !!el.checked); else pulse(el);
+    });
+    // custom toggles (buttons that gain "on" / "done" / aria-pressed): tick or pulse when they switch on
+    content.querySelectorAll('button, [role=checkbox], [role=switch], [aria-pressed], li[class], [class*="done"], [class*="tick"]').forEach(function(el, i){
+      if (i > 800 || el.tagName === 'INPUT') return;
+      var cn = typeof el.className === 'string' ? el.className : '', on = /(^|\s)(on|done|checked|is-done|is-on|active|selected|complete)(\s|$)/.test(cn) || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-checked') === 'true';
+      var k = 'o' + keyOf(el); next[k] = on ? 1 : 0;
+      if (!motion || entering || !(k in prev) || prev[k] === next[k] || seen.has(el)) return; seen.add(el);
+      if (/done|check|tick|step|task|habit|todo|rs\b|-rs/i.test(cn) || el.getAttribute('role') === 'checkbox') tick(el, on); else if (on) pulse(el);
+    });
+    if (!entering && motion) {
+      // numbers inside tables (calculated columns) roll too, unless the whole table shifted
+      var tds = content.querySelectorAll('tbody td'), lim = Math.min(tds.length, 3000);
+      for (var q = 0; q < lim; q++) { var td = tds[q], tgt = td.children.length === 1 && !td.firstElementChild.children.length && textNode(td.firstElementChild) ? td.firstElementChild : td; if (!textNode(tgt)) continue; var pp = parseNum(tgt.firstChild.data); if (!pp) continue; var kk = 't' + keyOf(tgt); next[kk] = pp.n; if (kk in prev && prev[kk] !== pp.n) tbFlash.push([tgt, prev[kk], pp]); }
+      if (tbFlash.length <= 8) tbFlash.forEach(function(x){ if (seen.has(x[0])) return; seen.add(x[0]); rollNum(x[0], x[1], x[2], 480); x[0].classList.remove('pxm-flash'); void x[0].offsetWidth; x[0].classList.add('pxm-flash'); });
+    } else content.querySelectorAll('tbody td').forEach(function(td, q){ if (q > 3000) return; var tgt = td.children.length === 1 && textNode(td.firstElementChild) ? td.firstElementChild : td; if (!textNode(tgt)) return; var pp = parseNum(tgt.firstChild.data); if (pp) next['t' + keyOf(tgt)] = pp.n; });
+    // an in-page switch (month pill, filter, view toggle) that redraws a lot: soft cross-fade
+    if (!entering && motion && softUntil > Date.now() && (flashes + tbFlash.length) > 3) { softUntil = 0; try { content.animate([{ opacity: .45, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); } catch(e){} }
+    tagCards();
     if (entering && motion) { riseCards(); slideNav(); }
     if (goal) celebrate(goal === 'w' ? tr('Nice work!') + ' ✦' : tr('Goal reached!') + ' ✦');
     prev = next; prevTab = tab;
