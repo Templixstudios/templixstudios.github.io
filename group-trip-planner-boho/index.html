@@ -2499,6 +2499,41 @@ html.dark .pxt-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) bright
 .gt-day .pxt-leg{margin:4px 0 4px 56px}
 @media(max-width:600px){.gt-day .pxt-leg{margin-left:10px}}
 .pxt-leg-go{grid-row:1;grid-column:3}
+/* in-app directions panel */
+.pxt-leg-go{border:0;background:none;cursor:pointer}
+.pxt-dir{position:fixed;inset:0;z-index:300;display:flex;justify-content:flex-end;pointer-events:none}
+.pxt-dir-bg{position:absolute;inset:0;background:rgba(20,14,16,.38);opacity:0;transition:opacity .25s;pointer-events:auto}
+.pxt-dir.on .pxt-dir-bg{opacity:1}
+.pxt-dir-p{position:relative;pointer-events:auto;width:min(480px,100%);height:100%;overflow:auto;background:var(--bg);color:var(--ink);box-shadow:-20px 0 50px rgba(0,0,0,.2);padding:18px 18px 28px;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:12px;font-family:var(--body,inherit)}
+.pxt-dir.on .pxt-dir-p{transform:none}
+.pxt-dir-h{display:flex;align-items:flex-start;gap:10px}
+.pxt-dir-h>div{flex:1;min-width:0}
+.pxt-dir-h small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pxt-dir-h b{display:block;font-family:var(--display,'Cormorant Garamond',serif);font-size:22px;font-weight:500;line-height:1.2}
+.pxt-dir-h b i{font-style:normal;color:var(--accent-text,var(--primary))}
+.pxt-dir-x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.pxt-dir-sum{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.pxt-dir-sum>div{flex:1;min-width:0}
+.pxt-dir-sum b{display:block;font-size:16px}
+.pxt-dir-sum small{display:block;font-size:12px;color:var(--muted)}
+.pxt-dir-sum svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pxt-dir-book{flex:none;background:var(--ink);color:var(--surface);border-radius:999px;padding:9px 14px;font:600 12.5px/1 var(--body,inherit);text-decoration:none}
+.pxt-dir .pxt-leg-modes button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pxt-dir-map{position:relative;height:260px;flex:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:color-mix(in srgb,var(--line) 45%,var(--bg))}
+html.dark .pxt-dir-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92)}
+.pxt-dir-map>.pxt-note{padding:20px;text-align:center}
+.pxt-dir-steps{list-style:none;margin:0;padding:0;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.pxt-dir-steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line)}
+.pxt-dir-steps li:last-child{border-bottom:0}
+.pxt-dir-steps li>span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-text,var(--primary));font-size:14px;font-weight:700}
+.pxt-dir-steps li>span svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.pxt-dir-steps b{display:block;font-size:13.5px;font-weight:600}
+.pxt-dir-steps small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pxt-dir-steps li.pxt-note{display:block;font-size:12.5px;color:var(--muted);font-style:italic}
+.pxt-dir-cr{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.pxt-dir-cr a{color:var(--accent-text,var(--primary))}
+.pxt-pop div button[data-pxt-dir]{font-weight:600}
+@media(max-width:600px){.pxt-dir-p{width:100%;padding:14px 14px 90px}.pxt-dir-map{height:220px}}
 
 /* Feature: savings goal jars */
 .gj-wrap{margin:4px 0 18px}
@@ -3681,7 +3716,7 @@ html.dark .pxt-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) bright
   function pinEl(p, n){ var e = document.createElement('div'); e.className = 'pxt-pin k-' + p.kind + (p.star ? ' star' : ''); e.innerHTML = '<span class="pxt-in">' + (p.kind === 'stop' ? '<b>' + n + '</b>' : (ICON[p.kind] || '')) + '</span>'; e.title = p.title; return e; }
   function popHTML(a, p, n){
     return '<div class="pxt-pop"><small>' + P.esc(p.kind === 'stop' ? T(a, 'Stop') + ' ' + n : p.L ? T(a, p.L.label) : p.sub) + '</small><b>' + P.esc(p.title) + '</b>' + (p.L && p.sub ? '<span>' + P.esc(p.sub) + '</span>' : '')
-      + '<div><a href="' + gmaps(p.ll, p.q) + '" target="_blank" rel="noopener">' + P.esc(T(a, 'Directions')) + ' ↗</a>' + (p.L ? '<button type="button" data-pxt-go="' + p.L.id + '">' + P.esc(T(a, 'Edit')) + '</button>' : '') + '</div></div>';
+      + '<div>' + (p.from ? '<button type="button" data-pxt-dir>' + P.esc(T(a, 'Directions')) + ' →</button>' : '<a href="' + gmaps(p.ll, p.q) + '" target="_blank" rel="noopener">' + P.esc(T(a, 'Open in maps')) + ' ↗</a>') + (p.L ? '<button type="button" data-pxt-go="' + p.L.id + '">' + P.esc(T(a, 'Edit')) + '</button>' : '') + '</div></div>';
   }
 
   /* ---------- the page ---------- */
@@ -3764,8 +3799,9 @@ html.dark .pxt-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) bright
       if (me.map) {
         me.markers.forEach(function(m){ m.remove(); }); me.markers = [];
         show.forEach(function(p){
-          var n = p.L ? num[p.L.id + p.i] : 0, el = pinEl(p, n);
+          var n = p.L ? num[p.L.id + p.i] : 0, el = pinEl(p, n); p.from = originFor(p, R, list);
           var mk = new maplibregl.Marker({ element: el, draggable: !!p.L, anchor: p.kind === 'dest' ? 'bottom' : 'center' }).setLngLat([p.ll.lon, p.ll.lat]).setPopup(new maplibregl.Popup({ offset: 16, closeButton: false, maxWidth: '260px' }).setHTML(popHTML(a, p, n))).addTo(me.map);
+          (function(p, mk){ mk.getPopup().on('open', function(){ var b = mk.getPopup().getElement().querySelector('[data-pxt-dir]'); if (b) b.onclick = function(){ var dk = km(p.from.ll, p.ll); mk.togglePopup(); openDir(a, { a: p.from.ll, b: p.ll, at: p.from.title, bt: p.title, k: p.r && p.r._go && MBY[p.r._go] && MBY[p.r._go].ok(dk) ? p.r._go : suggest(dk) }, function(k){ if (p.r) { p.r._go = k; a.save(); } }); }; }); })(p, mk);
           if (p.L) mk.on('dragend', function(){ var v = mk.getLngLat(); p.r._ll = { lat: +v.lat.toFixed(6), lon: +v.lng.toFixed(6), q: p.q }; a.save(); P.toast(T(a, 'Pin moved') + ': ' + p.title); draw(false); });
           me.markers.push(mk);
         });
@@ -3779,6 +3815,15 @@ html.dark .pxt-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) bright
       var ov = mapEl.querySelector('.pxt-empty'); if (empty && !ov) { ov = document.createElement('div'); ov.className = 'pxt-empty'; ov.innerHTML = '<b>' + P.esc(T(a, 'Your map is empty')) + '</b><span>' + P.esc(T(a, group ? 'Search above to add a place, or give your activities a “Where”.' : 'Search above to add a stop or a place to try, or fill in “Leaving from” and “Going to” in Setup.')) + '</span>'; mapEl.appendChild(ov); } else if (!empty && ov) ov.remove();
     }
     function arc(p, q){ var pts = [], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.sqrt(dx * dx + dy * dy), h = Math.min(d * 0.12, 8); for (var i = 0; i <= 24; i++) { var t = i / 24, bump = Math.sin(Math.PI * t) * h; pts.push([p[0] + dx * t - dy / (d || 1) * bump, p[1] + dy * t + dx / (d || 1) * bump]); } return pts; }
+    // where directions to a pin start: the previous stop, the hotel for that day, or the nearest stop
+    function originFor(p, R, list){
+      if (!p.L) return null; var st = R.stops;
+      if (p.kind === 'stop') { var i = st.indexOf(p); return i > 0 ? { ll: st[i - 1].ll, title: st[i - 1].r.stay || st[i - 1].title } : null; }
+      if (p.r && p.r.date && st.length) { var b = dayBase(a, p.r.date, true); var hit = b && st.filter(function(q){ return q.r === b; })[0]; if (hit) return { ll: hit.ll, title: hit.r.stay || hit.title }; }
+      var best = null, bd = 1e9; st.forEach(function(q){ var dd = km(q.ll, p.ll); if (dd < bd) { bd = dd; best = q; } });
+      if (best && bd > .05 && bd < 300) return { ll: best.ll, title: best.r.stay || best.title };
+      return null;
+    }
     function fitAll(show, all){ if (!me.map || !show.length) return; if (!all && show.some(function(p){ return p.L; })) show = show.filter(function(p){ return p.L; }); var b = new maplibregl.LngLatBounds(); show.forEach(function(p){ b.extend([p.ll.lon, p.ll.lat]); }); me.map.fitBounds(b, { padding: { top: 60, bottom: 50, left: 50, right: 50 }, maxZoom: 12.5, duration: 0 }); }
 
     function renderLists(list, R){
@@ -3893,7 +3938,7 @@ html.dark .pxt-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) bright
     var avail = MODES.filter(function(m){ return m.ok(d); }), k = mode && MBY[mode] && MBY[mode].ok(d) ? mode : suggest(d), m = MBY[k], e = est(k, d);
     return '<div class="pxt-leg" data-leg="' + P.esc(key) + '"><span class="pxt-leg-ic">' + micon(k) + '</span><div class="pxt-leg-m"><b>~' + mins(e.min) + ' ' + P.esc(k === 'walk' ? T(a, 'walk') : T(a, 'by') + ' ' + T(a, m.l)) + ' <span>' + price(a, e.cost) + (e.cost ? ' ' + P.esc(T(a, e.per === 'pp' ? 'each' : 'per ride')) : '') + '</span></b><small>' + dist(a, d * (k === 'walk' ? 1.25 : 1.3)) + (from ? ' · ' + P.esc(from) : '') + (mode ? '' : ' · ' + P.esc(T(a, 'suggested'))) + '</small></div>'
       + '<div class="pxt-leg-modes" role="group" aria-label="' + P.esc(T(a, 'How will you get there?')) + '">' + avail.map(function(x){ var ex = est(x.k, d); return '<button type="button" data-mode="' + x.k + '" class="' + (x.k === k ? 'on' : '') + '" aria-pressed="' + (x.k === k) + '" title="' + P.esc(T(a, x.l) + ' · ~' + mins(ex.min) + ' · ' + price(a, ex.cost)) + '">' + micon(x.k) + '<span>' + P.esc(T(a, x.l)) + '</span></button>'; }).join('') + '</div>'
-      + '<a class="pxt-leg-go" href="' + dirURL(m, P0, Q) + '" target="_blank" rel="noopener">' + P.esc(T(a, k === 'taxi' ? 'Book' : 'Directions')) + ' ↗</a></div>';
+      + '<button type="button" class="pxt-leg-go" data-dir>' + P.esc(T(a, 'Directions')) + ' →</button></div>';
   }
   function dayBase(a, iso, night){ var L = P.rows(a, 'stops').filter(function(r){ return r.place && r.arrive; });
     return L.filter(function(r){ return night ? r.arrive <= iso && (!r.leave || iso < r.leave) : r.arrive < iso && (!r.leave || iso <= r.leave); })[0] || null; }
@@ -3933,6 +3978,7 @@ html.dark .pxt-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) bright
         var A = seq[i - 1], B = seq[i], key = B.row ? '' : 'end-' + D.iso, mode = B.row ? B.row._go : x.go[key];
         var h = legHTML(a, A.ll, B.ll, mode, A.base === 1 ? T(a, 'from') + ' ' + A.title : B.base === 2 ? T(a, 'back to') + ' ' + B.title : '', B.row ? 'r' : key); if (!h) continue;
         var w = document.createElement('div'); w.innerHTML = h; var leg = w.firstChild; leg.__row = B.row || null; leg.__key = key;
+        var dk0 = km(A.ll, B.ll); leg.__dir = { a: A.ll, b: B.ll, at: A.title, bt: B.title, k: mode && MBY[mode] && MBY[mode].ok(dk0) ? mode : suggest(dk0) };
         var d = km(A.ll, B.ll), k = mode && MBY[mode] && MBY[mode].ok(d) ? mode : suggest(d), e = est(k, d); totM += e.min; totC += e.cost; n++;
         if (B.el) B.el.parentNode.insertBefore(leg, B.el); else { var ref = A.el || null; var tail = ref ? ref.nextSibling : null; (ref ? ref.parentNode : D.card).insertBefore(leg, tail && tail.classList && tail.classList.contains('pxt-leg') ? tail.nextSibling : tail || D.card.querySelector('[data-addplan]')); }
         anyLeg = true;
@@ -3940,15 +3986,106 @@ html.dark .pxt-map .maplibregl-canvas{filter:invert(1) hue-rotate(180deg) bright
       if (n) { var t0 = document.createElement('div'); t0.className = 'pxt-dayt'; t0.innerHTML = micon('car').replace('<svg', '<svg class="pxt-dt-ic"') + '<span>' + P.esc(T(a, 'Getting around')) + ': <b>~' + mins(totM) + '</b> · <b>' + price(a, totC) + '</b></span>';
         var add = D.card.querySelector('[data-addplan]'); if (add) D.card.insertBefore(t0, add); else D.card.appendChild(t0); }
     });
-    if (anyLeg) { var note = document.createElement('p'); note.className = 'pxt-legnote'; note.innerHTML = '<b>' + P.esc(T(a, 'Getting between places')) + ':</b> ' + P.esc(T(a, 'tap walk, car, Uber / taxi, bus, train or tube on any leg to switch. Times and prices are rough estimates worked out from the distance, not live fares or timetables, so check before you travel. Directions opens your maps app with live times.'));
+    if (anyLeg) { var note = document.createElement('p'); note.className = 'pxt-legnote'; note.innerHTML = '<b>' + P.esc(T(a, 'Getting between places')) + ':</b> ' + P.esc(T(a, 'tap walk, car, Uber / taxi, bus, train or tube on any leg to switch. Times and prices are rough estimates worked out from the distance, not live fares or timetables, so check before you travel. Tap Directions to see the route on a map with step-by-step directions, right here in the planner.'));
       var g = c.querySelector('.tp-grid, .gt-days'); if (g && g.parentNode) g.parentNode.insertBefore(note, g); }
     c.querySelectorAll('.pxt-leg [data-mode]').forEach(function(b){ b.onclick = function(ev){ ev.stopPropagation(); var leg = b.closest('.pxt-leg'), k = b.getAttribute('data-mode'); if (leg.__row) { leg.__row._go = k; leg.__row._u = Date.now(); } else x.go[leg.__key] = k; a.save(); decorate(s, a); }; });
     c.querySelectorAll('.pxt-leg').forEach(function(l){ l.onclick = function(ev){ ev.stopPropagation(); }; });
+    c.querySelectorAll('.pxt-leg [data-dir]').forEach(function(btn){ btn.onclick = function(ev){ ev.stopPropagation(); var leg = btn.closest('.pxt-leg'); openDir(a, leg.__dir, function(k){ if (leg.__row) { leg.__row._go = k; leg.__row._u = Date.now(); } else x.go[leg.__key] = k; a.save(); decorate(s, a); }); }; });
     var mark = c.firstElementChild;
     ensure(a, need, function(){ if (c.firstElementChild === mark && window.__pxActive === s.id) decorate(s, a); });
   }
   P.after(function(s, a){ if (!IS(a.CONFIG)) return; if (s.kind === 'itin' || (s.kind === 'itinerary' && !P.has(a.CONFIG, 'stops'))) decorate(s, a); });
   window.__pxtLeg = { est: est, suggest: suggest, mins: mins, price: price, micon: micon, MBY: MBY };
+
+  /* ---------- in-app directions (route on a map + step by step) ---------- */
+  // Walking and driving routes: FOSSGIS OSRM servers (OpenStreetMap, free, no key; 1 request a second, cached).
+  // Bus follows the road route as a guide; train and tube draw a straight line (no free timetable service allows commercial apps).
+  var RT = { walk: 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/', car: 'https://routing.openstreetmap.de/routed-car/route/v1/driving/' };
+  RT.taxi = RT.car; RT.bus = RT.car;
+  var rCache = {}, rLast = 0;
+  function route2(k, A, B, cb){
+    var base = RT[k]; if (!base || navigator.onLine === false) return cb(null);
+    var key = k + '|' + A.lat + ',' + A.lon + '|' + B.lat + ',' + B.lon; if (k === 'taxi' || k === 'bus') key = 'car' + key.slice(k.length);
+    if (rCache[key]) return cb(rCache[key]);
+    var wait = Math.max(0, rLast + 1100 - Date.now());
+    setTimeout(function(){ rLast = Date.now();
+      getJSON(base + A.lon + ',' + A.lat + ';' + B.lon + ',' + B.lat + '?overview=full&geometries=geojson&steps=true', function(j){
+        var r = j && j.code === 'Ok' && j.routes && j.routes[0]; if (r) rCache[key] = r; cb(r || null); });
+    }, wait);
+  }
+  var CARD = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+  function stepText(a, s, last, toName){
+    var m = s.maneuver || {}, ty = m.type, mo = m.modifier || '', nm = s.name || '', onto = nm ? ' ' + T(a, 'onto') + ' ' + nm : '';
+    if (ty === 'depart') return T(a, 'Head') + ' ' + T(a, CARD[Math.round(((m.bearing_after || 0) % 360) / 45) % 8]) + (nm ? ' ' + T(a, 'on') + ' ' + nm : '');
+    if (ty === 'arrive') return T(a, 'Arrive at') + ' ' + toName + (mo === 'left' || mo === 'right' ? ' (' + T(a, 'on the ' + mo) + ')' : '');
+    if (ty === 'roundabout' || ty === 'rotary') return T(a, 'At the roundabout, take exit') + ' ' + (m.exit || 1) + onto;
+    if (ty === 'exit roundabout' || ty === 'exit rotary') return T(a, 'Leave the roundabout') + onto;
+    if (mo === 'uturn') return T(a, 'Make a U-turn') + onto;
+    if (mo === 'straight' || ty === 'new name' || ty === 'continue' && !/left|right/.test(mo)) return T(a, 'Continue') + (nm ? ' ' + T(a, 'on') + ' ' + nm : '');
+    if (ty === 'fork' || ty === 'merge' || ty === 'on ramp' || ty === 'off ramp') return T(a, 'Keep ' + mo.replace('slight ', '').replace('sharp ', '')) + onto;
+    if (/^slight /.test(mo)) return T(a, 'Bear ' + mo.slice(7)) + onto;
+    return T(a, 'Turn ' + mo) + onto;
+  }
+  function stepIc(s){ var m = s.maneuver || {}, mo = m.modifier || ''; if (m.type === 'arrive') return '⚑'; if (m.type === 'depart') return '●'; if (/roundabout|rotary/.test(m.type)) return '↻'; if (mo === 'uturn') return '↶'; if (/left/.test(mo)) return mo === 'slight left' ? '↖' : '↰'; if (/right/.test(mo)) return mo === 'slight right' ? '↗' : '↱'; return '↑'; }
+  var dirMap = null;
+  function closeDir(){ var el = document.querySelector('.pxt-dir'); if (dirMap) { try { dirMap.remove(); } catch(e){} dirMap = null; } if (el) { el.classList.remove('on'); setTimeout(function(){ if (!el.classList.contains('on')) el.remove(); }, 260); } document.removeEventListener('keydown', escDir); }
+  function escDir(e){ if (e.key === 'Escape') closeDir(); }
+  function openDir(a, d, setMode){
+    closeDir(); var old = document.querySelector('.pxt-dir'); if (old) old.remove();
+    var el = document.createElement('div'); el.className = 'pxt-dir'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    document.body.appendChild(el); document.addEventListener('keydown', escDir);
+    var dkm = km(d.a, d.b);
+    function paint(k){
+      var m = MBY[k], e = est(k, dkm), avail = MODES.filter(function(x){ return x.ok(dkm); });
+      el.innerHTML = '<div class="pxt-dir-bg" data-x></div><div class="pxt-dir-p"><div class="pxt-dir-h"><div><small>' + P.esc(T(a, 'Directions')) + '</small><b>' + P.esc(d.at) + ' <i>→</i> ' + P.esc(d.bt) + '</b></div><button type="button" class="pxt-dir-x" data-x aria-label="' + P.esc(T(a, 'Close')) + '">×</button></div>'
+        + '<div class="pxt-leg-modes">' + avail.map(function(x){ return '<button type="button" data-mode="' + x.k + '" class="' + (x.k === k ? 'on' : '') + '" aria-pressed="' + (x.k === k) + '">' + micon(x.k) + '<span>' + P.esc(T(a, x.l)) + '</span></button>'; }).join('') + '</div>'
+        + '<div class="pxt-dir-sum"><span class="pxt-leg-ic">' + micon(k) + '</span><div><b data-sum>~' + mins(e.min) + ' · ' + dist(a, dkm * (k === 'walk' ? 1.25 : 1.3)) + '</b><small data-sub>' + price(a, e.cost) + (e.cost ? ' ' + P.esc(T(a, e.per === 'pp' ? 'each' : 'per ride')) : '') + ' · ' + P.esc(T(a, 'estimate')) + '</small></div>'
+        + (k === 'taxi' ? '<a class="pxt-dir-book" href="' + dirURL(m, d.a, d.b) + '" target="_blank" rel="noopener">' + P.esc(T(a, 'Book an Uber')) + ' ↗</a>' : '') + '</div>'
+        + '<div class="pxt-dir-map"></div><ol class="pxt-dir-steps"><li class="pxt-note">' + P.esc(T(a, RT[k] ? 'Finding the route…' : 'Loading…')) + '</li></ol>'
+        + '<p class="pxt-dir-cr">' + P.esc(T(a, 'Routes from OpenStreetMap. Times and prices are estimates; check live times before you travel.')) + ' <a href="' + dirURL(m.k === 'taxi' ? MBY.car : m, d.a, d.b) + '" target="_blank" rel="noopener">' + P.esc(T(a, 'Open in your maps app')) + '</a></p></div>';
+      requestAnimationFrame(function(){ el.classList.add('on'); });
+      el.querySelectorAll('[data-x]').forEach(function(b){ b.onclick = closeDir; });
+      el.querySelectorAll('[data-mode]').forEach(function(b){ b.onclick = function(){ var nk = b.getAttribute('data-mode'); if (setMode) setMode(nk); paint(nk); }; });
+      var steps = el.querySelector('.pxt-dir-steps'), mapEl = el.querySelector('.pxt-dir-map');
+      var straight = { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: k === 'train' || k === 'tube' ? arc([d.a.lon, d.a.lat], [d.b.lon, d.b.lat]) : [[d.a.lon, d.a.lat], [d.b.lon, d.b.lat]] } };
+      function arc(p, q){ var pts = [], dx = q[0] - p[0], dy = q[1] - p[1], dd = Math.sqrt(dx * dx + dy * dy) || 1, h = dd * .08; for (var i = 0; i <= 20; i++) { var t = i / 20, b = Math.sin(Math.PI * t) * h; pts.push([p[0] + dx * t - dy / dd * b, p[1] + dy * t + dx / dd * b]); } return pts; }
+      var shown = null;
+      function show(geo, dashed){ shown = [geo, dashed]; if (!dirMap || !dirMap.__ready) return; var src = dirMap.getSource('pxt-r'); src.setData(geo); dirMap.setPaintProperty('pxt-r', 'line-dasharray', dashed ? [1.2, 1.8] : [1, 0]);
+        var b = new maplibregl.LngLatBounds(); geo.geometry.coordinates.forEach(function(c){ b.extend(c); }); dirMap.fitBounds(b, { padding: 50, maxZoom: 16, duration: 0 }); }
+      // map
+      if (navigator.onLine !== false) loadML(function(ok){
+        if (!ok || !document.body.contains(mapEl)) return;
+        if (dirMap) { try { dirMap.remove(); } catch(e){} }
+        var map = dirMap = new maplibregl.Map({ container: mapEl, style: STYLE, center: [d.a.lon, d.a.lat], zoom: 12, attributionControl: { compact: true }, dragRotate: false, cooperativeGestures: matchMedia('(pointer: coarse)').matches });
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        map.on('load', function(){ if (dirMap !== map) return; var pr = cssVar('--primary', '#7a4b56');
+          map.addSource('pxt-r', { type: 'geojson', data: straight });
+          map.addLayer({ id: 'pxt-r-h', type: 'line', source: 'pxt-r', paint: { 'line-color': '#fff', 'line-width': 8, 'line-opacity': .8 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+          map.addLayer({ id: 'pxt-r', type: 'line', source: 'pxt-r', paint: { 'line-color': pr, 'line-width': 4.5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+          [[d.a, 'home', d.at], [d.b, 'stop', d.bt]].forEach(function(z, i){ var e2 = document.createElement('div'); e2.className = 'pxt-pin k-' + (i ? 'dest' : 'home'); e2.innerHTML = '<span class="pxt-in">' + (i ? ICON.dest : '<b style="color:#fff;font:700 11px/1 sans-serif">A</b>') + '</span>'; e2.title = z[2]; new maplibregl.Marker({ element: e2, anchor: i ? 'bottom' : 'center' }).setLngLat([z[0].lon, z[0].lat]).addTo(map); });
+          map.__ready = 1; show(shown ? shown[0] : straight, shown ? shown[1] : !RT[k]); });
+      });
+      else mapEl.innerHTML = '<p class="pxt-note">' + P.esc(T(a, 'You are offline. The map and route appear when you are back online.')) + '</p>';
+      if (!RT[k]) {
+        show(straight, true);
+        steps.innerHTML = '<li><span>●</span><div><b>' + P.esc(T(a, 'From') + ' ' + d.at) + '</b></div></li><li><span>' + micon(k) + '</span><div><b>' + P.esc(T(a, k === 'train' ? 'Take the train' : 'Take the tube / metro')) + '</b><small>~' + mins(e.min) + ' · ' + dist(a, dkm * 1.2) + '</small></div></li><li><span>⚑</span><div><b>' + P.esc(T(a, 'Arrive at') + ' ' + d.bt) + '</b></div></li>'
+          + '<li class="pxt-note">' + P.esc(T(a, 'Live train and metro timetables are not built in. Check the station or the operator for times and platforms.')) + '</li>';
+        return;
+      }
+      route2(k, d.a, d.b, function(r){
+        if (!document.body.contains(steps)) return;
+        if (!r) { show(straight, true); steps.innerHTML = '<li class="pxt-note">' + P.esc(T(a, navigator.onLine === false ? 'You are offline, so the turn-by-turn route is not available.' : 'The route service is not answering right now. Showing a straight line; try again in a minute.')) + '</li>'; return; }
+        var extra = k === 'taxi' ? 6 : k === 'car' ? 5 : 0, rm = Math.max(1, Math.round(r.duration / 60 * (k === 'bus' ? 1.6 : 1)) + extra + (k === 'bus' ? 8 : 0));
+        var sum = el.querySelector('[data-sum]'); if (sum) sum.textContent = '~' + mins(rm) + ' · ' + dist(a, r.distance / 1000);
+        var sub = el.querySelector('[data-sub]'), ec = est(k, r.distance / 1000 / 1.3); if (sub) sub.textContent = price(a, ec.cost) + (ec.cost ? ' ' + T(a, ec.per === 'pp' ? 'each' : 'per ride') : '') + ' · ' + T(a, 'estimate');
+        show({ type: 'Feature', properties: {}, geometry: r.geometry }, k === 'bus');
+        var L2 = []; (r.legs || []).forEach(function(l){ (l.steps || []).forEach(function(s){ L2.push(s); }); });
+        steps.innerHTML = (k === 'bus' ? '<li class="pxt-note">' + P.esc(T(a, 'The road route is shown as a guide. Bus stops and times are not built in; check the local bus app.')) + '</li>' : '')
+          + L2.map(function(s, i){ return '<li><span>' + stepIc(s) + '</span><div><b>' + P.esc(stepText(a, s, i === L2.length - 1, d.bt)) + '</b>' + (s.distance > 5 && i < L2.length - 1 ? '<small>' + dist(a, s.distance / 1000) + '</small>' : '') + '</div></li>'; }).join('');
+      });
+    }
+    paint(d.k);
+  }
 
   /* a small "on the map" note on the stops / places / plans / activities pages */
   P.after(function(s, a){
