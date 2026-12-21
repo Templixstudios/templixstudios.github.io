@@ -3836,7 +3836,7 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
   function inYear(iso,y){ return !!iso && String(iso).slice(0,4)===String(y); }
   function mOf(iso){ return parseInt(String(iso).slice(5,7),10)-1; }
   function pad(x){ return (x<10?'0':'')+x; }
-  function isoOf(y,m,d){ return y+'-'+pad(m+1)+'-'+pad(d); }
+  function isoOf(y,m,d){ var t=new Date(y,m,d); return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate()); }
   function daysIn(y,m){ return new Date(y,m+1,0).getDate(); }
   function planRows(st){ return (st.data.plan||[]).filter(function(r){ return String(r.cat||'').trim(); }); }
   function planTotal(st){ return planRows(st).reduce(function(t,r){ return t+n(r.monthly); },0); }
@@ -4099,7 +4099,7 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
     ]; };
 
   /* ================= sample data (?demo=1 only, never saved) ================= */
-  window.PX_DEMO=function(state){ var y=2027; DEMO_NOW=new Date(y,8,18,12); var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; } function rr(a,b){ return Math.round((a+(b-a)*rnd())*100)/100; }
+  window.PX_DEMO=function(state){ var y=2027; DEMO_NOW=new Date(y,0,18,12); var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; } function rr(a,b){ return Math.round((a+(b-a)*rnd())*100)/100; }
     state.setup={p1:'The Rivera Household',year:String(y),income:'6200',savegoal:'9000',currency:'$'};
     var plan={'Rent / Mortgage':1650,'Utilities':210,'Groceries':640,'Transport & Fuel':240,'Insurance':180,'Phone & Internet':110,'Health':80,'Kids & Childcare':300,'Eating Out':220,'Fun & Hobbies':120,'Shopping':170,'Subscriptions':45,'Personal Care':60,'Gifts':70,'Travel':180,'Pets':70,'Home':90,'Emergency Fund':300,'Savings Goals':250,'Retirement':250,'Debt Payments':440,'Other':40};
     state.data.plan.forEach(function(r){ if(plan[r.cat]!=null) r.monthly=String(plan[r.cat]); r.notes=''; });
@@ -4107,12 +4107,12 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
     var bills=[['Rent','Rent / Mortgage',1650,'Monthly',1,true],['Electricity','Utilities',96,'Monthly',12,true],['Water & sewer','Utilities',48,'Monthly',18,false],['Gas & heating','Utilities',62,'Monthly',20,true],['Phone plans','Phone & Internet',70,'Monthly',22,true],['Home internet','Phone & Internet',40,'Monthly',8,true],
       ['Netflix','Subscriptions',15.49,'Monthly',14,true],['Spotify Family','Subscriptions',16.99,'Monthly',3,true],['iCloud storage','Subscriptions',2.99,'Monthly',26,true],['Car insurance','Insurance',94,'Monthly',20,true],['Renters insurance','Insurance',186,'Yearly',3,false],['Gym membership','Fun & Hobbies',39,'Monthly',5,true],['Credit card payment','Debt Payments',250,'Monthly',15,false],['Student loan','Debt Payments',190,'Monthly',28,true],['Daycare','Kids & Childcare',260,'Monthly',1,false],['Car service','Transport & Fuel',180,'Quarterly',2,false]];
     state.data.bills=bills.map(function(b){ return {bill:b[0],cat:b[1],amt:String(b[2]),freq:b[3],day:String(b[4]),mon:b[3]==='Yearly'?'March':(b[3]==='Quarterly'?'February':''),auto:b[5],acct:b[5]?'Joint account':'',notes:''}; });
-    var sp=[], inc=[]; var cm=8, cd=18;
+    var sp=[], inc=[]; var cm=0, cd=18;
     var items={'Groceries':['Weekly grocery shop','Farmers market','Costco run','Corner shop top-up'],'Transport & Fuel':['Gas','Gas','Train tickets','Parking'],'Eating Out':['Pizza night','Brunch with friends','Coffee','Takeout curry','Date night'],
       'Fun & Hobbies':['Movie tickets','Concert tickets','Craft supplies','Bowling'],'Shopping':['New shoes','Kids clothes','Books','Homewares'],'Personal Care':['Haircut','Skincare'],'Health':['Pharmacy','Dentist co-pay'],
       'Pets':['Dog food','Vet check-up'],'Home':['Hardware store','Plants','Cleaning supplies'],'Gifts':['Birthday gift','Wedding gift'],'Kids & Childcare':['School trip','Swim lessons']};
     function addSp(m,d,item,cat,amt,method,who){ sp.push({date:isoOf(y,m,d),item:item,cat:cat,amt:String(amt),method:method||'Card',who:who||'',notes:''}); }
-    for(var m=0;m<=cm;m++){ var last=(m===cm)?cd:daysIn(y,m);
+    for(var m=-5;m<=cm;m++){ var last=(m===cm)?cd:daysIn(y,m);
       inc.push({date:isoOf(y,m,Math.min(25,last)),source:'Salary · Jordan',type:'Salary / wages',amt:'3450',who:'Jordan',notes:''});
       if(m<cm) inc.push({date:isoOf(y,m,28),source:'Salary · Casey',type:'Salary / wages',amt:'2750',who:'Casey',notes:''}); else inc.push({date:isoOf(y,m,15),source:'Salary · Casey (half month)',type:'Salary / wages',amt:'1375',who:'Casey',notes:''});
       if(m%2===0) inc.push({date:isoOf(y,m,Math.min(10,last)),source:'Etsy shop sales',type:'Side income',amt:String(rr(140,420)),who:'Casey',notes:''});
@@ -4137,11 +4137,11 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
     }
     state.data.spend=sp; state.data.income=inc;
     state.data.goals=[{goal:'Emergency fund (3 months)',target:'12000',saved:'8100',by:'2028-03-31',status:'Saving',notes:''},{goal:'Japan trip',target:'4800',saved:'2650',by:'2028-04-01',status:'Saving',notes:'Cherry blossom season'},
-      {goal:'New laptop',target:'1400',saved:'1400',by:'2027-06-30',status:'Reached',notes:''},{goal:'Home deposit',target:'30000',saved:'11250',by:'2029-09-01',status:'Saving',notes:''}];
+      {goal:'New laptop',target:'1400',saved:'1400',by:'2026-11-30',status:'Reached',notes:''},{goal:'Home deposit',target:'30000',saved:'11250',by:'2029-09-01',status:'Saving',notes:''}];
     state.data.debts=[{debt:'Visa card',type:'Credit card',start:'4200',bal:'1980',rate:'22.9',pay:'250',status:'Paying',notes:'Pay this one first'},{debt:'Student loan',type:'Student loan',start:'18000',bal:'15960',rate:'4.5',pay:'190',status:'Paying',notes:''},{debt:'Phone payment plan',type:'Buy now pay later',start:'960',bal:'0',rate:'0',pay:'40',status:'Paid off',notes:''}];
     state.data.wishlist=[{item:'Standing desk',price:'480',saved:'320',pri:'Soon',link:'',bought:false,notes:''},{item:'Espresso machine',price:'650',saved:'150',pri:'Nice to have',link:'',bought:false,notes:''},{item:'Weekend in Lisbon',price:'900',saved:'0',pri:'Someday',link:'',bought:false,notes:''},{item:'New sofa',price:'1150',saved:'1150',pri:'Soon',link:'',bought:true,notes:''}];
-    state.data.networth=[{item:'Joint checking',type:'Asset',cat:'Cash & savings',value:'3400',updated:'2027-09-01',notes:''},{item:'Emergency savings',type:'Asset',cat:'Cash & savings',value:'8100',updated:'2027-09-01',notes:''},{item:'Retirement accounts',type:'Asset',cat:'Retirement',value:'46200',updated:'2027-09-01',notes:''},{item:'Index fund',type:'Asset',cat:'Investments',value:'9800',updated:'2027-09-01',notes:''},{item:'Car',type:'Asset',cat:'Vehicle',value:'14500',updated:'2027-06-01',notes:''},
-      {item:'Visa card',type:'Liability',cat:'Credit card',value:'1980',updated:'2027-09-01',notes:''},{item:'Student loan',type:'Liability',cat:'Loan',value:'15960',updated:'2027-09-01',notes:''}];
+    state.data.networth=[{item:'Joint checking',type:'Asset',cat:'Cash & savings',value:'3400',updated:'2027-01-01',notes:''},{item:'Emergency savings',type:'Asset',cat:'Cash & savings',value:'8100',updated:'2027-01-01',notes:''},{item:'Retirement accounts',type:'Asset',cat:'Retirement',value:'46200',updated:'2027-01-01',notes:''},{item:'Index fund',type:'Asset',cat:'Investments',value:'9800',updated:'2027-01-01',notes:''},{item:'Car',type:'Asset',cat:'Vehicle',value:'14500',updated:'2026-12-01',notes:''},
+      {item:'Visa card',type:'Liability',cat:'Credit card',value:'1980',updated:'2027-01-01',notes:''},{item:'Student loan',type:'Liability',cat:'Loan',value:'15960',updated:'2027-01-01',notes:''}];
     state.data.checklist.forEach(function(r){ var mi=MONTHS.indexOf(r.when); r.status=(mi>-1&&mi<cm)?'Done':(r.when==='Every month'?'In progress':(mi===cm?'In progress':'Not started')); });
     window.__bpM=cm;
   };
