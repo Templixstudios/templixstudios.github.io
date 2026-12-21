@@ -1910,6 +1910,18 @@ table.pxs-narrow td,table.pxs-narrow th{white-space:normal!important;overflow-wr
 })();
 </script>
 <!--/px-mobile-->
+<!--px-unslop-head--><style id="px-unslop-skeleton">/* px-unslop skeleton: shows the layout while the app starts, replaced as soon as the first screen renders */
+.pxu-skel{display:grid;gap:20px;padding:4px 0}
+.pxu-sk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pxu-sk-row.two{grid-template-columns:1.2fr 1fr}
+.pxu-sk{border-radius:16px;background:linear-gradient(100deg,rgba(127,127,140,.10) 30%,rgba(127,127,140,.18) 50%,rgba(127,127,140,.10) 70%) 0 0/300% 100%;animation:pxuShimmer 1.3s linear infinite}
+.pxu-sk.h{height:300px;border-radius:20px}.pxu-sk.c{height:150px}.pxu-sk.b{height:320px}
+@keyframes pxuShimmer{from{background-position:100% 0}to{background-position:0 0}}
+@media (max-width:760px){.pxu-sk-row{grid-template-columns:1fr 1fr}.pxu-sk-row.two{grid-template-columns:1fr}.pxu-sk.h{height:380px}}
+@media (prefers-reduced-motion:reduce){.pxu-sk{animation:none}}
+body:has(.pxu-skel) :is(.sidebar .brand,#tabs,.side-bottom){visibility:hidden!important}
+body:has(.pxu-skel) .sidebar{background:transparent!important;transition:none!important}
+</style><!--/px-unslop-head-->
 </head><body>
   <div class="scrim" id="scrim"></div>
   <div class="shell">
@@ -1936,7 +1948,7 @@ table.pxs-narrow td,table.pxs-narrow th{white-space:normal!important;overflow-wr
           <button id="resetBtn" class="btn" data-t-title="Start over"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0v13h10V7"/></svg><span data-t="Clear">Clear</span></button>
         </div>
       </header>
-      <div class="wrap" id="content"></div>
+      <div class="wrap" id="content"><div class="pxu-skel" aria-busy="true" aria-label="Loading your planner"><div class="pxu-sk h"></div><div class="pxu-sk-row"><div class="pxu-sk c"></div><div class="pxu-sk c"></div><div class="pxu-sk c"></div><div class="pxu-sk c"></div></div><div class="pxu-sk-row two"><div class="pxu-sk b"></div><div class="pxu-sk b"></div></div></div></div>
     </div>
   </div>
 
@@ -5290,7 +5302,7 @@ window.__CONFIG__=window.TEMPLATES.baby;
     card.querySelectorAll('th.sortable').forEach(function(th){ th.addEventListener('click',function(){ var k=th.dataset.k; if(view.sort.key===k) view.sort.dir*=-1; else { view.sort.key=k; view.sort.dir=1; } card.querySelectorAll('.sortmark').forEach(function(m){m.textContent='';}); th.querySelector('.sortmark').textContent=view.sort.dir>0?' ↑':' ↓'; applyView(); }); });
     card.querySelector('.selall').addEventListener('change',function(e){ view.sel.clear(); if(e.target.checked) rows.filter(matches).forEach(function(r){view.sel.add(r);}); applyView(); });
     bulk.querySelector('[data-act="clear"]').onclick=function(){ view.sel.clear(); applyView(); };
-    bulk.querySelector('[data-act="del"]').onclick=function(){ var n=view.sel.size; if(!n) return; confirmModal('Delete '+n+(n>1?' rows?':' row?'),'This removes the selected entries. It cannot be undone.','Delete',function(){ state.data[s.id]=rows.filter(function(r){return !view.sel.has(r);}); save(); renderActive(); toast(n+(n>1?' rows deleted':' row deleted')); }); };
+    bulk.querySelector('[data-act="del"]').onclick=function(){ var n=view.sel.size; if(!n) return; var _nm=tt(s.label), _w=n>1?' entries':' entry', _tc=(s.cols||[]).filter(function(c){return (!c.type||c.type==='text')&&c.type!=='calc';})[0], _mc=(s.cols||[]).filter(function(c){return c.type==='money';})[0]; var _it=[]; rows.filter(function(r){return view.sel.has(r);}).forEach(function(r){ var a=_tc&&r[_tc.k]?String(r[_tc.k]):'Untitled row'; if(_mc&&r[_mc.k]!==''&&r[_mc.k]!=null) a+=' · '+money(r[_mc.k]); _it.push(a); }); if(_it.length>6){ var _more=_it.length-5; _it=_it.slice(0,5); _it.push('and '+_more+' more'); } (function(f){return function(a,b,c,d){f(a,b,c,d,{title:'You will lose',items:_it});};})(confirmModal)('Delete '+n+_w+' from '+_nm+'?','These are removed from '+_nm+' for good. This can\'t be undone.','Delete '+n+_w,function(){ state.data[s.id]=rows.filter(function(r){return !view.sel.has(r);}); save(); renderActive(); toast(n+(n>1?' rows deleted':' row deleted')); }); };
     card.querySelector('.addbtn').onclick=function(){ var nr={}; s.cols.forEach(function(c){ if(c.type==='check')nr[c.k]=false; else if(c.type!=='calc')nr[c.k]=''; }); rows.push(nr); save(); renderActive(); fxRowIn(); };
 
     function refreshSummary(){ if(rollupBox) rollupBox.innerHTML=rollupHTML(s);
@@ -5335,11 +5347,11 @@ window.__CONFIG__=window.TEMPLATES.baby;
   /* ---------- shell / toast / modal / dark ---------- */
   function ensureUX(){
     if(!document.getElementById('uxToast')){ var t=document.createElement('div'); t.id='uxToast'; t.className='ux-toast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
-    if(!document.getElementById('uxModal')){ var m=document.createElement('div'); m.id='uxModal'; m.className='ux-modal'; m.innerHTML='<div class="ux-card" role="dialog" aria-modal="true"><h3 id="uxmT"></h3><p id="uxmB"></p><div class="ux-actions"><button class="ux-btn" id="uxmC">Cancel</button><button class="ux-btn danger" id="uxmK"></button></div></div>'; document.body.appendChild(m); m.addEventListener('click',function(e){ if(e.target===m)m.classList.remove('show'); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape')m.classList.remove('show'); }); }
+    if(!document.getElementById('uxModal')){ var m=document.createElement('div'); m.id='uxModal'; m.className='ux-modal'; m.innerHTML='<div class="ux-card" role="dialog" aria-modal="true" aria-labelledby="uxmT"><button type="button" class="ux-x" id="uxmX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="uxmT"></h3><p id="uxmB"></p><div class="ux-lose" id="uxmL" hidden><b id="uxmLT"></b><ul></ul></div><div class="ux-actions"><button class="ux-btn" id="uxmC">Cancel</button><button class="ux-btn danger" id="uxmK"></button></div></div>'; document.body.appendChild(m); m.addEventListener('click',function(e){ if(e.target===m)m.classList.remove('show'); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape')m.classList.remove('show'); }); }
   }
   var _toastT; function toast(msg){ ensureUX(); var t=document.getElementById('uxToast'); t.textContent=msg; t.classList.add('show'); clearTimeout(_toastT); _toastT=setTimeout(function(){t.classList.remove('show');},2000); }
-  var _saveT; function flagSaved(){ var s=document.getElementById('saveState'); if(!s)return; s.classList.add('saving'); s.textContent='Saving…'; clearTimeout(_saveT); _saveT=setTimeout(function(){ s.classList.remove('saving'); s.textContent='All changes saved'; },550); }
-  function confirmModal(title,body,label,onC){ ensureUX(); var m=document.getElementById('uxModal'); document.getElementById('uxmT').textContent=title; document.getElementById('uxmB').textContent=body; var k=document.getElementById('uxmK'); k.textContent=label||'Confirm'; var c=document.getElementById('uxmC'); function close(){ m.classList.remove('show'); k.onclick=null; c.onclick=null; } k.onclick=function(){ close(); onC(); }; c.onclick=close; m.classList.add('show'); }
+  var _saveT; function flagSaved(){ var s=document.getElementById('saveState'); if(!s)return; s.classList.add('saving'); s.textContent='Saving…'; clearTimeout(_saveT); _saveT=setTimeout(function(){ s.classList.remove('saving'); s.textContent='All changes saved'; },260); }
+  function confirmModal(title,body,label,onC,lose){ ensureUX(); var m=document.getElementById('uxModal'); document.getElementById('uxmT').textContent=title; document.getElementById('uxmB').textContent=body; var k=document.getElementById('uxmK'); k.textContent=label||'Confirm'; var c=document.getElementById('uxmC'); var x=document.getElementById('uxmX'); var L=document.getElementById('uxmL'); if(L){ var ul=L.querySelector('ul'); ul.innerHTML=''; if(lose&&lose.items&&lose.items.length){ document.getElementById('uxmLT').textContent=lose.title||t('You will lose'); lose.items.forEach(function(s){ var li=document.createElement('li'); li.textContent=s; ul.appendChild(li); }); L.hidden=false; } else L.hidden=true; } k.className='ux-btn '+((lose&&lose.danger===false)||(!lose&&!/^(delete|clear|remove|reset|replace|restore|eliminar|supprimer|löschen|borrar|effacer)/i.test(label||''))?'primary':'danger'); function close(){ m.classList.remove('show'); k.onclick=null; c.onclick=null; if(x)x.onclick=null; } k.onclick=function(){ close(); onC(); }; c.onclick=close; if(x)x.onclick=close; m.classList.add('show'); setTimeout(function(){ try{c.focus();}catch(e){} },30); }
   function closeMenu(){ var sb=document.getElementById('sidebar'),sc=document.getElementById('scrim'); if(sb)sb.classList.remove('open'); if(sc)sc.classList.remove('show'); }
   function openMenu(){ var sb=document.getElementById('sidebar'),sc=document.getElementById('scrim'); if(sb)sb.classList.add('open'); if(sc)sc.classList.add('show'); }
 
@@ -5557,7 +5569,7 @@ window.__CONFIG__=window.TEMPLATES.baby;
     var cb=document.getElementById('collapseBtn'); if(cb) cb.onclick=function(){ document.getElementById('sidebar').classList.toggle('collapsed'); };
     var mb=document.getElementById('menuBtn'); if(mb) mb.onclick=function(){ var sb=document.getElementById('sidebar'); if(sb&&sb.classList.contains('open'))closeMenu(); else openMenu(); };
     var sc=document.getElementById('scrim'); if(sc) sc.onclick=closeMenu;
-    var rb=document.getElementById('resetBtn'); if(rb) rb.onclick=function(){ confirmModal('Clear everything?','This resets every tab to a fresh planner. It cannot be undone.','Clear all',function(){ var curr=state.setup.currency; state={setup:{},data:freshData()}; (SETUPDEF.fields||[]).forEach(function(f){ state.setup[f.k]=f.def!=null?f.def:''; }); state.setup.currency=curr; save(); active='__dash'; buildTabs(); renderActive(); toast('Reset to a clean slate'); }); };
+    var rb=document.getElementById('resetBtn'); if(rb) rb.onclick=function(){ var _li=[]; SECTIONS.forEach(function(x){ var d=state.data[x.id]; if(Array.isArray(d)&&d.length) _li.push(d.length+(d.length>1?' entries':' entry')+' in '+tt(x.label)); }); _li.sort(function(a,b){return parseInt(b)-parseInt(a);}); if(_li.length>6){ var _r=_li.length-5; _li=_li.slice(0,5); _li.push('and entries in '+_r+' more tabs'); } _li.push('Your setup details and settings'); (function(f){return function(a,b,c,d){f(a,b,c,d,{title:'You will lose',items:_li});};})(confirmModal)('Clear all planner data?','Every tab goes back to a blank planner. This can\'t be undone, so save a backup first if you might need it.','Clear all data',function(){ var curr=state.setup.currency; state={setup:{},data:freshData()}; (SETUPDEF.fields||[]).forEach(function(f){ state.setup[f.k]=f.def!=null?f.def:''; }); state.setup.currency=curr; save(); active='__dash'; buildTabs(); renderActive(); toast('Reset to a clean slate'); }); };
     var bkB=document.getElementById('backupBtn'); if(bkB) bkB.onclick=backupData;
     var bkL=document.getElementById('backupLink'); if(bkL) bkL.onclick=backupData;
     var rsB=document.getElementById('restoreBtn'), rsF=document.getElementById('restoreFile');
@@ -5576,7 +5588,7 @@ window.__CONFIG__=window.TEMPLATES.baby;
   function restoreData(text){
     var obj; try{ obj=JSON.parse(text); }catch(e){ toast('That file could not be read'); return; }
     if(!obj||typeof obj!=='object'||(!obj.setup&&!obj.data)){ toast('That is not a planner backup'); return; }
-    confirmModal('Restore this backup?','This replaces everything currently in your planner with the contents of the file.','Restore',function(){
+    var _tot=0,_tabs=0; SECTIONS.forEach(function(x){ var d=state.data[x.id]; if(Array.isArray(d)&&d.length){ _tot+=d.length; _tabs++; } }); (function(f){return function(a,b,c,d){f(a,b,c,d,{title:'This replaces',items:[_tot+' entries across '+_tabs+' tabs in this planner','Your setup details and settings']});};})(confirmModal)('Replace your planner with this backup?','Everything in the planner now is swapped for what is in the backup file. Save a backup of the current planner first if you might need it.','Replace with backup',function(){
       var fresh=freshData(); state={setup:{},data:fresh}; (SETUPDEF.fields||[]).forEach(function(f){ state.setup[f.k]=f.def!=null?f.def:''; });
       Object.assign(state.setup, obj.setup||{}); if(obj.data) Object.keys(obj.data).forEach(function(k){ if(state.data[k]!==undefined) state.data[k]=obj.data[k]; });
       save(); active='__dash'; buildTabs(); renderActive(); toast('Backup restored'); });
@@ -5587,4 +5599,430 @@ window.__CONFIG__=window.TEMPLATES.baby;
 
 </script>
 
+<!--px-unslop--><style id="px-unslop-css">
+/* px-unslop: polish layer adapted from "unslop" by Damir Sokolovsky (@heydamir), CC BY 4.0 */
+/* 1 Type: sentence case, no wide tracking, calmer weights */
+.sidebar:not(.collapsed) .nav-group{font-weight:500!important;font-size:12px!important;padding:16px 10px 6px!important}
+.brand small{font-size:11.5px!important;font-weight:400!important;line-height:1.4!important}
+.dx-eyebrow{font-size:13px!important;font-weight:500!important}
+.dx-eyebrow i{display:none!important}
+.dx-stat-lab{font-size:13px!important;font-weight:500!important}
+.dx .dcard-h b,.dcard-h b{font-size:12.5px!important;font-weight:500!important;color:var(--muted)!important}
+.dx .dcard-h span{font-weight:500!important}
+.hero-names.bp-name,.dx-names{font-style:normal!important;font-weight:500!important;letter-spacing:0!important}
+.cd-num,.dx-stat-num,.bp-bigring-c b{font-variant-numeric:tabular-nums}
+/* 2 Surfaces: quiet hairlines and small neutral shadows instead of heavy drop shadows */
+.dcard,.dx-card,.dx-hero,.home-tile,.dx-stat,.tablecard,.px-head,.pxm-card:not(.pxf-badge){box-shadow:0 1px 2px rgba(0,0,0,.03)!important;border:0!important}
+.dx-hero{border-radius:20px!important;background:var(--surface)!important}
+.dx-hero::before,.dx-hero-art,.px-head::before,.px-head::after,.px-head [class*=art],.px-band::before{display:none!important}
+.bp-bigring{box-shadow:none!important}
+/* 3 Hero buttons: control radius, no coloured glow, no lift */
+.dx-btn{border-radius:12px!important;box-shadow:none!important;font-weight:500!important;transition:background-color .15s,border-color .15s,color .15s!important}
+.dx-btn:hover{transform:none!important;box-shadow:none!important;filter:brightness(1.06)}
+.dx-btn:active{transform:scale(.98)!important}
+/* 4 Due soon: one aligned list (date | bill | category) instead of scattered text */
+.pxf-due-row.pxs-list button{grid-template-columns:120px minmax(0,1fr) auto!important;border-left-width:1px!important;border-left-color:color-mix(in srgb,var(--ink) 8%,transparent)!important;box-shadow:none!important;padding:12px 16px!important}
+.pxf-due-row.pxs-list button span{text-align:left}
+.pxf-due-row button:hover{translate:none!important;box-shadow:none!important;background:color-mix(in srgb,var(--ink) 3%,var(--surface))!important}
+.pxf-due-row small{font-weight:500!important;font-size:12.5px!important;color:var(--muted)!important}
+.pxf-due-row .late small{color:var(--bad,#c0392b)!important}
+.pxf-due-row button.late{border-left-color:color-mix(in srgb,var(--ink) 8%,transparent)!important;background:color-mix(in srgb,var(--bad,#c0392b) 4%,var(--surface))!important}
+/* 5 Details: quieter status words, no dotted underlines until hover */
+.dx-when{font-weight:500!important;color:var(--muted)!important}
+.pxf-drill{text-decoration:none!important}
+.pxf-drill:hover{text-decoration:underline!important;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent)!important}
+/* 6 Search button: quiet surface, no glow */
+.pxq-fab{background:var(--surface)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important}
+/* 7 Achievements: one row, calm icons, no looping shine */
+.pxf-ach-row{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))!important}
+.pxf-badge{border-style:solid!important;border-color:color-mix(in srgb,var(--ink) 8%,transparent)!important;opacity:.6!important;background:var(--surface)!important}
+.pxf-badge.on{opacity:1!important;background:var(--surface)!important}
+.pxf-badge.on svg{background:color-mix(in srgb,var(--accent) 12%,transparent)!important;stroke:var(--accent-text,var(--accent))!important;animation:none!important}
+.pxf-badge b{font-weight:500!important}
+/* 8 Motion: nothing loops or lifts on hover */
+.hero-names .amp,.celeb-toast .ct-ic{animation:none!important}
+.home-tile:hover,.dcard:hover,.dx-card:hover{transform:none!important;translate:none!important}
+.dx-cd-sep{display:none!important}
+.cd-unit small,.cd-unit span:not(.cd-num),.bp-bigring-c small,.bp-bigring-c b+span{font-weight:400!important;color:var(--muted)!important;font-size:12.5px!important}
+.pxu-sc{text-transform:none!important;letter-spacing:0!important}
+.pxu-sc::first-letter{text-transform:uppercase}
+.pxu-w{font-weight:500!important}
+/* 9 Confirm pop-ups: left aligned, X to close, Cancel first, action named, loss listed */
+.ux-card{position:relative;text-align:left!important;max-width:440px!important;padding:24px 24px 20px!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.16)!important}
+.ux-card h3{font-family:var(--body)!important;font-size:18px!important;font-weight:600!important;letter-spacing:0!important;color:var(--ink)!important;margin:0 36px 8px 0!important;text-align:left!important}
+.ux-card p{font-size:14px!important;line-height:1.5!important;margin:0 0 16px!important;text-align:left!important}
+.ux-x{position:absolute;top:14px;right:14px;width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:var(--muted);border-radius:8px;cursor:pointer}
+.ux-x:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.ux-lose{margin:0 0 20px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,var(--surface));border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.ux-lose b{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.ux-lose ul{margin:0;padding:0 0 0 18px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.ux-actions{justify-content:flex-end!important;gap:8px!important}
+.ux-btn{border-radius:10px!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important}
+.ux-btn.primary{background:var(--accent-btn,var(--accent));border-color:transparent;color:var(--on-accent,#fff)}
+.ux-btn.danger{background:#c62828!important;border-color:transparent!important;color:#fff!important}
+/* 10 Borders: space and background shifts instead of lines (one divider per level, lines at 6-8%) */
+.pxf-due-row.pxs-list{gap:0!important;background:var(--surface);border-radius:14px;overflow:hidden}
+.pxf-due-row.pxs-list button{border:0!important;border-radius:0!important;background:transparent!important;position:relative}
+.pxf-due-row.pxs-list button+button::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pxf-due-row.pxs-list button.late{background:color-mix(in srgb,var(--bad,#c0392b) 5%,var(--surface))!important}
+.pxf-due-row.pxs-list button:hover{background:color-mix(in srgb,var(--ink) 3%,var(--surface))!important}
+.dx-date{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--ink) 3%,var(--surface))!important}
+.cd-unit{border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--ink) 3.5%,var(--surface))!important}
+.px-head .cd-unit,.px-head [class*=stat],.px-head [class*=chip]{border:0!important;box-shadow:none!important}
+.pxf-badge{border:0!important;background:var(--surface)!important}
+.pxf-badge:not(.on){background:transparent!important}
+.dx-stat-ic,.home-tile [class*=ic]{border:0!important}
+table th,table td{border-left:0!important;border-right:0!important}
+thead th{border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important}
+tbody td{border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)!important}
+tbody tr:last-child td{border-bottom:0!important}
+.tbl-tools input,.setup input:not([type=checkbox]):not([type=radio]),.setup select,.setup textarea,form input:not([type=checkbox]):not([type=radio]):not([type=range]),.ux-card input{border:1px solid color-mix(in srgb,var(--ink) 45%,var(--surface))!important}
+:is(input,select,textarea,button):focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+.nav-item.active,.nav-item[aria-current]{box-shadow:none!important}
+/* 11 Table rows: row tools sit in one line again (a later .pxr grid rule was stacking them) */
+td>.pxr,td .pxr{display:inline-flex!important;grid-template-columns:none!important;gap:2px!important}
+/* 12 Page headers: flat surface, no glow on buttons or icon tile */
+.px-head{background:var(--surface)!important}
+.px-head .px-ic{box-shadow:none!important;background:color-mix(in srgb,var(--ink) 4%,var(--surface))!important;border:0!important}
+.page-cta-btn,.btn-primary2,.btn-ghost2{box-shadow:none!important;border-radius:12px!important}
+.page-cta-btn:hover,.btn-primary2:hover{transform:none!important;translate:none!important}
+#content .scroller>table{width:100%!important}
+#content .scroller>table td:not(.selcol)>:is(input:not([type=checkbox]),select){min-width:0!important;width:100%!important;box-sizing:border-box}
+#content .scroller>table td:last-child{width:1%;white-space:nowrap}
+@media (min-width:1100px){#content .scroller>table td:nth-last-child(2){min-width:90px!important}}
+/* 13 Row actions: icons only, max 3 visible (duplicate, repeat, delete) + drag handle, quick tooltips */
+.rowdel{font-size:0!important;width:24px;height:24px;padding:0!important;display:inline-grid!important;place-items:center;vertical-align:middle;opacity:.45}
+tr:hover .rowdel,.rowdel:focus-visible{opacity:1}
+.rowdel::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--pxu-trash) center/contain no-repeat;mask:var(--pxu-trash) center/contain no-repeat}
+:root{--pxu-trash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6'/%3E%3C/svg%3E")}
+[data-tip]{position:relative}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--surface);font:500 12px/1.3 var(--body);letter-spacing:0;pointer-events:none;z-index:50;opacity:1}
+@media (max-width:640px){.pxf-due-row.pxs-list button{grid-template-columns:minmax(0,1fr) auto!important;row-gap:2px!important}.pxf-due-row.pxs-list button small{grid-column:1/-1}.pxf-due-row.pxs-list button i{text-align:right}}
+.dx-cal{box-shadow:none!important;border:0!important}
+/* 14 Motion & UX laws */
+/* saved moment: the same dot grows into a green check, then settles back */
+.save-state::before{transition:background-color .2s,width .25s cubic-bezier(.2,.8,.2,1),height .25s cubic-bezier(.2,.8,.2,1),filter .25s!important}
+.save-state.pxu-ok{color:var(--good,#2e8b57)!important;transition:color .2s}
+.save-state.pxu-ok::before{width:14px!important;height:14px!important;background:var(--good,#2e8b57)!important;-webkit-mask:var(--pxu-check) center/contain no-repeat;mask:var(--pxu-check) center/contain no-repeat;border-radius:0!important;animation:none!important}
+:root{--pxu-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='black'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* frequent actions stay calm: no ripple on navigation, row tools, add buttons */
+:is(.nav-item,.tabbar button,.pxr button,.rowdel,.addbtn,.page-cta-btn,td button) .pxm-ripple{display:none!important}
+/* Fitts: bigger hit areas for the small row tools */
+.pxr button,.rowdel{width:30px!important;height:30px!important}
+/* stage the focus: the pop-up backdrop dims and softly blurs the page */
+.ux-modal{background:color-mix(in srgb,#000 42%,transparent)!important;backdrop-filter:blur(2px)}
+@media (prefers-reduced-motion:reduce){.save-state::before{transition:none!important}}
+/* 15 Setup in steps */
+.pxu-off,.pxu-hide{display:none!important}
+.pxu-rail{list-style:none;display:flex;gap:8px;margin:0 0 16px;padding:0;flex-wrap:wrap}
+.pxu-rail button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;font:500 13.5px var(--body);color:var(--muted);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.pxu-rail button span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--surface);color:var(--muted)}
+.pxu-rail li.on button{color:var(--ink);background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pxu-rail li.on button span{background:var(--accent-btn,var(--accent));color:var(--on-accent,#fff)}
+.pxu-rail li.done button span{background:color-mix(in srgb,var(--good,#2e8b57) 16%,var(--surface));color:var(--good,#2e8b57)}
+.pxu-rail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.form:has(>div:not(.pxu-off)){grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important}
+.pxu-add{all:unset;cursor:pointer;align-self:end;padding:12px 14px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);color:var(--accent-text,var(--accent));font:500 14px var(--body)}
+.pxu-add:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.pxu-need{outline:2px solid var(--bad,#c0392b)!important;outline-offset:1px}
+.pxu-review{background:var(--surface);border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.pxu-review h3{margin:0 0 12px;font:600 18px var(--body);color:var(--ink)}
+.pxu-review dl{display:grid;grid-template-columns:minmax(140px,240px) 1fr;margin:0}
+.pxu-review dt,.pxu-review dd{margin:0;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent);font-size:14px}
+.pxu-review dt{color:var(--muted)}
+.pxu-review dd{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.pxu-review dl>:nth-last-child(-n+2){border-bottom:0}
+.pxu-review dd button{all:unset;cursor:pointer;color:var(--accent-text,var(--accent));font-weight:500}
+.pxu-none{color:var(--muted)}
+.pxu-stepnav{display:flex;justify-content:flex-end;gap:8px;margin:16px 0}
+.pxu-stepnav button{min-height:44px;padding:0 20px;border-radius:12px;font:500 14px var(--body);cursor:pointer;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--surface);color:var(--ink)}
+.pxu-stepnav .pxu-next{background:var(--accent-btn,var(--accent));color:var(--on-accent,#fff);border-color:transparent}
+.form{box-shadow:0 1px 2px rgba(0,0,0,.03)!important;border:0!important}
+.form input:not([type=checkbox]):not([type=radio]),.form select{border:1px solid color-mix(in srgb,var(--ink) 45%,var(--surface))!important}
+.note{border:0!important;background:transparent!important;padding-left:0!important}
+@media (max-width:640px){.pxu-review dl{grid-template-columns:1fr}.pxu-review dt{border-bottom:0;padding-bottom:0}.pxu-stepnav button{flex:1}}
+/* 16 View more */
+tr.pxu-off{display:none!important}
+.pxu-more{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:16px}
+.pxu-count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.pxu-view{min-height:44px;min-width:220px;padding:0 24px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--surface);color:var(--ink);font:500 14px var(--body);cursor:pointer}
+.pxu-view:hover{background:color-mix(in srgb,var(--ink) 4%,var(--surface))}
+.pxu-top{all:unset;cursor:pointer;color:var(--accent-text,var(--accent));font:500 13px var(--body)}
+.pxu-top:focus-visible,.pxu-view:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 17 KPI cards: each answers its own question */
+.pxu-kchip{font:500 12px var(--body);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.pxu-kchip.ok{color:var(--good,#2e7d4f);background:color-mix(in srgb,var(--good,#2e7d4f) 12%,transparent)}
+.pxu-kchip.ahead{color:#9a6200;background:color-mix(in srgb,#d98e04 14%,transparent)}
+.pxu-kchip.over{color:var(--bad,#c0392b);background:color-mix(in srgb,var(--bad,#c0392b) 12%,transparent)}
+html.dark .pxu-kchip.ahead{color:#f0b54a}
+.pxu-meter{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-top:4px}
+.pxu-meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent-btn,var(--accent))}
+.pxu-meter i.ahead{background:#d98e04}.pxu-meter i.over{background:var(--bad,#c0392b)}
+.pxu-meter b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.pxu-mcap{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pxu-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.pxu-cmp span{display:flex;flex-direction:column;gap:2px;font:500 15px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.pxu-cmp em{font-style:normal;font-size:12px;font-weight:400;color:var(--muted)}
+.pxu-split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--ink) 12%,transparent);margin-top:4px}
+.pxu-split i{background:var(--good,#2e7d4f)}
+/* 18 Hierarchy: the frame recedes, the content sits on raised white surfaces */
+.sidebar{background:var(--bg)!important;border-right:0!important;box-shadow:none!important}
+.topbar{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border-bottom:0!important;box-shadow:none!important}
+.side-bottom{background:transparent!important;border-top:1px solid color-mix(in srgb,var(--ink) 6%,transparent)!important}
+.nav-item.active{background:var(--surface)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
+.topbar .btn{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.topbar .btn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)!important}
+.pxu-kchip{display:inline-block;margin-top:8px}
+/* 19 60-30-10: neutral content (60), the product's own brand colour carries the frame (30), accent marks the one thing that matters (10) */
+.sidebar{background:var(--primary)!important;color:var(--on-primary,#fff)!important}
+.sidebar .brand,.sidebar .brand *{color:var(--on-primary,#fff)!important}
+.sidebar .brand small{color:color-mix(in srgb,var(--on-primary,#fff) 70%,transparent)!important}
+.sidebar .nav-group{color:color-mix(in srgb,var(--on-primary,#fff) 60%,transparent)!important}
+.sidebar .nav-item{color:color-mix(in srgb,var(--on-primary,#fff) 86%,transparent)!important}
+.sidebar .nav-item svg{stroke:currentColor!important;color:inherit!important;opacity:.85}
+.sidebar .nav-item:hover{background:color-mix(in srgb,var(--on-primary,#fff) 8%,transparent)!important}
+.sidebar .nav-item.active{background:color-mix(in srgb,var(--on-primary,#fff) 14%,transparent)!important;color:var(--on-primary,#fff)!important;box-shadow:none!important}
+.sidebar .nav-item.active::before{background:var(--accent)!important}
+.sidebar .side-bottom,.sidebar .side-bottom *{color:color-mix(in srgb,var(--on-primary,#fff) 70%,transparent)!important;border-color:color-mix(in srgb,var(--on-primary,#fff) 12%,transparent)!important}
+.sidebar .side-bottom .save-state.pxu-ok{color:#7fd6a4!important}
+.sidebar button[aria-label*=ollapse],.sidebar .collapse-btn,.sidebar .side-top button{background:color-mix(in srgb,var(--on-primary,#fff) 10%,transparent)!important;color:var(--on-primary,#fff)!important;border:0!important}
+html.dark .sidebar{background:color-mix(in srgb,var(--primary) 30%,var(--bg))!important}
+html.dark .sidebar{background:color-mix(in srgb,var(--accent) 12%,var(--bg))!important;--on-primary:var(--ink)}
+/* 20 Dashboard tells: no icon tiles, one primary metric, no floating cards, tighter radii, tabular digits */
+.dx-stat-ic{display:none!important}
+.dcard,.dx-card,.dx-hero,.home-tile,.dx-stat,.tablecard,.px-head,.form,.pxu-review,.pxf-due-row.pxs-list,.pxm-card:not(.pxf-badge){box-shadow:none!important}
+.dcard,.dx-card,.home-tile,.dx-stat{border-radius:16px!important}
+@media (min-width:1100px){
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat{grid-column:span 2!important;padding:18px!important}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat[data-goto=spend]{grid-column:span 6!important;padding:24px!important}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat:not([data-goto=spend]) .tv{font-size:28px!important}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat[data-goto=spend] .tv{font-size:52px!important}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat:not([data-goto=spend]) .dx-stat-ring{display:none!important}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat:not([data-goto=spend]) .pxu-cmp span{font-size:13px}
+}
+.tv,.cd-num,.pxu-mcap,.pxu-cmp,.dx-sub,td,.bp-bigring-c b,.pxf-due-row small{font-variant-numeric:tabular-nums lining-nums!important}
+.pxu-goalbar{display:none}
+@media (min-width:1100px){.home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat:not([data-goto=spend]) .pxu-goalbar{display:block}}
+@media (min-width:1100px){
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat:not([data-goto=spend]) .pxu-cmp{display:none!important}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat:not([data-goto=spend]) .dx-stat-lab{font-size:13px!important}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat:not([data-goto=spend]) .pxu-mcap{font-size:11.5px}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat{display:flex!important;flex-direction:column}
+ .home.dx:has(>.dx-stat[data-goto=spend])>.dx-stat>.dx-vis{margin-top:auto}
+}
+.pxu-mcap{gap:8px;flex-wrap:wrap}
+/* 21 Product name: a real wordmark with a flat mark, not a whisper */
+.sidebar .brand{display:grid!important;grid-template-columns:36px 1fr;column-gap:12px;align-items:center;font-size:22px!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.1!important;white-space:normal!important}
+.sidebar .brand::before{content:"";grid-row:1 / span 2;width:36px;height:36px;border-radius:10px;background:var(--accent) var(--pxu-mark,none) center/20px 20px no-repeat}
+.sidebar .brand small{grid-column:2;font-size:12px!important;margin-top:2px!important}
+.sidebar.collapsed .brand{grid-template-columns:36px;font-size:0!important}
+
+/* 22. engine bug: .pxb-col is both a chart bar and Spending Insights' side column; the bar rule squashed the column and its cards overlapped */
+.pxb-col:has(>.pxf-card){display:grid!important;height:auto!important;align-items:stretch!important;align-content:start!important;justify-content:stretch!important;gap:14px!important}
+</style>
+<script id="px-unslop-js">
+/* px-unslop: turn shouty uppercase, wide-tracked labels into sentence case (adapted from unslop by Damir Sokolovsky, CC BY 4.0) */
+(function(){
+  function tag(root){
+    if(!root||root.nodeType!==1)return;
+    var els=[root].concat(Array.prototype.slice.call(root.querySelectorAll('*')));
+    for(var i=0;i<els.length;i++){var e=els[i];
+      if(e.classList.contains('pxu-sc')||e.closest('svg,kbd,.pxu-keep'))continue;
+      var cs=getComputedStyle(e);
+      if(cs.textTransform==='uppercase'){e.classList.add('pxu-sc');if(parseFloat(cs.fontWeight)>=600)e.classList.add('pxu-w');}
+    }
+  }
+  var pend=[],t=null;
+  function flush(){t=null;var l=pend;pend=[];for(var i=0;i<l.length;i++)tag(l[i]);}
+  function start(){tag(document.body);
+    new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++)if(a[j].nodeType===1)pend.push(a[j]);}
+      if(pend.length&&!t)t=setTimeout(flush,120);}).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* quick tooltips on icon-only buttons: move the slow native title into a styled label */
+(function(){
+  function tip(root){ if(!root||root.nodeType!==1)return;
+    var els=root.matches&&root.matches('button[title]')?[root]:[]; els=els.concat(Array.prototype.slice.call(root.querySelectorAll('button[title]')));
+    els.forEach(function(b){ if(b.textContent.trim().length>1)return; var t=b.getAttribute('title'); if(!t)return;
+      if(b.classList.contains('rowdel')&&/^Delete row$/i.test(t)) t='Delete';
+      b.setAttribute('data-tip',t); if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',t); b.removeAttribute('title'); });
+  }
+  function go(){ tip(document.body); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(tip); }); }).observe(document.body,{childList:true,subtree:true}); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
+/* concentric corners: a rounded thing sitting in a rounded card's corner gets
+   inner radius = outer radius - border - gap, never below half the outer radius,
+   easing back to its own radius as the gap grows to twice the outer radius */
+(function(){
+  var SEL='button,input,select,textarea,img,.cd-unit,.dx-date,.pxf-badge,.ux-lose,.dx-cal,[class*=card],[class*=tile],[class*=btn],[class*=chip],[class*=stat],[class*=pill]';
+  function px(v){ return parseFloat(v)||0; }
+  function host(e){ for(var p=e.parentElement,i=0;p&&i<4;p=p.parentElement,i++){ var cs=getComputedStyle(p), R=px(cs.borderTopLeftRadius); if(R>=6){ var r=p.getBoundingClientRect(); if(R*2<Math.min(r.width,r.height)) return {R:R,b:px(cs.borderTopWidth),r:r}; } } return null; }
+  function want(e){
+    var own=px(getComputedStyle(e).borderTopLeftRadius); if(own<2) return null; var er=e.getBoundingClientRect(); if(!er.width||own*2>=Math.min(er.width,er.height)-1) return null; /* skip pills and circles */
+    var h=host(e); if(!h) return null; var R=h.R,b=h.b,r=h.r;
+    var gx=Math.min(er.left-r.left,r.right-er.right)-b, gy=Math.min(er.top-r.top,r.bottom-er.bottom)-b;
+    if(gx<0||gy<0) return null; var gap=Math.max(gx,gy);
+    if(gap>=2*R) return null;                                   /* far apart: keeps its own radius */
+    var conc=R-b-gap, floor=R/2;
+    if(conc>=floor) return conc;                               /* concentric */
+    var g0=Math.max(0,R/2-b), t=Math.min(1,Math.max(0,(gap-g0)/(2*R-g0)));
+    return floor+(own-floor)*t;                                /* ease back to own radius */
+  }
+  function run(){
+    var els=Array.prototype.filter.call(document.querySelectorAll(SEL),function(e){ return !e.closest('table,svg'); });
+    els.forEach(function(e){ if(e.hasAttribute('data-pxu-r')){ e.style.removeProperty('border-radius'); e.removeAttribute('data-pxu-r'); } }); /* writes first */
+    var out=els.map(want);                                                                                                            /* then all reads */
+    els.forEach(function(e,i){ if(out[i]!=null){ e.style.setProperty('border-radius',Math.round(out[i]*2)/2+'px','important'); e.setAttribute('data-pxu-r',''); } }); /* then writes */
+  }
+  var t=null; function later(){ if(t)return; t=setTimeout(function(){ t=null; run(); },160); }
+  function go(){ run(); new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++) if(a[j].nodeType===1&&!a[j].closest('table')){ later(); return; } } }).observe(document.body,{childList:true,subtree:true}); addEventListener('resize',later); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
+/* motion & UX laws (Dec 20 reels) */
+(function(){
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE='cubic-bezier(.2,.8,.2,1)';
+  /* 1 saved moment: when the save label flips to saved, hold a green check for a beat */
+  function watchSave(){ var s=document.getElementById('saveState'); if(!s) return; var t;
+    new MutationObserver(function(){ if(!s.classList.contains('saving')&&!s.classList.contains('pxu-ok')){ s.classList.add('pxu-ok'); clearTimeout(t); t=setTimeout(function(){ s.classList.remove('pxu-ok'); },1400); } }).observe(s,{childList:true,characterData:true,subtree:true}); }
+  /* 2 pop-ups grow out of the button that opened them, so the eye never loses it */
+  var lastBtn=null; document.addEventListener('pointerdown',function(e){ var b=e.target.closest&&e.target.closest('button,[role=button]'); if(b) lastBtn=b; },true);
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&document.activeElement) lastBtn=document.activeElement; },true);
+  function watchModal(){ var m=document.getElementById('uxModal'); if(!m){ setTimeout(watchModal,500); return; }
+    new MutationObserver(function(){ if(!m.classList.contains('show')||calm) return; var c=m.querySelector('.ux-card'); if(!c||!lastBtn||!lastBtn.isConnected) return;
+      var a=lastBtn.getBoundingClientRect(), r=c.getBoundingClientRect(); if(!a.width) return;
+      var dx=(a.left+a.width/2)-(r.left+r.width/2), dy=(a.top+a.height/2)-(r.top+r.height/2), sx=Math.max(.15,Math.min(1,a.width/r.width)), sy=Math.max(.1,Math.min(1,a.height/r.height));
+      c.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:.2,filter:'blur(3px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:280,easing:EASE});
+      var L=m.querySelector('.ux-lose'); if(L&&!L.hidden) L.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:340,delay:120,easing:EASE,fill:'backwards'});
+    }).observe(m,{attributes:true,attributeFilter:['class']}); }
+  /* 3 icon swaps crossfade through a blur instead of a hard cut; 4 toasts enter with a wipe */
+  function watchSwaps(){ new MutationObserver(function(ms){ if(calm) return; ms.forEach(function(mu){ mu.addedNodes.forEach(function(n){ if(n.nodeType!==1) return;
+      var svg=n.tagName==='svg'?n:(n.closest&&n.closest('svg')); if(svg&&svg.parentElement&&svg.parentElement.closest('button')&&!svg.closest('table')&&!svg.closest('.pxm-toast')){ if(!svg.__pxu||Date.now()-svg.__pxu>200){ svg.__pxu=Date.now(); svg.animate([{opacity:0,filter:'blur(4px)',transform:'scale(.7)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:220,easing:EASE}); } }
+      if(n.classList&&(n.classList.contains('pxm-toast')||n.id==='uxToast')) n.animate([{clipPath:'inset(0 100% 0 0 round 12px)'},{clipPath:'inset(0 0 0 0 round 12px)'}],{duration:360,easing:EASE});
+    }); }); }).observe(document.body,{childList:true,subtree:true}); }
+  function go(){ watchSave(); watchModal(); watchSwaps(); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
+/* long forms in steps (Dec 20 reel): Setup becomes Basics -> Extras -> Review.
+   Fields stay the real inputs, so every change still saves as you type. */
+(function(){
+  var KEY='pxu-setup-step:'+location.pathname;
+  function lab(w){ var l=w.querySelector('label'); if(!l) return ''; var c=l.cloneNode(true); var o=c.querySelector('.opt'); if(o) o.remove(); return c.textContent.trim(); }
+  function val(w){ var s=w.querySelector('select'); if(s) return s.options[s.selectedIndex]?s.options[s.selectedIndex].text:''; var i=w.querySelector('input:not([type=file]),textarea'); if(i) return i.value.trim(); var im=w.querySelector('img.photo-prev'); return im?'Added':''; }
+  function enhance(){
+    var c=document.getElementById('content'); if(!c) return; var form=c.querySelector(':scope>.form'); if(!form||form.dataset.pxuSteps||!form.querySelector('[data-setup]')) return;
+    form.dataset.pxuSteps='1';
+    var wraps=Array.prototype.slice.call(form.children).filter(function(w){ return w.querySelector('[data-setup]'); });
+    var photo=c.querySelector(':scope>.setup-photo'); if(photo) wraps.push(photo);
+    var basics=wraps.filter(function(w){ return !w.querySelector('.opt'); }), extras=wraps.filter(function(w){ return w.querySelector('.opt'); });
+    var steps=[{name:'The basics',f:basics}]; if(extras.length) steps.push({name:'Extras',f:extras}); steps.push({name:'Review',f:[]});
+    /* extras only appear when the buyer chooses to add them */
+    extras.forEach(function(w){ if(w===photo) return; if(val(w)) return; w.classList.add('pxu-hide'); var b=document.createElement('button'); b.type='button'; b.className='pxu-add'; b.textContent='+ Add '+lab(w).charAt(0).toLowerCase()+lab(w).slice(1); w.parentNode.insertBefore(b,w); b.onclick=function(){ b.remove(); w.classList.remove('pxu-hide'); var i=w.querySelector('input,select'); if(i) i.focus(); }; });
+    var rail=document.createElement('ol'); rail.className='pxu-rail'; rail.setAttribute('aria-label','Setup steps');
+    steps.forEach(function(s,i){ var li=document.createElement('li'); var b=document.createElement('button'); b.type='button'; b.innerHTML='<span>'+(i+1)+'</span>'+s.name; b.onclick=function(){ show(i); }; li.appendChild(b); rail.appendChild(li); });
+    form.parentNode.insertBefore(rail,form);
+    var rev=document.createElement('div'); rev.className='pxu-review'; (photo||form).parentNode.insertBefore(rev,(photo||form).nextSibling);
+    var nav=document.createElement('div'); nav.className='pxu-stepnav'; nav.innerHTML='<button type="button" class="pxu-back">Back</button><button type="button" class="pxu-next"></button>'; rev.parentNode.insertBefore(nav,rev.nextSibling);
+    var cur=0;
+    function show(i){ cur=Math.max(0,Math.min(steps.length-1,i)); try{ localStorage.setItem(KEY,cur); }catch(e){}
+      wraps.forEach(function(w){ var on=steps[cur].f.indexOf(w)>=0; w.classList.toggle('pxu-off',!on); var a=w.previousElementSibling; if(a&&a.classList.contains('pxu-add')) a.classList.toggle('pxu-off',!on); });
+      form.classList.toggle('pxu-off',cur===steps.length-1);
+      Array.prototype.forEach.call(rail.children,function(li,k){ li.className=k===cur?'on':(k<cur?'done':''); li.firstChild.setAttribute('aria-current',k===cur?'step':'false'); });
+      var last=cur===steps.length-1; rev.hidden=!last;
+      if(last){ rev.innerHTML='<h3>Check your details</h3><dl></dl>'; var dl=rev.querySelector('dl');
+        steps.slice(0,-1).forEach(function(s,si){ s.f.forEach(function(w){ var dt=document.createElement('dt'); dt.textContent=lab(w); var dd=document.createElement('dd'); var v=val(w); dd.innerHTML='<span'+(v?'':' class="pxu-none"')+'></span><button type="button">Edit</button>'; dd.firstChild.textContent=v||'Not added'; dd.lastChild.onclick=function(){ show(si); var ad=w.previousElementSibling; if(ad&&ad.classList.contains('pxu-add')) ad.click(); else { var i=w.querySelector('input,select'); if(i) i.focus(); } }; dl.appendChild(dt); dl.appendChild(dd); }); }); }
+      nav.querySelector('.pxu-back').hidden=cur===0;
+      var nx=nav.querySelector('.pxu-next'); nx.textContent=last?'Done, go to my dashboard':'Next: '+steps[cur+1].name;
+      nx.onclick=function(){ if(!last){ var miss=steps[cur].f.filter(function(w){ return !w.querySelector('.opt')&&!val(w); })[0]; if(miss){ var i=miss.querySelector('input,select'); if(i){ i.focus(); i.classList.add('pxu-need'); setTimeout(function(){ i.classList.remove('pxu-need'); },1600); } return; } show(cur+1); }
+        else { try{ localStorage.removeItem(KEY); }catch(e){} var d=Array.prototype.filter.call(document.querySelectorAll('.nav-item'),function(n){ return /dashboard/i.test(n.textContent); })[0]; if(d) d.click(); } };
+    }
+    nav.querySelector('.pxu-back').onclick=function(){ show(cur-1); };
+    var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+    var basicsDone=basics.every(function(w){ return val(w); });
+    show(saved!=null?+saved:(basicsDone?steps.length-1:0));
+  }
+  function go(){ enhance(); var c=document.getElementById('content'); if(c) new MutationObserver(enhance).observe(c,{childList:true}); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
+/* long tables: show rows in batches with one big "View more" button, a count and a way back to the top */
+(function(){
+  var BATCH=25, MIN=40, shown={}, prev={};
+  function sec(){ var h=document.querySelector('#content h2.sec'); return h?h.textContent.trim():''; }
+  function apply(){
+    var c=document.getElementById('content'); if(!c) return; var tb=c.querySelector('.tablecard tbody'); if(!tb) return;
+    var card=tb.closest('.tablecard'), id=sec(), rows=Array.prototype.filter.call(tb.children,function(r){ return !r.querySelector('.empty-cell'); }), n=rows.length;
+    var bar=card.querySelector('.pxu-more');
+    if(n<MIN||card.classList.contains('pxs-on')&&false){ rows.forEach(function(r){ r.classList.remove('pxu-off'); }); if(bar) bar.remove(); prev[id]=n; return; }
+    if(!shown[id]) shown[id]=BATCH;
+    var added=prev[id]!=null&&n===prev[id]+1; prev[id]=n;
+    var lim=Math.min(n,shown[id]);
+    rows.forEach(function(r,i){ r.classList.toggle('pxu-off',i>=lim&&!(added&&i===n-1)&&!r.contains(document.activeElement)); });
+    if(!bar){ bar=document.createElement('div'); bar.className='pxu-more'; bar.innerHTML='<span class="pxu-count"></span><button type="button" class="pxu-view"></button><button type="button" class="pxu-top">Back to top</button>';
+      var sc=card.querySelector('.scroller')||tb.closest('table'); sc.parentNode.insertBefore(bar,sc.nextSibling);
+      bar.querySelector('.pxu-view').onclick=function(){ shown[sec()]=(shown[sec()]||BATCH)+BATCH; apply(); };
+      bar.querySelector('.pxu-top').onclick=function(){ var h=document.querySelector('#content .px-head,#content h2.sec'); (h||document.body).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }; }
+    var vis=rows.filter(function(r){ return !r.classList.contains('pxu-off'); }).length, left=n-vis;
+    var ct='Showing '+vis+' of '+n, ce=bar.querySelector('.pxu-count'); if(ce.textContent!==ct) ce.textContent=ct;
+    var vb=bar.querySelector('.pxu-view'); vb.hidden=left<=0; var vt='View '+Math.min(BATCH,left)+' more'; if(vb.textContent!==vt) vb.textContent=vt;
+  }
+  var lastSec='';
+  function go(){ var c=document.getElementById('content'); if(!c) return; apply();
+    new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var t=ms[i].target; if(!(t.closest&&t.closest('.pxu-more'))&&!(t.classList&&t.classList.contains('pxu-more'))){ apply(); return; } } }).observe(c,{childList:true,subtree:true});
+    document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.nav-item,.tabbar button')){ shown={}; } },true); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
+/* KPI cards answer their own question (Dec 20 reel) - Budget Planner dashboard tiles */
+(function(){
+  function num(s){ var m=String(s||'').replace(/,/g,'').match(/-?\d+(\.\d+)?/); return m?parseFloat(m[0]):NaN; }
+  function cur(s){ var m=String(s||'').match(/^[^\d-]*/); return m?m[0]:''; }
+  function fmt(c,n){ return c+Math.round(n).toLocaleString(); }
+  function el(h){ var d=document.createElement('div'); d.innerHTML=h; return d.firstChild; }
+  function run(){
+    var tiles=document.querySelectorAll('.dx-stat[data-goto]:not([data-pxu-kpi])'); if(!tiles.length) return;
+    var hero=document.querySelector('.dx-hero'), left=hero?num((hero.textContent.match(/(\d+) days? left this month/)||[])[1]):NaN;
+    tiles.forEach(function(t){ t.setAttribute('data-pxu-kpi',''); settle(t,function(){ kpi(t,hero,left); }); }); }
+  function settle(t,cb){ var tv=t.querySelector('.tv'), last=null, n=0; (function chk(){ var v=tv?tv.textContent:''; if(v===last||n>15){ cb(); return; } last=v; n++; setTimeout(chk,180); })(); }
+  function kpi(t,hero,left){ var hm0=hero&&hero.textContent.match(/(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/), lb=t.querySelector('.dx-stat-lab'); if(hm0&&lb&&/this month/i.test(lb.textContent)) lb.textContent=lb.textContent.replace(/this month/i,'in '+hm0[1]);
+    if(t.dataset.goto==='goals'){ var tv0=t.querySelector('.tv'), s0=t.querySelector('.dx-sub'), g0=s0&&s0.textContent.match(/([\d,]+)\s*goal/); if(tv0&&g0&&!t.querySelector('.pxu-split')){ var a0=num(tv0.textContent), b0=num(g0[1]); if(b0>0) t.appendChild(el('<div class="dx-vis pxu-goalbar"><div class="pxu-split"><i style="width:'+Math.min(100,a0/b0*100).toFixed(1)+'%;background:var(--accent-btn,var(--accent))"></i></div></div>')); } }
+    (function(){ var g=t.dataset.goto, tv=t.querySelector('.tv'), sub=t.querySelector('.dx-sub'), vis=t.querySelector('.dx-vis'); if(!tv||!sub) return; var c=cur(tv.textContent);
+      if(g==='spend'){ /* threshold: are we on pace for the budget? */
+        var spent=num(tv.textContent), m=sub.textContent.match(/of\s*\D*([\d,.]+)/), budget=m?num(m[1]):NaN; if(!(budget>0)||!(left>=0)) return;
+        var d=new Date(), days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(); var hm=(hero.textContent.match(/(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/)); if(hm){ var mi=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(hm[1]); days=new Date(+hm[2],mi+1,0).getDate(); }
+        var pace=(days-left)/days, used=spent/budget, st=used>1?'over':(used>pace+0.05?'ahead':'ok');
+        var lab={ok:'On pace',ahead:'Spending faster than planned',over:'Over budget'}[st];
+        sub.insertAdjacentElement('afterend',el('<span class="pxu-kchip '+st+'">'+lab+'</span>'));
+        if(vis){ vis.innerHTML='<div class="pxu-meter"><i class="'+st+'" style="width:'+Math.min(100,used*100).toFixed(1)+'%"></i><b style="left:'+(pace*100).toFixed(1)+'%" title="Where spending should be today"></b></div><div class="pxu-mcap"><span>Today\'s pace '+fmt(c,budget*pace)+'</span><span>Budget '+fmt(c,budget)+'</span></div>'; }
+      }
+      if(g==='income'){ /* comparison: against the pay you expect */
+        var got=num(tv.textContent), toCome=num(sub.textContent); if(isNaN(toCome)) return; var exp=got+toCome;
+        sub.textContent=Math.round(got/exp*100)+'% of your expected '+fmt(c,exp);
+        if(vis) vis.innerHTML='<div class="pxu-cmp"><span><em>Received</em>'+fmt(c,got)+'</span><span><em>Still to come</em>'+fmt(c,toCome)+'</span></div>';
+      }
+      if(g==='debts'){ /* breakdown: paid versus still owed */
+        var pct=num(tv.textContent), owed=num(sub.textContent); if(isNaN(pct)||isNaN(owed)) return; var ring=t.querySelector('.dx-stat-ring'); if(ring) ring.remove();
+        var dc=cur(sub.textContent.trim())||c, paid=pct<100?owed*pct/(100-pct):0; tv.textContent=fmt(dc,paid); tv.setAttribute('data-pxu-fixed',''); sub.textContent='paid off so far';
+        t.classList.remove('side');
+        t.appendChild(el('<div class="dx-vis"><div class="pxu-split"><i style="width:'+pct+'%"></i></div><div class="pxu-mcap"><span>Paid '+Math.round(pct)+'%</span><span>'+fmt(dc,owed)+' owed</span></div></div>'));
+      }
+      /* goals keeps its ring: progress toward a goal */
+    })(); }
+  function go(){ run(); var c=document.getElementById('content'); if(c) new MutationObserver(run).observe(c,{childList:true,subtree:true}); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+
+/* product mark for the wordmark, from the product's own ornament */
+(function(){
+  var C=window.__CONFIG__||{}, k=C.ornament||'';
+  var P={coins:'<circle cx="9" cy="9" r="6"/><path d="M15.5 9.5a6 6 0 1 1-6 6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',check:'<path d="M4 12l5 5L20 6"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',plane:'<path d="M2 16l20-8-20-4 5 6-5 6zM7 10h8"/>'};
+  var path=P[k]||P.check;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+  document.documentElement.style.setProperty('--pxu-mark','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+})();
+</script><!--/px-unslop-->
 </body></html>
