@@ -2768,7 +2768,7 @@ td:has(>.pxr){white-space:nowrap;width:1%}
   PXF.has = function(C, id){ return (C.sections || []).some(function(s){ return s.id === id; }); };
   PXF.hasCols = function(C, id, keys){ var s = (C.sections || []).filter(function(s){ return s.id === id; })[0]; if (!s || !s.cols) return false; var k = s.cols.map(function(c){ return c.k; }); return keys.every(function(x){ return k.indexOf(x) > -1; }); };
   // demo "today": the newest date in the data, so sample data lines up with "this month"
-  PXF._findDemoNow = function(api){ var best = '';
+  PXF._findDemoNow = function(api){ if (window.__pxDemoNow) { var w = new Date(window.__pxDemoNow); w.setHours(0, 0, 0, 0); PXF._demoNow = w; return; } var best = '';
     PXF.secs(api).forEach(function(sec){ var dk = PXF.col(sec, /^(date|when|paid|day)$/, /date/); if (!dk || !(sec.cols || []).some(function(c){ return c.type === 'money'; })) return; PXF.rows(api, sec.id).forEach(function(r){ var v = String(r[dk] || ''); if (v > best && v.length >= 10) best = v; }); });
     var real = new Date(); real.setHours(0, 0, 0, 0); var d = PXF.date(best); PXF._demoNow = d && d > real ? d : real;
   };
@@ -3704,6 +3704,8 @@ td:has(>.pxr){white-space:nowrap;width:1%}
   function isGoalSection(s){ var k = (s.cols || []).map(function(c){ return c.k; }); return k.indexOf('target') > -1 && k.indexOf('saved') > -1; }
   function col(s, re){ var c = (s.cols || []).filter(function(c){ return re.test(c.k); })[0]; return c ? c.k : null; }
   function n(v){ var x = parseFloat(v); return isNaN(x) ? 0 : x; }
+  function savedCol(s){ return (s.cols || []).filter(function(c){ return c.k === 'saved'; })[0] || {}; }
+  function SV(s, r, st){ var c = savedCol(s); if (c.type === 'calc' && c.calc && c.calc.fn && window.PX_CALC && window.PX_CALC[c.calc.fn]) return n(window.PX_CALC[c.calc.fn](r, st)); return n(r.saved); }
   function monthsBetween(a, b){ return (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()) + (b.getDate() - a.getDate()) / 30; }
   function jarSVG(pct, id, from){
     var lvl = 104 - Math.max(0, Math.min(100, pct)) * 0.84; if (from == null) from = lvl;   // liquid top (y) inside the jar body
@@ -3726,7 +3728,7 @@ td:has(>.pxr){white-space:nowrap;width:1%}
     var C = api.CONFIG || {}, t = api.t, money = api.money, today = new Date();
     var html = '<div class="gj-head"><h3>' + api.esc(t('Your goal jars')) + '</h3><span>' + api.esc(t('Tap + to drop money in. Every deposit is logged and the jar fills up.')) + '</span></div><div class="gj-grid">';
     rows.forEach(function(r, i){
-      var tg = n(r.target), sv = n(r.saved), pct = tg > 0 ? Math.min(100, sv / tg * 100) : 0, left = Math.max(0, tg - sv), done = tg > 0 && sv >= tg;
+      var tg = n(r.target), sv = SV(s, r, api.state), pct = tg > 0 ? Math.min(100, sv / tg * 100) : 0, left = Math.max(0, tg - sv), done = tg > 0 && sv >= tg;
       var log = r._log || [], by = byK && r[byK] ? new Date(r[byK] + 'T00:00') : null, line = '';
       if (done) line = t('Reached!') + ' ✦';
       else if (log.length >= 2) {
@@ -3755,9 +3757,9 @@ td:has(>.pxr){white-space:nowrap;width:1%}
       deposit(r, n(amt));
     });
     function deposit(r, v){
-      var was = n(r.saved) >= n(r.target) && n(r.target) > 0;
-      r.saved = Math.round((n(r.saved) + v) * 100) / 100; r._log = (r._log || []).concat([{ d: new Date().toISOString().slice(0, 10), a: v }]); r._u = Date.now();
-      var hit = !was && n(r.target) > 0 && n(r.saved) >= n(r.target);
+      var was = SV(s, r, api.state) >= n(r.target) && n(r.target) > 0, dk = savedCol(s).type === 'calc' ? (col(s, /^(have|already|start|opening)$/) || '_dep') : 'saved';
+      r[dk] = Math.round((n(r[dk]) + v) * 100) / 100; r._log = (r._log || []).concat([{ d: new Date().toISOString().slice(0, 10), a: v }]); r._u = Date.now();
+      var hit = !was && n(r.target) > 0 && SV(s, r, api.state) >= n(r.target);
       if (hit && stK) r[stK] = 'Reached';
       api.save(); api.renderActive();
       if (hit) { if (window.__pxmCelebrate) window.__pxmCelebrate(t('Goal reached!') + ' ✦'); }
@@ -4059,7 +4061,7 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
     ]; };
 
   /* ================= sample data ================= */
-  window.PX_DEMO=function(state){ var y=2027; K.DEMO_NOW=new Date(y,11,9,17,30); var d=function(k){ return K.isoOf(y,11,k); };
+  window.PX_DEMO=function(state){ var y=2027; K.DEMO_NOW=window.__pxDemoNow=new Date(y,11,9,17,30); var d=function(k){ return K.isoOf(y,11,k); };
     state.setup={p1:'The Rivera household',year:String(y),budget:'1800',serve:'14:00',guests:'9',currency:'$'};
     state.data.advent=JSON.parse(JSON.stringify(window.TEMPLATES.christmas.sections.filter(function(s){ return s.id==='advent'; })[0].seed)); state.data.advent.forEach(function(a){ a.done=n(a.day)<9; }); state.data.advent[6].done=false; state.data.advent[4].who='Everyone'; state.data.advent[15].who='Sam & kids';
     var P=[['Mum','Family',150,'Gardening, size M'],['Dad','Family',150,'Jazz, coffee'],['Lily (8)','Kids',220,'Art, dinosaurs, size 8'],['Noah (5)','Kids',200,'Trains, size 5'],['Grandma Rosa','Family',80,'Puzzles, tea'],['Sam','Family',200,'Running, books'],['Aunt Mei','Family',60,''],['Teachers','Teachers',40,'2 teachers'],['Secret Santa (work)','Secret Santa',25,'']];
