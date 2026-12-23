@@ -6248,4 +6248,174 @@ __mk('bk-hero',function(sec,d){
   sec.querySelector('.bk-all').onclick=function(){ var t=document.querySelector('.home>.dx-stat[data-goto=spend]'); if(t) t.click(); };
 });
 </script><!--/px-bank-->
+<!--px-onboard--><style id="pxo-css">
+/* Budget Planner onboarding (Dec 23 2026 test): getting-started checklist + setup that ends on "Your plan" */
+.pxo-gs{background:var(--surface);border-radius:16px;padding:22px 24px;margin:0 auto 14px;max-width:1240px;font-family:Inter,system-ui,sans-serif}
+.pxo-gs-h{display:flex;align-items:center;gap:14px}
+.pxo-gs-h h3{margin:0;font:600 18px Inter,system-ui,sans-serif;color:var(--ink)}
+.pxo-gs-h span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.pxo-x{margin-left:auto;all:unset;cursor:pointer;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.pxo-x:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.pxo-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pxo-bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin:14px 0 8px;overflow:hidden}
+.pxo-bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.pxo-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pxo-step{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 3%,var(--surface));min-width:0}
+.pxo-step b{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
+.pxo-step b i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);display:grid;place-items:center}
+.pxo-step.done b i{background:var(--accent);border-color:var(--accent)}
+.pxo-step.done b i::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.pxo-step.done b{color:var(--muted)}
+.pxo-step small{color:var(--muted);font-size:12.5px;line-height:1.4}
+.pxo-step button{all:unset;cursor:pointer;margin-top:auto;font:600 13px Inter,system-ui,sans-serif;color:var(--accent-text,var(--accent))}
+.pxo-step button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.pxo-step.done button{display:none}
+.pxo-step.next{background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+@media(max-width:1100px){.pxo-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pxo-steps{grid-template-columns:1fr}.pxo-step{flex-direction:row;flex-wrap:wrap;align-items:center}.pxo-step small{flex-basis:100%;order:3}.pxo-step button{margin:0 0 0 auto}}
+/* setup questions */
+.pxo-q{background:var(--surface);border-radius:16px;padding:22px 24px;margin:0 0 14px;font-family:Inter,system-ui,sans-serif}
+.pxo-q h3{margin:0 0 4px;font:600 18px Inter,system-ui,sans-serif;color:var(--ink)}
+.pxo-q p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.pxo-q fieldset{border:0;margin:0 0 18px;padding:0}
+.pxo-q legend{font:600 14.5px Inter,system-ui,sans-serif;color:var(--ink);margin-bottom:10px;padding:0}
+.pxo-q legend small{font-weight:400;color:var(--muted)}
+.pxo-in{display:flex;align-items:center;gap:8px;max-width:260px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--surface)}
+.pxo-in:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.pxo-in span{color:var(--muted);font:500 16px Inter,system-ui,sans-serif}
+.pxo-in input{all:unset;flex:1;min-width:0;font:500 16px Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.pxo-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pxo-chips label{position:relative;cursor:pointer}
+.pxo-chips input{position:absolute;opacity:0;pointer-events:none}
+.pxo-chips span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface);transition:background .15s,border-color .15s}
+.pxo-chips input:checked+span{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent);color:var(--accent-text,var(--accent))}
+.pxo-chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+/* your plan */
+.pxo-plan{max-width:880px;margin:0 auto;font-family:Inter,system-ui,sans-serif;display:grid;gap:14px}
+.pxo-plan-h small{color:var(--accent-text,var(--accent));font:600 14px Inter,system-ui,sans-serif}
+.pxo-plan-h h2{margin:4px 0 6px;font:600 34px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.pxo-plan-h p{margin:0;color:var(--muted);font-size:15px}
+.pxo-card{background:#0e5a5f;color:#fff;border-radius:18px;padding:28px 30px;display:grid;gap:4px;position:relative;overflow:hidden}
+html.dark .pxo-card{background:#12474b}
+.pxo-card small{font-size:14px;opacity:.85}
+.pxo-card b{font:600 56px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pxo-card span{font-size:14.5px;opacity:.9}
+.pxo-card.empty b{font-size:26px;line-height:1.25}
+.pxo-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pxo-sum div{background:var(--surface);border-radius:14px;padding:16px}
+.pxo-sum em{display:block;font-style:normal;color:var(--muted);font-size:12.5px;margin-bottom:4px}
+.pxo-sum strong{font:600 20px Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.pxo-list{background:var(--surface);border-radius:16px;padding:6px 22px}
+.pxo-row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 0}
+.pxo-row+.pxo-row{border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.pxo-row b{font:600 15px Inter,system-ui,sans-serif;color:var(--ink)}
+.pxo-row p{margin:2px 0 0;color:var(--muted);font-size:13.5px;grid-column:1}
+.pxo-row button{grid-row:1 / span 2;grid-column:2}
+.pxo-btn{all:unset;cursor:pointer;min-height:40px;padding:0 16px;border-radius:10px;font:600 14px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink);background:var(--surface)}
+.pxo-btn.pri{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.pxo-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pxo-acts{display:flex;gap:10px;flex-wrap:wrap}
+#content:has(.pxo-gs) .wb-card,#content:has(.pxo-gs) .wbanner,#content:has(.pxo-gs) .wb{display:none!important}
+@media(max-width:600px){.pxo-row{grid-template-columns:1fr}.pxo-row button{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}}
+@media(max-width:700px){.pxo-sum{grid-template-columns:1fr 1fr}.pxo-card b{font-size:44px}.pxo-plan-h h2{font-size:28px}}
+</style>
+<script id="pxo-js">
+/* Budget Planner onboarding (Dec 23 2026 test, Adam): 1) a getting-started checklist on the Dashboard that ticks itself
+   and stays until closed, 2) two friendly questions at the end of Setup, then a "Your plan" screen built only from
+   what the buyer entered. Answers live in state.setup.__px.onb, so they travel with backups. */
+(function(){
+  var MULT={Monthly:12,Weekly:52,'Every 2 weeks':26,Quarterly:4,Yearly:1};
+  var PAY=[['Weekly',52],['Every 2 weeks',26],['Twice a month',24],['Monthly',12]];
+  var HELP=[['spend','Stop overspending'],['bills','Pay bills on time'],['save','Save for a goal'],['debt','Pay off debt']];
+  function A(){ return window.__PXAPI ? window.__PXAPI() : null; }
+  function n(v){ var x=parseFloat(String(v==null?'':v).replace(/[^\d.-]/g,'')); return isNaN(x)?0:x; }
+  function X(a){ var s=a.state.setup=a.state.setup||{}; s.__px=s.__px||{}; return s.__px.onb=s.__px.onb||{}; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function rows(a,id){ return (a.state.data[id]||[]).filter(function(r){ return r && typeof r==='object'; }); }
+  function now(a){ return window.PXF && PXF.now ? PXF.now(a) : new Date(); }
+  function money(a,v){ return a.money(Math.round(v)).replace(/\.00$/,''); }
+  function figures(a){
+    var st=a.state, s=st.setup||{}, d=now(a), y=d.getFullYear(), m=d.getMonth(), dim=new Date(y,m+1,0).getDate(), left=dim-d.getDate()+1;
+    var bills=rows(a,'bills').filter(function(r){ return n(r.amt)>0; });
+    var billsM=bills.reduce(function(t,r){ return t+n(r.amt)*(MULT[r.freq||'Monthly']||12)/12; },0);
+    var ym=y+'-'+('0'+(m+1)).slice(-2);
+    var spent=rows(a,'spend').filter(function(r){ return String(r.date||'').slice(0,7)===ym; }).reduce(function(t,r){ return t+n(r.amt); },0);
+    var income=n(s.income), goal=n(s.savegoal), saveM=goal>0?goal/12:0;
+    var debts=rows(a,'debts').filter(function(r){ return n(r.bal)>0; });
+    return {income:income,billsM:billsM,nBills:bills.length,spent:spent,goal:goal,saveM:saveM,left:income-billsM-saveM-spent,days:left,
+      safe:(income-billsM-saveM-spent)/left,month:d.toLocaleDateString(undefined,{month:'long'}),debts:debts,
+      owed:debts.reduce(function(t,r){ return t+n(r.bal); },0),debtPay:debts.reduce(function(t,r){ return t+n(r.pay); },0)};
+  }
+
+  /* ---------- 1. getting started checklist ---------- */
+  function steps(a){
+    var s=a.state.setup||{}, o=X(a);
+    return [
+      {k:'pay',t:'Add your take-home pay',d:'Setup asks three quick questions and shows your plan.',done:n(s.income)>0,go:function(){ a.go('__setup'); },b:'Open Setup'},
+      {k:'bills',t:'Add your bills',d:'Rent, phone, streaming. List each one once.',done:rows(a,'bills').some(function(r){ return n(r.amt)>0; }),go:function(){ a.go('bills'); },b:'Add bills'},
+      {k:'spend',t:'Log your first expense',d:'Coffee counts. The card updates as you go.',done:rows(a,'spend').some(function(r){ return n(r.amt)>0; }),go:function(){ a.go('spend'); },b:'Log one'},
+      {k:'plan',t:'See what\'s safe to spend',d:'Your plan, worked out from your own numbers.',done:!!o.planSeen,go:function(){ showPlan(a); },b:'See my plan'},
+      {k:'backup',t:'Make a backup',d:'One file you can keep anywhere, just in case.',done:!!o.backup,go:function(){ var b=document.querySelector('.topbar button[aria-label="Backup"],.topbar button[data-tip="Backup"]')||Array.prototype.filter.call(document.querySelectorAll('.topbar button'),function(x){ return /backup/i.test(x.textContent); })[0]; if(b) b.click(); },b:'Back up now'}
+    ];
+  }
+  function checklist(a){
+    var c=a.content||document.getElementById('content'); if(!c) return; var old=c.querySelector('.pxo-gs'); if(old) old.remove();
+    var o=X(a); if(a.DEMO||o.closed) return;
+    var S=steps(a), done=S.filter(function(x){ return x.done; }).length, next=S.filter(function(x){ return !x.done; })[0];
+    var el=document.createElement('section'); el.className='pxo-gs'; el.setAttribute('aria-label','Get started');
+    el.innerHTML='<div class="pxo-gs-h"><h3>'+(done===S.length?'You\'re all set':'Get started')+'</h3><span>'+done+' of '+S.length+' done</span>'
+      +'<button type="button" class="pxo-x" aria-label="Close the get started list" data-tip="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+      +'<div class="pxo-bar"><i style="width:'+(done/S.length*100)+'%"></i></div><ol class="pxo-steps">'
+      +S.map(function(x,i){ return '<li class="pxo-step'+(x.done?' done':'')+(x===next?' next':'')+'"><b><i></i>'+esc(x.t)+'</b><small>'+esc(x.d)+'</small><button type="button" data-i="'+i+'">'+esc(x.b)+' →</button></li>'; }).join('')+'</ol>';
+    el.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+      if(b.classList.contains('pxo-x')){ o.closed=1; a.save(); el.remove(); if(window.__pxmToast) window.__pxmToast('Closed. Everything is still in the sidebar.','check'); return; }
+      var x=S[+b.getAttribute('data-i')]; if(x) x.go(); });
+    var home=c.querySelector('.home'); c.insertBefore(el,home||c.firstChild);
+  }
+
+  /* ---------- 2. setup questions, then "Your plan" ---------- */
+  function questions(a){
+    var rev=document.querySelector('#content .pxu-review'); if(!rev||rev.hidden||rev.querySelector('.pxo-q')) return;
+    var o=X(a), help=o.help||[];
+    var q=document.createElement('div'); q.className='pxo-q';
+    var inc=a.state.setup.income||'', cur=a.state.setup.currency||'$';
+    q.innerHTML='<h3>Three quick questions</h3><p>So your plan fits how your money actually works. You can change these any time.</p>'
+      +'<fieldset><legend>How much do you take home each month? <small>After tax</small></legend><div class="pxo-in"><span>'+esc(cur)+'</span><input type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 4200" value="'+esc(inc)+'" aria-label="Monthly take-home pay"></div></fieldset>'
+      +'<fieldset><legend>How often do you get paid?</legend><div class="pxo-chips">'+PAY.map(function(p){ return '<label><input type="radio" name="pxo-pay" value="'+p[0]+'"'+(o.pay===p[0]?' checked':'')+'><span>'+p[0]+'</span></label>'; }).join('')+'</div></fieldset>'
+      +'<fieldset><legend>What do you want help with? <small>Pick as many as you like</small></legend><div class="pxo-chips">'+HELP.map(function(h){ return '<label><input type="checkbox" value="'+h[0]+'"'+(help.indexOf(h[0])>-1?' checked':'')+'><span>'+h[1]+'</span></label>'; }).join('')+'</div></fieldset>';
+    q.addEventListener('input',function(e){ if(e.target.type==='number'){ a.state.setup.income=e.target.value; var f=document.querySelector('#content [data-setup=income]'); if(f) f.value=e.target.value; Array.prototype.forEach.call(document.querySelectorAll('#content .pxu-review dt'),function(dt){ if(/take-home/i.test(dt.textContent)){ var sp=dt.nextElementSibling&&dt.nextElementSibling.firstChild; if(sp){ sp.textContent=e.target.value?a.money(e.target.value):'Not added'; sp.className=e.target.value?'':'pxu-none'; } } }); a.save(); } });
+    q.addEventListener('change',function(e){ if(e.target.type==='number') return; var p=q.querySelector('input[name=pxo-pay]:checked'); o.pay=p?p.value:''; o.help=Array.prototype.map.call(q.querySelectorAll('input[type=checkbox]:checked'),function(i){ return i.value; }); a.save(); });
+    rev.insertBefore(q,rev.firstChild);
+    var nx=document.querySelector('#content .pxu-next'); if(nx) nx.textContent='See my plan';
+  }
+  document.addEventListener('click',function(e){ var nx=e.target.closest&&e.target.closest('#content .pxu-next'); if(!nx) return; var rev=document.querySelector('#content .pxu-review'); if(!rev||rev.hidden) return; var a=A(); if(!a) return; e.preventDefault(); e.stopPropagation(); showPlan(a); },true);
+
+  function showPlan(a){
+    var o=X(a), F=figures(a), c=document.getElementById('content'); if(!c) return;
+    if(a.state.setup && a.go){ /* keep the sidebar on Setup while the plan shows */ }
+    var pay=PAY.filter(function(p){ return p[0]===o.pay; })[0], help=o.help||[], R=[];
+    var head = F.income>0 ? '<div class="pxo-card"><small>Safe to spend today</small><b>'+money(a,Math.max(0,F.safe))+'</b><span>'+(F.left>=0?money(a,F.left)+' left for the rest of '+F.month+' after bills'+(F.saveM?' and savings':'')+', across '+F.days+' days.':'Your bills'+(F.saveM?' and savings':'')+' come to more than your pay this month, by '+money(a,-F.left)+'.')+'</span></div>'
+      : '<div class="pxo-card empty"><small>Safe to spend today</small><b>Add your take-home pay and this shows what you can spend each day.</b></div>';
+    var sum = F.income>0 ? '<div class="pxo-sum"><div><em>Take-home pay</em><strong>'+money(a,F.income)+'</strong></div><div><em>Bills a month</em><strong>'+money(a,F.billsM)+'</strong></div><div><em>Savings a month</em><strong>'+money(a,F.saveM)+'</strong></div><div><em>Spent so far</em><strong>'+money(a,F.spent)+'</strong></div></div>' : '';
+    if(pay && F.income>0) R.push(['Each payday','About '+money(a,F.income*12/pay[1])+' comes in '+pay[0].toLowerCase()+'. '+(F.billsM?'Set aside '+money(a,F.billsM*12/pay[1])+' of it for bills.':'Add your bills to see how much of it they take.'),'Open Paycheck Planner','paydays']);
+    if(help.indexOf('spend')>-1) R.push(['Stop overspending','Log spending as you go. The dashboard card shows what\'s safe each day and warns you when you\'re ahead of pace.','Log an expense','spend']);
+    if(help.indexOf('bills')>-1) R.push(['Pay bills on time',F.nBills?F.nBills+' bills come to '+money(a,F.billsM)+' a month. Due dates show on the dashboard a week ahead.':'Add each bill once with its due day. They show on the dashboard a week before they\'re due.',F.nBills?'See bills':'Add bills','bills']);
+    if(help.indexOf('save')>-1) R.push(['Save for a goal',F.goal?'Put away '+money(a,F.saveM)+' a month and you reach '+money(a,F.goal)+' by December.':'Add a savings goal for the year in Setup and the planner works out the monthly amount.',F.goal?'Open Savings Goals':'Add a goal',F.goal?'goals':'__setup']);
+    if(help.indexOf('debt')>-1) R.push(['Pay off debt',F.debts.length?'You owe '+money(a,F.owed)+' across '+F.debts.length+' debts, paying '+money(a,F.debtPay)+' a month.':'Add each debt with its balance and monthly payment to see your debt-free date.','Open Debt Payoff','debts']);
+    c.innerHTML='<div class="pxo-plan"><div class="pxo-plan-h"><small>Your plan</small><h2>'+(a.state.setup.p1?esc(a.state.setup.p1)+', here\'s your month':'Here\'s your month')+'</h2><p>Worked out from what you entered. It updates every time you add something.</p></div>'
+      +head+sum+(R.length?'<div class="pxo-list">'+R.map(function(r){ return '<div class="pxo-row"><b>'+esc(r[0])+'</b><button type="button" class="pxo-btn" data-go="'+r[3]+'">'+esc(r[2])+'</button><p>'+esc(r[1])+'</p></div>'; }).join('')+'</div>':'')
+      +'<div class="pxo-acts"><button type="button" class="pxo-btn pri" data-go="__dash">Go to my dashboard</button><button type="button" class="pxo-btn" data-go="__setup">Change my answers</button></div></div>';
+    c.querySelector('.pxo-plan').addEventListener('click',function(e){ var b=e.target.closest('[data-go]'); if(!b) return; var g=b.getAttribute('data-go'); a.go(g); });
+    o.planSeen=1; a.save(); window.scrollTo(0,0);
+  }
+  window.__pxoPlan=function(){ var a=A(); if(a) showPlan(a); };
+
+  /* hooks: render after each page; backup clicks tick the step */
+  function after(s,a){ try{ if(s&&s.id==='__dash') checklist(a); if(s&&s.id==='__setup') setTimeout(function(){ questions(a); },0); }catch(e){ if(window.console) console.warn('pxo',e); } }
+  if(window.PXF && PXF.after) PXF.after(after);
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.topbar button'); if(!b) return; if(/backup/i.test((b.getAttribute('aria-label')||'')+(b.dataset.tip||'')+b.textContent)&&!/restore/i.test(b.getAttribute('aria-label')||'')){ var a=A(); if(a&&!a.DEMO){ X(a).backup=1; a.save(); } } });
+  /* the setup stepper redraws the review on every step change */
+  new MutationObserver(function(){ var a=A(); if(a) questions(a); }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']});
+})();
+</script><!--/px-onboard-->
 </body></html>
