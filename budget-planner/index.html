@@ -6337,15 +6337,23 @@ html.dark .pxo-card{background:#12474b}
   function now(a){ return window.PXF && PXF.now ? PXF.now(a) : new Date(); }
   function money(a,v){ return a.money(Math.round(v)).replace(/\.00$/,''); }
   function figures(a){
-    var st=a.state, s=st.setup||{}, d=now(a), y=d.getFullYear(), m=d.getMonth(), dim=new Date(y,m+1,0).getDate(), left=dim-d.getDate()+1;
+    var st=a.state, s=st.setup||{}, d=now(a), y=d.getFullYear(), m=d.getMonth(), by=+s.year||y;
+    /* same month the dashboard shows: a budget year that hasn't started yet opens on its January */
+    if(by>y){ y=by; m=0; d=new Date(y,0,1); } else if(by<y){ y=by; m=11; d=new Date(y,11,31); }
+    var dim=new Date(y,m+1,0).getDate(), left=dim-d.getDate()+1;
     var bills=rows(a,'bills').filter(function(r){ return n(r.amt)>0; });
     var billsM=bills.reduce(function(t,r){ return t+n(r.amt)*(MULT[r.freq||'Monthly']||12)/12; },0);
     var ym=y+'-'+('0'+(m+1)).slice(-2);
-    var spent=rows(a,'spend').filter(function(r){ return String(r.date||'').slice(0,7)===ym; }).reduce(function(t,r){ return t+n(r.amt); },0);
-    var income=n(s.income), goal=n(s.savegoal), saveM=goal>0?goal/12:0;
+    /* bills are counted once: a bill logged as an expense (same name as a bill) is already in billsM */
+    var bn={}; bills.forEach(function(r){ bn[String(r.bill||'').trim().toLowerCase()]=1; });
+    var spent=rows(a,'spend').filter(function(r){ return String(r.date||'').slice(0,7)===ym && !bn[String(r.item||'').trim().toLowerCase()]; }).reduce(function(t,r){ return t+n(r.amt); },0);
+    /* pay counted once, never added together: the expected take-home pay from Setup, or the paydays logged this month if they come to more */
+    var logged=rows(a,'income').filter(function(r){ return String(r.date||'').slice(0,7)===ym; }).reduce(function(t,r){ return t+n(r.amt); },0);
+    var income=Math.max(logged,n(s.income)), goal=n(s.savegoal), saveM=goal>0?goal/12:0;
+    var planM=rows(a,'plan').reduce(function(t,r){ return t+n(r.monthly); },0);
     var debts=rows(a,'debts').filter(function(r){ return n(r.bal)>0; });
-    return {income:income,billsM:billsM,nBills:bills.length,spent:spent,goal:goal,saveM:saveM,left:income-billsM-saveM-spent,days:left,
-      safe:(income-billsM-saveM-spent)/left,month:d.toLocaleDateString(undefined,{month:'long'}),debts:debts,
+    return {logged:logged>n(s.income),planM:planM,income:income,billsM:billsM,nBills:bills.length,spent:spent,goal:goal,saveM:saveM,left:income-billsM-saveM-spent,days:left,
+      safe:(income-billsM-saveM-spent)/left,month:new Date(y,m,1).toLocaleDateString(undefined,{month:'long'}),debts:debts,
       owed:debts.reduce(function(t,r){ return t+n(r.bal); },0),debtPay:debts.reduce(function(t,r){ return t+n(r.pay); },0)};
   }
 
@@ -6398,7 +6406,7 @@ html.dark .pxo-card{background:#12474b}
     var pay=PAY.filter(function(p){ return p[0]===o.pay; })[0], help=o.help||[], R=[];
     var head = F.income>0 ? '<div class="pxo-card"><small>Safe to spend today</small><b>'+money(a,Math.max(0,F.safe))+'</b><span>'+(F.left>=0?money(a,F.left)+' left for the rest of '+F.month+' after bills'+(F.saveM?' and savings':'')+', across '+F.days+' days.':'Your bills'+(F.saveM?' and savings':'')+' come to more than your pay this month, by '+money(a,-F.left)+'.')+'</span></div>'
       : '<div class="pxo-card empty"><small>Safe to spend today</small><b>Add your take-home pay and this shows what you can spend each day.</b></div>';
-    var sum = F.income>0 ? '<div class="pxo-sum"><div><em>Take-home pay</em><strong>'+money(a,F.income)+'</strong></div><div><em>Bills a month</em><strong>'+money(a,F.billsM)+'</strong></div><div><em>Savings a month</em><strong>'+money(a,F.saveM)+'</strong></div><div><em>Spent so far</em><strong>'+money(a,F.spent)+'</strong></div></div>' : '';
+    var sum = F.income>0 ? '<div class="pxo-sum"><div><em>'+(F.logged?'Pay logged this month':'Take-home pay')+'</em><strong>'+money(a,F.income)+'</strong></div><div><em>Bills a month</em><strong>'+money(a,F.billsM)+'</strong></div><div><em>Savings a month</em><strong>'+money(a,F.saveM)+'</strong></div><div><em>Spent so far</em><strong>'+money(a,F.spent)+'</strong></div></div>' : '';
     if(pay && F.income>0) R.push(['Each payday','About '+money(a,F.income*12/pay[1])+' comes in '+pay[0].toLowerCase()+'. '+(F.billsM?'Set aside '+money(a,F.billsM*12/pay[1])+' of it for bills.':'Add your bills to see how much of it they take.'),'Open Paycheck Planner','paydays']);
     if(help.indexOf('spend')>-1) R.push(['Stop overspending','Log spending as you go. The dashboard card shows what\'s safe each day and warns you when you\'re ahead of pace.','Log an expense','spend']);
     if(help.indexOf('bills')>-1) R.push(['Pay bills on time',F.nBills?F.nBills+' bills come to '+money(a,F.billsM)+' a month. Due dates show on the dashboard a week ahead.':'Add each bill once with its due day. They show on the dashboard a week before they\'re due.',F.nBills?'See bills':'Add bills','bills']);
@@ -6410,6 +6418,14 @@ html.dark .pxo-card{background:#12474b}
     c.querySelector('.pxo-plan').addEventListener('click',function(e){ var b=e.target.closest('[data-go]'); if(!b) return; var g=b.getAttribute('data-go'); a.go(g); });
     o.planSeen=1; a.save(); window.scrollTo(0,0);
   }
+  /* bank card: until a Budget Plan exists, "Available to spend" uses the same sum as Your plan (pay - bills - savings - spending) */
+  function card(){ var a=A(); if(!a||a.DEMO) return; var sec=document.querySelector('#content .bk-hero'); if(!sec) return; var F=figures(a);
+    if(F.planM>0||!(F.income>0)) return; var room=F.income-F.billsM-F.saveM, sig=[room,F.spent].join('|'); if(sec.dataset.pxo===sig&&sec.querySelector('.bk-bal').dataset.pxo) return; sec.dataset.pxo=sig;
+    var bal=sec.querySelector('.bk-bal'), cap=sec.querySelector('.bk-cap span'), bar=sec.querySelector('.bk-bar i');
+    if(bal){ bal.textContent=money(a,room-F.spent); bal.dataset.pxo=1; }
+    if(cap) cap.textContent=money(a,F.spent)+' spent of '+money(a,Math.max(0,room))+' after bills'+(F.saveM?' and savings':'');
+    if(bar) bar.style.width=Math.min(100,room>0?F.spent/room*100:100).toFixed(1)+'%'; }
+  var cq=0; new MutationObserver(function(){ if(cq) return; cq=requestAnimationFrame(function(){ cq=0; card(); }); }).observe(document.documentElement,{childList:true,subtree:true});
   window.__pxoPlan=function(){ var a=A(); if(a) showPlan(a); };
 
   /* hooks: render after each page; backup clicks tick the step */
