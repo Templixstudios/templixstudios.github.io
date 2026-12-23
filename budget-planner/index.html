@@ -6416,7 +6416,7 @@ html.dark .pxo-card{background:#12474b}
       +head+sum+(R.length?'<div class="pxo-list">'+R.map(function(r){ return '<div class="pxo-row"><b>'+esc(r[0])+'</b><button type="button" class="pxo-btn" data-go="'+r[3]+'">'+esc(r[2])+'</button><p>'+esc(r[1])+'</p></div>'; }).join('')+'</div>':'')
       +'<div class="pxo-acts"><button type="button" class="pxo-btn pri" data-go="__dash">Go to my dashboard</button><button type="button" class="pxo-btn" data-go="__setup">Change my answers</button></div></div>';
     c.querySelector('.pxo-plan').addEventListener('click',function(e){ var b=e.target.closest('[data-go]'); if(!b) return; var g=b.getAttribute('data-go'); a.go(g); });
-    o.planSeen=1; a.save(); window.scrollTo(0,0);
+    o.planSeen=1; a.save(); window.scrollTo(0,0); if(window.__pxoReveal) window.__pxoReveal(c.querySelector('.pxo-plan'));
   }
   /* bank card: until a Budget Plan exists, "Available to spend" uses the same sum as Your plan (pay - bills - savings - spending) */
   function card(){ var a=A(); if(!a||a.DEMO) return; var sec=document.querySelector('#content .bk-hero'); if(!sec) return; var F=figures(a);
@@ -6434,6 +6434,99 @@ html.dark .pxo-card{background:#12474b}
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.topbar button'); if(!b) return; if(/backup/i.test((b.getAttribute('aria-label')||'')+(b.dataset.tip||'')+b.textContent)&&!/restore/i.test(b.getAttribute('aria-label')||'')){ var a=A(); if(a&&!a.DEMO){ X(a).backup=1; a.save(); } } });
   /* the setup stepper redraws the review on every step change */
   new MutationObserver(function(){ var a=A(); if(a) questions(a); }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<style id="pxo-mo-css">
+/* Budget Planner: three made moments (Dec 23 2026). Quick and calm, off for reduced motion. */
+.bk-cardcol{perspective:1100px}
+.bk-card{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform;cursor:pointer;touch-action:pan-y}
+.bk-card.pxo-live{transition:transform .12s linear}
+.bk-card .pxo-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,0%),rgba(255,255,255,.16),transparent 55%);opacity:0;transition:opacity .3s}
+.bk-card:hover .pxo-shine,.bk-card.pxo-live .pxo-shine{opacity:1}
+.bk-card:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,#fff);outline-offset:3px}
+.pxo-cback{position:absolute;inset:0;padding:22px 24px;display:flex;flex-direction:column;gap:10px;background:inherit;border-radius:inherit;z-index:2;font-family:Inter,system-ui,sans-serif}
+.pxo-cback[hidden]{display:none}
+.pxo-cback h4{margin:0;font:600 15px Inter,system-ui,sans-serif;opacity:.9}
+.pxo-cback dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:14px}
+.pxo-cback dt{opacity:.8}.pxo-cback dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pxo-cback small{margin-top:auto;font-size:12px;opacity:.7}
+.pxo-cback::before{content:"";position:absolute;left:0;right:0;top:46px;height:30px;background:rgba(0,0,0,.28)}
+.pxo-cback h4{margin-top:52px}
+/* new statement line */
+@keyframes pxoDrop{0%{opacity:0;transform:translateY(-18px)}60%{opacity:1;transform:translateY(3px)}80%{transform:translateY(-1px)}100%{transform:none}}
+@keyframes pxoFlash{0%{background:color-mix(in srgb,var(--accent) 14%,transparent)}100%{background:transparent}}
+.bk-t tr.pxo-new{animation:pxoDrop .55s cubic-bezier(.2,.8,.2,1) both}
+.bk-t tr.pxo-new td{animation:pxoFlash 1.6s ease-out .3s both}
+/* plan reveal */
+@keyframes pxoIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pxoLand{0%{transform:scale(.96)}55%{transform:scale(1.015)}100%{transform:none}}
+.pxo-plan.pxo-rev .pxo-plan-h,.pxo-plan.pxo-rev .pxo-sum>div,.pxo-plan.pxo-rev .pxo-list,.pxo-plan.pxo-rev .pxo-acts{animation:pxoIn .45s cubic-bezier(.2,.8,.2,1) both}
+.pxo-plan.pxo-rev .pxo-sum>div:nth-child(1){animation-delay:.15s}.pxo-plan.pxo-rev .pxo-sum>div:nth-child(2){animation-delay:.35s}
+.pxo-plan.pxo-rev .pxo-sum>div:nth-child(3){animation-delay:.55s}.pxo-plan.pxo-rev .pxo-sum>div:nth-child(4){animation-delay:.75s}
+.pxo-plan.pxo-rev .pxo-list{animation-delay:1.7s}.pxo-plan.pxo-rev .pxo-acts{animation-delay:1.85s}
+.pxo-plan.pxo-rev .pxo-card{animation:pxoIn .4s cubic-bezier(.2,.8,.2,1) .9s both}
+.pxo-plan.pxo-rev .pxo-card.pxo-landed{animation:pxoLand .5s cubic-bezier(.2,.8,.2,1)}
+.pxo-sum>div.pxo-minus strong::before{content:"\2212 ";opacity:.55}
+@media (prefers-reduced-motion:reduce){.bk-card,.bk-t tr.pxo-new,.bk-t tr.pxo-new td,.pxo-plan.pxo-rev *{animation:none!important;transition:none!important}}
+</style>
+<script id="pxo-mo-js">
+(function(){
+  function calm(){ return window.__NOFX || /[?&]nofx=1/.test(location.search) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function num(t){ var x=parseFloat(String(t||'').replace(/[^\d.-]/g,'')); return isNaN(x)?0:x; }
+  function ease(t){ return 1-Math.pow(1-t,3); }
+  /* roll a money figure from one value to another, keeping its symbol */
+  function roll(el,from,to,ms,done){ var txt=el.textContent, pre=(txt.match(/^[^\d]*/)||[''])[0].replace(/[−-]/g,''), t0=0;
+    function f(v){ return (v<0?'\u2212':'')+pre+Math.round(Math.abs(v)).toLocaleString(); }
+    if(calm()){ el.textContent=f(to); if(done) done(); return; }
+    function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/ms); el.textContent=f(from+(to-from)*ease(p)); if(p<1) requestAnimationFrame(step); else if(done) done(); }
+    requestAnimationFrame(step); }
+  window.__pxoRoll=roll;
+
+  /* 1. Your plan: pay, bills, savings and spending land one after another, then the safe number rolls in */
+  window.__pxoReveal=function(plan){ if(!plan) return; var card=plan.querySelector('.pxo-card'), b=card&&card.querySelector('b'); if(!b) return;
+    if(calm()) return; plan.classList.add('pxo-rev');
+    [].forEach.call(plan.querySelectorAll('.pxo-sum>div'),function(d,i){ var v=d.querySelector('strong'); if(i&&v&&num(v.textContent)>0) d.classList.add('pxo-minus'); });
+    if(card.classList.contains('empty')) return; var to=num(b.textContent); b.textContent=b.textContent.replace(/[\d,]+/,'0');
+    setTimeout(function(){ roll(b,0,to,700,function(){ card.classList.add('pxo-landed'); }); },1050); };
+
+  /* 2. the bank card: tilts with the mouse or a finger, turns over for this month's details */
+  var MAX=7;
+  function cardOf(e){ return e.target.closest && e.target.closest('#content .bk-card'); }
+  function prep(c){ if(c.dataset.pxoMo) return; c.dataset.pxoMo=1; c.setAttribute('tabindex','0'); c.setAttribute('role','button'); c.setAttribute('aria-label','Turn the card over for this month\'s details');
+    var s=document.createElement('i'); s.className='pxo-shine'; c.appendChild(s); }
+  document.addEventListener('pointerover',function(e){ var c=cardOf(e); if(c) prep(c); });
+  document.addEventListener('pointermove',function(e){ var c=cardOf(e); if(!c||calm()||c.dataset.flip==='1') return; if(e.pointerType==='touch'&&!c.__down) return;
+    var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.classList.add('pxo-live'); c.style.transform='rotateY('+(x*MAX*2).toFixed(2)+'deg) rotateX('+(-y*MAX*2).toFixed(2)+'deg)';
+    c.style.setProperty('--sx',((x+.5)*100).toFixed(0)+'%'); c.style.setProperty('--sy',((y+.5)*100).toFixed(0)+'%'); },{passive:true});
+  function rest(c){ c.classList.remove('pxo-live'); if(c.dataset.flip!=='1') c.style.transform=''; }
+  document.addEventListener('pointerdown',function(e){ var c=cardOf(e); if(c){ prep(c); c.__down=1; c.__x=e.clientX; c.__y=e.clientY; } });
+  document.addEventListener('pointerup',function(e){ var c=document.querySelector('#content .bk-card'); if(c){ c.__down=0; if(e.pointerType==='touch') rest(c); } });
+  document.addEventListener('pointerout',function(e){ var c=cardOf(e); if(c&&!c.contains(e.relatedTarget)) rest(c); });
+  function details(c){ var a=window.__PXAPI&&window.__PXAPI(), sec=c.closest('.bk-hero'), cap=sec&&sec.querySelector('.bk-cap span'), bot=c.querySelector('.bk-card-bot span:last-child');
+    var m=(cap&&cap.textContent||'').match(/^(\S+) spent of (\S+)/), soon=document.querySelectorAll('#content .pxf-due-row, #content [class*=due] tr, #content .due-row').length;
+    var cats=[].map.call(sec?sec.querySelectorAll('.bk-tr'):[],function(r){ return (r.querySelector('.bk-tn')||{}).textContent; }).filter(Boolean);
+    return '<h4>This month on your card</h4><dl><dt>Spent so far</dt><dd>'+(m?m[1]:'0')+'</dd><dt>Spending room</dt><dd>'+(m?m[2]:'0')+'</dd>'
+      +(cats.length?'<dt>Biggest category</dt><dd>'+cats[0].replace(/[<>&]/g,'')+'</dd>':'')+'</dl><small>Tap again to turn back</small>'; }
+  function flip(c){ prep(c); var b=c.querySelector('.pxo-cback'); var toBack=c.dataset.flip!=='1';
+    function swap(){ if(toBack){ if(!b){ b=document.createElement('div'); b.className='pxo-cback'; c.appendChild(b); } b.innerHTML=details(c); b.hidden=false; } else if(b) b.hidden=true; c.dataset.flip=toBack?'1':'0'; c.setAttribute('aria-pressed',toBack?'true':'false'); }
+    if(calm()){ swap(); return; }
+    c.classList.remove('pxo-live'); c.style.transition='transform .22s cubic-bezier(.4,0,1,1)'; c.style.transform='rotateY(90deg)';
+    setTimeout(function(){ swap(); c.style.transition='none'; c.style.transform='rotateY(-90deg)'; void c.offsetWidth; c.style.transition='transform .32s cubic-bezier(.2,.8,.2,1)'; c.style.transform=''; setTimeout(function(){ c.style.transition=''; },340); },220); }
+  document.addEventListener('click',function(e){ var c=cardOf(e); if(!c) return; if(e.target.closest('button,a')) return; if(c.__x!=null&&Math.hypot(e.clientX-c.__x,e.clientY-c.__y)>10) return; flip(c); });
+  document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('#content .bk-card'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); flip(c); } });
+
+  /* 3. adding an expense: the new line drops onto the statement and the balance rolls down to its new value */
+  var KEY='pxo-last:'+location.pathname, last=null; try{ last=JSON.parse(sessionStorage.getItem(KEY)||'null'); }catch(e){}
+  function rowKey(tr){ return tr.textContent.replace(/\s+/g,' ').trim(); }
+  function watch(){ var a=window.__PXAPI&&window.__PXAPI(); if(!a||a.DEMO) return; var sec=document.querySelector('#content .bk-hero'), bal=sec&&sec.querySelector('.bk-bal'); if(!bal||bal.__rolling||bal.dataset.pxoSeen===bal.textContent) return;
+    var now={bal:num(bal.textContent),rows:[].map.call(sec.querySelectorAll('.bk-t tr'),rowKey)};
+    var prev=last; last=now; try{ sessionStorage.setItem(KEY,JSON.stringify(now)); }catch(e){} bal.dataset.pxoSeen=bal.textContent;
+    if(!prev||calm()) return; var fresh=[].filter.call(sec.querySelectorAll('.bk-t tr'),function(tr){ return prev.rows.indexOf(rowKey(tr))<0; });
+    if(!fresh.length||fresh.length>3) return;
+    fresh.forEach(function(tr,i){ tr.style.animationDelay=(i*.08)+'s'; tr.classList.add('pxo-new'); });
+    if(prev.bal!==now.bal){ var target=bal.textContent; bal.__rolling=1; roll(bal,prev.bal,now.bal,800,function(){ bal.textContent=target; bal.dataset.pxoSeen=target; bal.__rolling=0; }); } }
+  var q=0; new MutationObserver(function(){ if(q) return; q=requestAnimationFrame(function(){ q=0; requestAnimationFrame(watch); }); }).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script><!--/px-onboard-->
 </body></html>
