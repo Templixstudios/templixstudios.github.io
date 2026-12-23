@@ -6237,12 +6237,12 @@ __mk('bk-hero',function(sec,d){
   var lines=rows.slice(0,6).map(function(r){ return '<tr><td class="bk-d">'+dt(r.date)+'</td><td><div class="bk-w"></div><div class="bk-c"></div></td><td class="bk-a'+(r.amt>0?' in':'')+'">'+(r.amt>0?'+':'')+d.money(r.amt)+'</td></tr>'; });
   sec.innerHTML='<div class="bk-cardcol"><div class="bk-card"><div class="bk-card-top"><span class="bk-bank">'+d.month+' spending</span><span class="bk-chip"></span></div>'+
     '<div class="bk-bal-k">Available to spend</div><div class="bk-bal">'+d.left+'</div>'+
-    '<div class="bk-card-bot"><span class="bk-holder"></span><span>Resets in '+(+d.days||0)+' days</span></div></div>'+
+    '<div class="bk-card-bot"><span class="bk-holder"></span><span>'+(function(){ var n=+d.days||0, t=new Date(), mi=+d.ym.slice(5)-1, k=(d.year-t.getFullYear())*12+mi-t.getMonth(); if(n>0) return 'Resets in '+n+(n===1?' day':' days'); if(k>0) return 'Starts '+d.month.slice(0,3)+' 1'; return ''; })()+'</span></div></div>'+
     '<div class="bk-lim"><div class="bk-bar"><i style="width:'+Math.min(100,used*100).toFixed(1)+'%"></i><b style="left:'+(pace*100).toFixed(1)+'%"></b></div>'+
     '<div class="bk-cap"><span>'+d.out+' spent of '+d.money(d.budget)+'</span><span>'+(used>pace+0.05?'Ahead of pace':'On pace')+'</span></div></div>'+
     '<div class="bk-top"><div class="bk-tk">Where it went this month</div>'+top+'</div><div class="mk-acts"></div></div>'+
     '<div class="bk-stmt"><div class="bk-sh"><h1>Statement</h1><span>'+d.month+' '+d.year+'</span></div>'+
-    '<div class="bk-totals"><div><span>Money in</span><b>'+d.inc+'</b></div><div><span>Money out</span><b>\u2212'+d.out+'</b></div><div><span>Left over</span><b class="g">'+d.over+'</b></div></div>'+
+    '<div class="bk-totals"><div><span>Money in</span><b>'+d.inc+'</b></div><div><span>Money out</span><b>'+(d.spentN>0?'\u2212':'')+d.out+'</b></div><div><span>Left over</span><b class="g">'+d.over+'</b></div></div>'+
     '<table class="bk-t"><tbody>'+lines.join('')+'</tbody></table><button class="bk-all" type="button">See all '+rows.length+' transactions</button></div>';
   [].forEach.call(sec.querySelectorAll('.bk-tn'),function(e){ e.textContent=e.dataset.k; });
   sec.querySelector('.bk-holder').textContent=d.name;
