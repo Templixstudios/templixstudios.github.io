@@ -6529,4 +6529,171 @@ html.dark .pxo-card{background:#12474b}
   var q=0; new MutationObserver(function(){ if(q) return; q=requestAnimationFrame(function(){ q=0; requestAnimationFrame(watch); }); }).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script><!--/px-onboard-->
+<!--px-bmobile--><style id="pxbm-css">
+/* Budget Planner on phones (Adam, Dec 23 2026: "make the phone version feel designed for a phone").
+   Builds on the shared px-mobile layer: table cards become a compact statement list (name, one detail
+   line, amount) and a tap opens that row in place with every field to edit. Plus phone fixes for the
+   search button, double "view more" pagers, small labels and stat tiles. Budget Planner only. */
+
+/* the quick search button lost its fixed position (a later rule made it relative): put it back */
+.pxq-fab{position:fixed!important;z-index:110}
+@media (max-width:700px){.pxq-fab{display:none!important}}
+.pxbm-find{display:none}
+@media (max-width:700px){.tb-actions>.pxbm-find{display:inline-flex}.tb-actions{flex-wrap:nowrap!important;gap:2px!important}.tb-actions>#printBtn{display:none!important}}
+@media (max-width:1180px){.pxq-fab{right:16px!important;bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}}
+@media (min-width:1181px){.pxq-fab{right:22px!important;bottom:22px!important}}
+
+/* tablets: the sidebar is a narrow icon rail, so the name (which wrapped a few letters per line) and the group
+   headings (grey blocks) give way to thin dividers */
+.pxbm-rail .sidebar .brand{display:none!important}
+.pxbm-rail .sidebar .side-top{min-height:0!important;padding-bottom:4px!important}
+.pxbm-rail .sidebar .nav-group{font-size:0!important;height:1px!important;min-height:0!important;padding:0!important;margin:10px 16px!important;
+  background:color-mix(in srgb,var(--ink) 10%,transparent)!important;border-radius:0!important;overflow:hidden}
+@media (max-width:1180px){
+  /* one pager, not two: the phone layer shows 20 at a time, so the desktop "View 25 more" bar is switched off */
+  .tablecard.pxs-on>.pxu-more{display:none!important}
+  table.pxs-cards>tbody>tr.pxu-off:not(.pxs-pg){display:grid!important}
+  /* field labels in sentence case at a readable size (no tiny all-caps) */
+  table.pxs-cards>:is(tbody,tfoot)>tr>td[data-label]::before,table.pxs-cards>:is(tbody,tfoot)>tr>th[data-label]::before{
+    text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:500!important;margin-bottom:4px!important}
+  table.pxs-cards>:is(tbody,tfoot)>tr>.pxs-act .pxr button{width:40px!important;height:40px!important;opacity:.7!important}
+  table.pxs-cards>:is(tbody,tfoot)>tr>.pxs-act .rowdel{min-width:40px;min-height:40px}
+}
+
+@media (max-width:700px){
+  /* ---- tables: a statement list ---- */
+  table.pxs-cards.pxbm>tbody{gap:0!important;background:var(--surface);border-radius:16px;overflow:hidden}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open){grid-template-columns:minmax(0,1fr) auto!important;gap:3px 14px!important;align-items:center;
+    padding:13px 16px!important;min-height:64px;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)+tr{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open):active{background:color-mix(in srgb,var(--ink) 4%,transparent)!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>td:not(.pxs-title):not(.pxbm-a):not(.pxbm-m){display:none!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>td>*{display:none!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>td::before{display:none!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>td::after{content:attr(data-v);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>td{font-size:0!important;line-height:0}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>:is(.pxbm-a,.pxbm-m){display:block!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>.pxs-title{grid-column:1;grid-row:1;padding:0!important;min-width:0}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>.pxs-title::after{font:600 16px/1.3 var(--body);color:var(--ink)}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>.pxbm-m{grid-column:1;grid-row:2;padding:0!important;min-width:0}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>.pxbm-m::after{font:400 13.5px/1.35 var(--body);color:var(--muted)}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>.pxbm-a{grid-column:2;grid-row:1/span 2;padding:0!important;text-align:right!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>.pxbm-a::after{font:600 16px/1.3 var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open).selrow{background:color-mix(in srgb,var(--accent) 10%,transparent)!important}
+  table.pxs-cards.pxbm>tbody>tr:not(.pxbm-open)>.pxs-title:only-child{grid-row:1/span 2}
+  /* the row you tapped opens in place with every field */
+  table.pxs-cards.pxbm>tbody>tr.pxbm-open{margin:8px;border-radius:14px!important;border:0!important;
+    box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)!important;padding:14px 14px 10px!important;animation:pxbmIn .22s ease-out}
+  table.pxs-cards.pxbm>tbody>tr.pxbm-open>.pxs-x{display:block!important}
+  table.pxs-cards.pxbm>tbody>tr.pxbm-open>.pxs-act,table.pxs-cards.pxbm>tbody>tr.pxbm-open>.pxs-act>*{flex-wrap:nowrap!important;gap:0!important}
+  table.pxs-cards.pxbm>tbody>tr.pxbm-open>.pxs-more button{font-size:0!important;background:var(--ink)!important;color:var(--surface)!important;padding:10px 20px!important;min-height:40px}
+  table.pxs-cards.pxbm>tbody>tr.pxbm-open>.pxs-more button>*{display:none}
+  table.pxs-cards.pxbm>tbody>tr.pxbm-open>.pxs-more button::after{content:"Done";font:600 14px var(--body)}
+  @keyframes pxbmIn{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:none}}
+  /* one sort row, no "Select all" on a phone */
+  .tablecard.pxs-on>.pxs-sort .pxs-all{display:none!important}
+
+  /* stat tiles: three fit on one row, four make a 2 x 2 */
+  .px-stats:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .px-stats:has(>:nth-child(3):last-child)>*{min-width:0;padding-left:12px!important;padding-right:10px!important}
+  .px-stats:has(>:nth-child(3):last-child)>* :is(b,strong,.chip-n,.n){font-size:19px!important}
+  .pxb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .pxb-kpis>*{min-width:0;padding:14px!important}
+  .pxb-kpis>* :is(b,strong,.v,.pxb-kv){font-size:22px!important;line-height:1.2!important}
+
+  /* dashboard: "Bills coming up" already lists the next bills, so the duplicate "Due soon" strip goes */
+  .home>.pxf-due{display:none!important}
+  /* This Month, latest expenses: the name gets the room, the amount stays on one line */
+  .bp-txr{grid-template-columns:minmax(0,1fr) auto!important}
+  .bp-txr>.bp-txk{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bp-txr>b{white-space:nowrap}
+  /* Setup: the three questions sit flat inside the step card, not as a card in a card */
+  .pxo-q{padding:2px 0 20px!important;margin:0 0 18px!important;border-radius:0!important;background:none!important;
+    box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){table.pxs-cards.pxbm>tbody>tr.pxbm-open{animation:none}}
+</style>
+<script id="pxbm-js">(function(){
+  var MQ=window.matchMedia('(max-width:700px)');
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONEY=/amount|monthly|spent|value|balance now|balance|target|cost|price|paid|saved|income|payment|budget|per month|yearly|a year/i;
+  var PREF=[/amount/i,/spent/i,/balance now/i,/value/i,/saved/i,/monthly|per month/i,/target/i,/cost|price/i,/income|paid|payment|budget/i,MONEY];
+  var META_SKIP=/notes?|memo|link|url|tags?/i;
+  function api(){ try{ return window.__PXAPI&&window.__PXAPI(); }catch(e){ return null; } }
+  function money(n){ var a=api(); try{ if(a&&a.money) return String(a.money(n)).replace(/\.00$/,''); }catch(e){} return '$'+Math.round(n).toLocaleString(); }
+  function label(td){ return td.getAttribute('data-label')||''; }
+  function show(td){
+    var inp=td.querySelector('input:not([type=checkbox]):not([type=radio]),select,textarea');
+    if(inp){
+      if(inp.tagName==='SELECT'){ var o=inp.options[inp.selectedIndex]; return o&&inp.value!==''?o.text.trim():''; }
+      var v=(inp.value||'').trim(); if(!v) return '';
+      if(inp.type==='date'){ var m=v.match(/^(\d{4})-(\d\d)-(\d\d)/); if(m){ var y=+m[1], now=new Date().getFullYear(); return MON[+m[2]-1]+' '+(+m[3])+(Math.abs(y-now)>1?', '+y:''); } return v; }
+      if(inp.type==='number'&&MONEY.test(label(td))&&!/%|day|rate|apr/i.test(label(td))){ var n=parseFloat(v); return isNaN(n)?v:money(n); }
+      return v;
+    }
+    var c=td.cloneNode(true); c.querySelectorAll('button:not(.linkbtn),svg,.sortmark').forEach(function(x){x.remove();});
+    return (c.textContent||'').replace(/\s+/g,' ').trim();
+  }
+  function mark(t){
+    t.classList.add('pxbm');
+    var rows=t.tBodies[0]?t.tBodies[0].rows:[];
+    for(var r=0;r<rows.length;r++){
+      var tr=rows[r]; if(tr.classList.contains('pxs-pg')&&tr.__pxbmDone) continue;
+      var cells=[].slice.call(tr.cells).filter(function(td){ return !td.classList.contains('selcol')&&!td.classList.contains('pxs-more')&&!td.classList.contains('pxs-act')&&!td.classList.contains('empty-cell'); });
+      var title=tr.querySelector(':scope>.pxs-title'); if(!title) continue;
+      title.setAttribute('data-v',show(title)||'Untitled');
+      var amt=null, metas=[];
+      cells.forEach(function(td){ td.classList.remove('pxbm-a','pxbm-m'); });
+      for(var k=0;k<PREF.length&&!amt;k++) cells.forEach(function(td){ if(amt||td===title) return; var l=label(td);
+        if(PREF[k].test(l)&&!/%|day|rate|apr/i.test(l)){ var s=show(td); if(/\d/.test(s)||s==='–'){ amt=td; amt.setAttribute('data-v',s); } } });
+      cells.forEach(function(td){ if(td===title||td===amt||metas.length>=2) return; var l=label(td); if(META_SKIP.test(l)||td.classList.contains('chk')) return;
+        var s=show(td); if(s&&s!=='–'&&s.length<40){ if(/^[^A-Za-z]*\d/.test(s)&&!/^\w{3} \d/.test(s)) s=l.charAt(0).toUpperCase()+l.slice(1).toLowerCase()+' '+s; metas.push([td,s]); } });
+      if(amt) amt.classList.add('pxbm-a');
+      if(metas.length){ metas[0][0].classList.add('pxbm-m'); metas[0][0].setAttribute('data-v',metas.map(function(m){return m[1];}).join(' · ')); }
+      tr.__pxbmDone=1;
+    }
+  }
+  var queued=0;
+  function scan(){ queued=0; if(!MQ.matches) return; document.querySelectorAll('#content table.pxs-cards').forEach(mark); }
+  function later(){ if(!queued){ queued=1; requestAnimationFrame(scan); } }
+  function closeAll(except){ document.querySelectorAll('#content tr.pxbm-open').forEach(function(tr){ if(tr!==except){ tr.classList.remove('pxbm-open','pxs-open'); var b=tr.querySelector(':scope>.pxs-more button'); if(b) b.setAttribute('aria-expanded','false'); } }); }
+  function open(tr){ closeAll(tr); if(tr.classList.contains('pxbm-open')) return; tr.classList.add('pxbm-open','pxs-open'); var b=tr.querySelector(':scope>.pxs-more button'); if(b) b.setAttribute('aria-expanded','true');
+    setTimeout(function(){ var r=tr.getBoundingClientRect(); if(r.bottom>innerHeight-90||r.top<60) tr.scrollIntoView({block:'nearest',behavior:'smooth'}); },60); }
+  function rowOf(el){ var tr=el&&el.closest&&el.closest('#content table.pxs-cards.pxbm>tbody>tr'); return tr&&!tr.classList.contains('tot')&&!tr.querySelector(':scope>.empty-cell')?tr:null; }
+  document.addEventListener('click',function(e){
+    if(!MQ.matches) return; var tr=rowOf(e.target); if(!tr) return;
+    if(!tr.classList.contains('pxbm-open')){ e.preventDefault(); e.stopPropagation(); open(tr); return; }
+    if(e.target.closest('.pxs-more button')){ e.preventDefault(); e.stopPropagation(); closeAll(); later(); return; }
+    if(e.target===tr||(e.target.tagName==='TD'&&!e.target.querySelector('input,select,textarea,button'))){ closeAll(); later(); }
+  },true);
+  /* "+ Add ..." on a phone: open the new row ready to type in */
+  document.addEventListener('click',function(e){
+    if(!MQ.matches) return; var bt=e.target.closest&&e.target.closest('#content button'); if(!bt||!/^\W*add\b/i.test((bt.textContent||'').trim())||rowOf(bt)) return;
+    var seen=new Set(document.querySelectorAll('#content table.pxs-cards>tbody>tr'));
+    setTimeout(function(){ var nw=[].filter.call(document.querySelectorAll('#content table.pxs-cards>tbody>tr'),function(tr){ return !seen.has(tr)&&!tr.querySelector(':scope>.empty-cell'); });
+      if(nw.length!==1&&nw.length<seen.size+1){ /* the table was redrawn: take the row that has no title yet */ }
+      var tr=nw.length===1?nw[0]:[].filter.call(nw,function(t){ var i=t.querySelector('.pxs-title input'); return i&&!i.value; })[0];
+      if(!tr) return; scan(); tr.classList.remove('pxs-pg'); tr.__pxsKeep=1; open(tr);
+      setTimeout(function(){ tr.scrollIntoView({block:'center',behavior:'smooth'}); var f=tr.querySelector('.pxs-title input:not([type=checkbox])')||tr.querySelector('input:not([type=checkbox]),select'); if(f) try{ f.focus({preventScroll:true}); }catch(x){} },80);
+    },350);
+  },true);
+  document.addEventListener('focusin',function(e){ if(!MQ.matches) return; var tr=rowOf(e.target); if(tr&&!tr.classList.contains('pxbm-open')) open(tr); });
+  document.addEventListener('input',function(e){ if(rowOf(e.target)) { var tr=rowOf(e.target); tr.__pxbmDone=0; later(); } },true);
+  document.addEventListener('change',function(e){ if(rowOf(e.target)) { var tr=rowOf(e.target); tr.__pxbmDone=0; later(); } },true);
+  /* phones: search lives in the top bar (the floating button covered amounts on the right) */
+  function find(){ var bar=document.querySelector('.topbar .tb-actions'); if(!bar||bar.querySelector('.pxbm-find')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='btn pxbm-find'; b.title='Search and quick add'; b.setAttribute('aria-label','Search and quick add');
+    b.innerHTML='<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    b.addEventListener('click',function(){ var f=document.querySelector('.pxq-fab'); if(f) f.click(); else document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true})); });
+    bar.insertBefore(b,bar.firstChild); }
+  function rail(){ var sb=document.querySelector('.sidebar'); if(!sb) return; var w=sb.getBoundingClientRect().width, on=w>20&&w<110&&innerWidth>700;
+    document.body.classList.toggle('pxbm-rail',on); }
+  window.addEventListener('resize',rail);
+  function go(){ var c=document.getElementById('content'); if(!c) return setTimeout(go,200);
+    new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ if(ms[i].type==='childList'){ document.querySelectorAll('#content tr').forEach(function(tr){ if(tr.__pxbmDone&&!tr.querySelector('.pxs-title[data-v]')) tr.__pxbmDone=0; }); later(); return; } } }).observe(c,{childList:true,subtree:true});
+    find(); setTimeout(find,1500); rail(); setTimeout(rail,800); var sb=document.querySelector('.sidebar'); if(sb&&window.ResizeObserver) new ResizeObserver(rail).observe(sb); later(); }
+  (MQ.addEventListener?MQ.addEventListener('change',later):MQ.addListener(later));
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();</script><!--/px-bmobile-->
 </body></html>
