@@ -6356,6 +6356,9 @@ html.dark .pxo-card{background:#12474b}
       safe:(income-billsM-saveM-spent)/left,month:new Date(y,m,1).toLocaleDateString(undefined,{month:'long'}),debts:debts,
       owed:debts.reduce(function(t,r){ return t+n(r.bal); },0),debtPay:debts.reduce(function(t,r){ return t+n(r.pay); },0)};
   }
+  /* with the Budget tools in, Your plan uses the same safe-to-spend sum as the dashboard card */
+  var figures0=figures; figures=function(a){ var F=figures0(a), S=window.__pxSafe&&window.__pxSafe(); if(!S) return F;
+    F.income=S.pay; F.logged=S.inLogged>0&&S.inLogged>=S.pay; F.spent=S.spent; F.left=S.left; F.days=S.days; F.safe=S.daily; F.due=S.billsDue+S.debtLeft; F.month=S.w.name; F.S=S; return F; };
 
   /* ---------- 1. getting started checklist ---------- */
   function steps(a){
@@ -6406,7 +6409,7 @@ html.dark .pxo-card{background:#12474b}
     var pay=PAY.filter(function(p){ return p[0]===o.pay; })[0], help=o.help||[], R=[];
     var head = F.income>0 ? '<div class="pxo-card"><small>Safe to spend today</small><b>'+money(a,Math.max(0,F.safe))+'</b><span>'+(F.left>=0?money(a,F.left)+' left for the rest of '+F.month+' after bills'+(F.saveM?' and savings':'')+', across '+F.days+' days.':'Your bills'+(F.saveM?' and savings':'')+' come to more than your pay this month, by '+money(a,-F.left)+'.')+'</span></div>'
       : '<div class="pxo-card empty"><small>Safe to spend today</small><b>Add your take-home pay and this shows what you can spend each day.</b></div>';
-    var sum = F.income>0 ? '<div class="pxo-sum"><div><em>'+(F.logged?'Pay logged this month':'Take-home pay')+'</em><strong>'+money(a,F.income)+'</strong></div><div><em>Bills a month</em><strong>'+money(a,F.billsM)+'</strong></div><div><em>Savings a month</em><strong>'+money(a,F.saveM)+'</strong></div><div><em>Spent so far</em><strong>'+money(a,F.spent)+'</strong></div></div>' : '';
+    var sum = F.income>0 ? '<div class="pxo-sum"><div><em>'+(F.logged?'Pay logged this month':'Take-home pay')+'</em><strong>'+money(a,F.income)+'</strong></div>'+(F.S?'<div><em>Bills still due</em><strong>'+money(a,F.due)+'</strong></div><div><em>Savings to set aside</em><strong>'+money(a,F.S.saveLeft)+'</strong></div>':'<div><em>Bills a month</em><strong>'+money(a,F.billsM)+'</strong></div><div><em>Savings a month</em><strong>'+money(a,F.saveM)+'</strong></div>')+'<div><em>Spent so far</em><strong>'+money(a,F.spent)+'</strong></div></div>' : '';
     if(pay && F.income>0) R.push(['Each payday','About '+money(a,F.income*12/pay[1])+' comes in '+pay[0].toLowerCase()+'. '+(F.billsM?'Set aside '+money(a,F.billsM*12/pay[1])+' of it for bills.':'Add your bills to see how much of it they take.'),'Open Paycheck Planner','paydays']);
     if(help.indexOf('spend')>-1) R.push(['Stop overspending','Log spending as you go. The dashboard card shows what\'s safe each day and warns you when you\'re ahead of pace.','Log an expense','spend']);
     if(help.indexOf('bills')>-1) R.push(['Pay bills on time',F.nBills?F.nBills+' bills come to '+money(a,F.billsM)+' a month. Due dates show on the dashboard a week ahead.':'Add each bill once with its due day. They show on the dashboard a week before they\'re due.',F.nBills?'See bills':'Add bills','bills']);
@@ -6419,7 +6422,7 @@ html.dark .pxo-card{background:#12474b}
     o.planSeen=1; a.save(); window.scrollTo(0,0); if(window.__pxoReveal) window.__pxoReveal(c.querySelector('.pxo-plan'));
   }
   /* bank card: until a Budget Plan exists, "Available to spend" uses the same sum as Your plan (pay - bills - savings - spending) */
-  function card(){ var a=A(); if(!a||a.DEMO) return; var sec=document.querySelector('#content .bk-hero'); if(!sec) return; var F=figures(a);
+  function card(){ if(window.__pxSafe) return; var a=A(); if(!a||a.DEMO) return; var sec=document.querySelector('#content .bk-hero'); if(!sec) return; var F=figures(a);
     if(F.planM>0||!(F.income>0)) return; var room=F.income-F.billsM-F.saveM, sig=[room,F.spent].join('|'); if(sec.dataset.pxo===sig&&sec.querySelector('.bk-bal').dataset.pxo) return; sec.dataset.pxo=sig;
     var bal=sec.querySelector('.bk-bal'), cap=sec.querySelector('.bk-cap span'), bar=sec.querySelector('.bk-bar i');
     if(bal){ bal.textContent=money(a,room-F.spent); bal.dataset.pxo=1; }
@@ -6503,7 +6506,7 @@ html.dark .pxo-card{background:#12474b}
   document.addEventListener('pointerdown',function(e){ var c=cardOf(e); if(c){ prep(c); c.__down=1; c.__x=e.clientX; c.__y=e.clientY; } });
   document.addEventListener('pointerup',function(e){ var c=document.querySelector('#content .bk-card'); if(c){ c.__down=0; if(e.pointerType==='touch') rest(c); } });
   document.addEventListener('pointerout',function(e){ var c=cardOf(e); if(c&&!c.contains(e.relatedTarget)) rest(c); });
-  function details(c){ var a=window.__PXAPI&&window.__PXAPI(), sec=c.closest('.bk-hero'), cap=sec&&sec.querySelector('.bk-cap span'), bot=c.querySelector('.bk-card-bot span:last-child');
+  function details(c){ if(window.__pxSafeWorking) return window.__pxSafeWorking(); var a=window.__PXAPI&&window.__PXAPI(), sec=c.closest('.bk-hero'), cap=sec&&sec.querySelector('.bk-cap span'), bot=c.querySelector('.bk-card-bot span:last-child');
     var m=(cap&&cap.textContent||'').match(/^(\S+) spent of (\S+)/), soon=document.querySelectorAll('#content .pxf-due-row, #content [class*=due] tr, #content .due-row').length;
     var cats=[].map.call(sec?sec.querySelectorAll('.bk-tr'):[],function(r){ return (r.querySelector('.bk-tn')||{}).textContent; }).filter(Boolean);
     return '<h4>This month on your card</h4><dl><dt>Spent so far</dt><dd>'+(m?m[1]:'0')+'</dd><dt>Spending room</dt><dd>'+(m?m[2]:'0')+'</dd>'
@@ -6570,6 +6573,19 @@ html.dark .pxo-card{background:#12474b}
 .pxbt-flow .pxbt-row>time{font-size:13px;color:var(--muted)}
 .pxbt-flow .pxbt-row>b.in{color:var(--good,#1f7a4d)}
 .pxbt-flow .pxbt-row>i{font-style:normal;font-size:13px;color:var(--muted);min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.pxbt-flow .pxbt-safe{background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:10px;box-shadow:none!important;margin:4px 0;padding-left:8px;padding-right:8px}
+.pxbt-flow .pxbt-safe>span,.pxbt-flow .pxbt-safe>b{font-weight:600}
+.pxbt-flow .pxbt-safe+.pxbt-row{box-shadow:none}
+.bk-card .pxbs-day{font:400 13px Inter,system-ui,sans-serif;opacity:.85;margin-top:6px}
+@media (max-width:700px){.bk-card .pxbs-day span{display:none}}
+.bk-card .bk-bal.pxbs-none{font-size:30px!important}
+.pxbs-lk{font:500 13px Inter,system-ui,sans-serif;color:var(--ink);margin-bottom:8px}
+.bk-cap .pxbs-ahead{color:var(--bad,#b4442f);font-weight:600}.bk-cap .pxbs-under{color:var(--good,#1f7a4d);font-weight:600}
+.pxo-cback dt.pxbs-eq,.pxo-cback dd.pxbs-eq{padding-top:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);font-weight:600;opacity:1}
+.pxo-cback:has(.pxbs-wk){gap:6px;padding:18px 24px}.pxo-cback:has(.pxbs-wk)::before{display:none}.pxo-cback .pxbs-wk{margin-top:0!important}
+.pxo-cback:has(.pxbs-wk) dl{gap:5px 16px;font-size:13.5px}
+@media (max-width:700px){.pxo-cback:has(.pxbs-wk){padding:14px 18px;gap:4px}.pxo-cback:has(.pxbs-wk) dl{gap:2px 12px;font-size:13px}.pxo-cback:has(.pxbs-wk) small{display:none}}
+.pxo-cback p{margin:0;font-size:14px;line-height:1.45;opacity:.9}
 .pxbt-end{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,transparent)}
 .pxbt-end.short{background:color-mix(in srgb,var(--bad,#c0392b) 10%,transparent)}
 .pxbt-end b{font-size:20px;font-variant-numeric:tabular-nums}
@@ -6753,25 +6769,85 @@ html.dark .pxo-card{background:#12474b}
     prevInc.forEach(function(r){ var k=base(r.source); if(!k||got[k]||seen[k]) return; seen[k]=1; var dd=Math.min(w.dim,parseInt(String(r.date).slice(8,10),10)||1); if(dd<=today) dd=Math.min(w.dim,today+1); if(today>=w.dim) return; ev.push({d:dd,t:r.source,v:n(r.amt)}); });
     var fromSetup=false; if(!incNow.length&&!prevInc.length&&n(st.setup.income)>0){ inSum=n(st.setup.income); fromSetup=true; }
     var spentNames={}; spNow.forEach(function(r){ spentNames[base(r.item)]=1; });
+    /* a bill logged under another name still counts as paid: same category, about the same amount */
+    function paidAs(b){ var v=n(b.amt); return spNow.some(function(r){ return r.cat&&r.cat===b.cat&&Math.abs(n(r.amt)-v)<=Math.max(1,v*0.02); }); }
     (d.bills||[]).forEach(function(b){ var nm=String(b.bill||'').trim(); if(!nm||!(n(b.amt)>0)) return; var f=b.freq||'Monthly', day=Math.min(w.dim,Math.max(1,parseInt(b.day,10)||1));
       if(f==='Weekly'||f==='Every 2 weeks'){ var step=f==='Weekly'?7:14; for(var x=Math.max(today+1,1)+((day-(today+1))%step+step)%step;x<=w.dim;x+=step) ev.push({d:x,t:nm,v:-n(b.amt),bill:1}); return; }
       if(f==='Quarterly'||f==='Yearly'){ var mi=MON.indexOf(b.mon); if(mi<0) return; if(f==='Yearly'&&mi!==w.m) return; if(f==='Quarterly'&&((w.m-mi)%3+3)%3) return; }
-      if(spentNames[base(nm)]) return; if(day<=today) return; ev.push({d:day,t:nm,v:-n(b.amt),bill:1}); });
+      if(spentNames[base(nm)]||paidAs(b)) return; if(day<=today) return; ev.push({d:day,t:nm,v:-n(b.amt),bill:1}); });
     ev.sort(function(x,y){ return x.d-y.d||y.v-x.v; });
     var billNames={}; (d.bills||[]).forEach(function(b){ billNames[base(b.bill)]=1; });
     var flexSoFar=spNow.filter(function(r){ return !billNames[base(r.item)]; }).reduce(function(t,r){ return t+n(r.amt); },0);
     var flexPlan=0; plan(a).forEach(function(p){ if(grp3(a,p)==='flex') flexPlan+=n(p.monthly); });
     var daily=today>=5?flexSoFar/today:(flexPlan/w.dim), rest=Math.max(0,w.dim-today);
     return {w:w,start:inSum-outSum,inSum:inSum,outSum:outSum,ev:ev,daily:daily,rest:rest,fromSetup:fromSetup}; }
-  function flowHTML(a){ var F=flow(a), w=F.w, run=F.start, rows=[];
-    if(!F.inSum&&!F.outSum&&!F.ev.length) return '<div class="pxbt-h"><h3>Rest of '+esc(w.name)+'</h3></div><p class="pxbt-sub">Add your take-home pay in Setup and your bills, and this shows what\'s left after each payday and bill.</p>';
-    rows.push('<div class="pxbt-row"><time>'+(w.day?'Today':esc(w.name.slice(0,3))+' 1')+'</time><span>'+(F.fromSetup?'Take-home pay from Setup':'In so far, minus spending')+'</span><b>'+money(a,F.start)+'</b><i></i></div>');
-    var shown=F.ev.slice(0,7); shown.forEach(function(e){ run+=e.v; rows.push('<div class="pxbt-row"><time>'+esc(w.name.slice(0,3))+' '+e.d+'</time><span>'+esc(e.t)+'</span><b class="'+(e.v>0?'in':'')+'">'+(e.v>0?'+':'\u2212')+money(a,Math.abs(e.v))+'</b><i>'+money(a,run)+' left</i></div>'); });
-    var more=F.ev.slice(7), mv=more.reduce(function(t,e){ return t+e.v; },0); if(more.length){ run+=mv; rows.push('<div class="pxbt-row"><time></time><span>'+more.length+' more '+(more.length===1?'item':'items')+'</span><b>'+(mv>=0?'+':'\u2212')+money(a,Math.abs(mv))+'</b><i>'+money(a,run)+' left</i></div>'); }
-    var every=F.daily*F.rest; if(F.rest&&every>0){ run-=every; rows.push('<div class="pxbt-row"><time></time><span>Everyday spending, about '+money(a,F.daily)+' a day</span><b>\u2212'+money(a,every)+'</b><i>'+money(a,run)+' left</i></div>'); }
-    return '<div class="pxbt-h"><h3>Rest of '+esc(w.name)+'</h3><small>'+(F.rest?F.rest+(F.rest===1?' day':' days')+' to go':'Last day')+'</small></div><p class="pxbt-sub">What\'s left after each payday and bill still to come, if you keep spending at your usual pace.</p><div class="pxbt-flow">'+rows.join('')+'</div>'+
+  /* ============ safe to spend: ONE sum for the card, Rest of the month and Your plan ============
+     pay this month (what's in, plus what's still expected, at least Setup's take-home pay)
+     - everything spent so far (bills already paid are in here, so they count once)
+     - bills still due this month - savings still to set aside - debt payments that aren't already bills */
+  function safe(a){ var F=flow(a), w=F.w, st=a.state, d=st.data, s=st.setup||{};
+    var inLogged=F.fromSetup?0:F.inSum, expect=0, billsDue=0; F.ev.forEach(function(e){ if(e.v>0) expect+=e.v; else billsDue-=e.v; });
+    var setupPay=n(s.income), pay=Math.max(inLogged+expect,setupPay), rest=Math.max(0,pay-inLogged-expect);
+    var P=plan(a), grp={}; P.forEach(function(p){ grp[p.cat]=p.grp; });
+    var sp=spendIn(a,w), spent=F.outSum, bn={}; (d.bills||[]).forEach(function(b){ bn[base(b.bill)]=1; });
+    var saveCats=P.filter(function(p){ return p.grp==='Savings'; }), saveM=saveCats.reduce(function(t,p){ return t+n(p.monthly); },0);
+    if(!(saveM>0)) saveM=n(s.savegoal)>0?n(s.savegoal)/12:0;
+    var savedNow=sp.filter(function(r){ return grp[r.cat]==='Savings'; }).reduce(function(t,r){ return t+n(r.amt); },0), saveLeft=Math.max(0,saveM-savedNow);
+    /* debt payments: anything already set up as a bill in a debt category (or named after the debt) covers it */
+    var debts=(d.debts||[]).filter(function(x){ return n(x.bal)>0&&n(x.pay)>0; }), dn={}; debts.forEach(function(x){ dn[base(x.debt)]=1; });
+    var debtPay=debts.reduce(function(t,x){ return t+n(x.pay); },0);
+    var covered=(d.bills||[]).filter(function(b){ return grp[b.cat]==='Debt'||dn[base(b.bill)]||/debt|loan|credit card/i.test(b.cat||''); }).reduce(function(t,b){ return t+n(b.amt)*freqM(b.freq); },0)
+      +sp.filter(function(r){ return (grp[r.cat]==='Debt'||dn[base(r.item)])&&!bn[base(r.item)]; }).reduce(function(t,r){ return t+n(r.amt); },0);
+    var debtLeft=Math.max(0,debtPay-covered);
+    var left=pay-spent-billsDue-saveLeft-debtLeft, days=w.day?w.dim-w.day+1:w.dim;
+    /* spending pace: everyday spending only (no rent, bills, savings or debt) */
+    var flexCats={}, flexBudget=0; P.forEach(function(p){ if(grp3(a,p)==='flex'&&n(p.monthly)>0){ flexCats[p.cat]=1; flexBudget+=Math.max(0,n(p.monthly)+carry(a,p.cat,w)); } });
+    var hasPlan=flexBudget>0, billCat={}; (d.bills||[]).forEach(function(b){ if(b.cat) billCat[b.cat]=(billCat[b.cat]||[]).concat(n(b.amt)); });
+    var flexSpent=sp.filter(function(r){ if(bn[base(r.item)]) return false; var bc=billCat[r.cat]; if(bc&&(!hasPlan||bc.some(function(v){ return Math.abs(n(r.amt)-v)<=Math.max(1,v*0.02); }))) return false; if(grp[r.cat]==='Savings'||grp[r.cat]==='Debt') return false; return hasPlan?(!!flexCats[r.cat]||!Object.prototype.hasOwnProperty.call(grp,r.cat)):true; }).reduce(function(t,r){ return t+n(r.amt); },0);
+    if(!hasPlan) flexBudget=Math.max(0,left+flexSpent);
+    var frac=w.day?w.day/w.dim:0, due=flexBudget*frac, diff=flexSpent-due;
+    return {w:w,F:F,pay:pay,inLogged:inLogged,expect:expect,rest:rest,fromSetup:setupPay>0&&pay===setupPay&&rest>0,spent:spent,billsDue:billsDue,saveM:saveM,savedNow:savedNow,saveLeft:saveLeft,debtPay:debtPay,debtLeft:debtLeft,
+      left:left,days:days,daily:days?left/days:left,flexBudget:flexBudget,flexSpent:flexSpent,hasPlan:hasPlan,frac:frac,diff:diff,
+      pace:!w.day||!flexBudget?'':(Math.abs(diff)<=Math.max(5,flexBudget*0.01)?'on':(diff>0?'ahead':'under')),empty:!(pay>0)}; }
+  window.__pxSafe=function(){ var a=A(); return a?safe(a):null; };
+
+  function flowHTML(a){ var S=safe(a), F=S.F, w=S.w, run=F.start, rows=[];
+    if(S.empty&&!F.outSum&&!F.ev.length) return '<div class="pxbt-h"><h3>Rest of '+esc(w.name)+'</h3></div><p class="pxbt-sub">Add your take-home pay in Setup and your bills, and this shows what\'s safe to spend and what\'s left after each payday and bill.</p>';
+    if(F.fromSetup) run=-F.outSum;
+    function row(t,l,v,cls){ run+=v; rows.push('<div class="pxbt-row'+(cls?' '+cls:'')+'"><time>'+t+'</time><span>'+l+'</span><b class="'+(v>0?'in':'')+'">'+(v>0?'+':'\u2212')+money(a,Math.abs(v))+'</b><i>'+(run<0?'\u2212':'')+money(a,Math.abs(run))+' left</i></div>'); }
+    rows.push('<div class="pxbt-row"><time>'+(w.day?'Today':esc(w.name.slice(0,3))+' 1')+'</time><span>'+(F.fromSetup?(F.outSum?'Spent so far':'Nothing in or out yet'):'In so far, minus spending')+'</span><b>'+(run<0?'\u2212':'')+money(a,Math.abs(run))+'</b><i></i></div>');
+    var shown=F.ev.slice(0,7); shown.forEach(function(e){ row(esc(w.name.slice(0,3))+' '+e.d,esc(e.t),e.v); });
+    var more=F.ev.slice(7), mv=more.reduce(function(t,e){ return t+e.v; },0); if(more.length) row('',more.length+' more '+(more.length===1?'item':'items'),mv);
+    if(S.rest>0) row('',S.inLogged||S.expect?'Rest of your take-home pay':'Take-home pay from Setup',S.rest);
+    if(S.saveLeft>0) row('','Savings still to set aside',-S.saveLeft);
+    if(S.debtLeft>0) row('','Debt payments that aren\'t bills',-S.debtLeft);
+    rows.push('<div class="pxbt-row pxbt-safe"><time></time><span>Safe to spend</span><b>'+(S.left<0?'\u2212':'')+money(a,Math.abs(S.left))+'</b><i>'+(S.left>0?money(a,S.daily)+' a day':'')+'</i></div>');
+    var daily=w.day>=5?S.flexSpent/w.day:F.daily, every=daily*F.rest; if(F.rest&&every>0) row('','Everyday spending, about '+money(a,daily)+' a day',-every);
+    return '<div class="pxbt-h"><h3>Rest of '+esc(w.name)+'</h3><small>'+(F.rest?F.rest+(F.rest===1?' day':' days')+' to go':'Last day')+'</small></div><p class="pxbt-sub">Paydays and bills still to come, what\'s safe to spend, and where you end up if you keep spending at your usual pace.</p><div class="pxbt-flow">'+rows.join('')+'</div>'+
       '<div class="pxbt-end'+(run<0?' short':'')+'"><span>'+(run<0?'Short at the end of '+esc(w.name)+' by':'Left at the end of '+esc(w.name))+'</span><b>'+money(a,Math.abs(run))+'</b></div>'; }
 
+  /* the bank card: headline = safe to spend, a daily amount, and a pace bar for everyday spending */
+  function paintCard(){ var a=A(); if(!a) return; var sec=document.querySelector('#content .bk-hero'); if(!sec) return; var bal=sec.querySelector('.bk-bal'); if(!bal) return;
+    var S=safe(a), sig=[S.left,S.flexSpent,S.flexBudget,S.days,S.pay].map(function(v){ return Math.round(v); }).join('|');
+    if(bal.dataset.pxbs===sig) return;
+    var k=sec.querySelector('.bk-bal-k'), card=sec.querySelector('.bk-card'), lim=sec.querySelector('.bk-lim');
+    if(k) k.textContent=S.left<0?'Over what\'s safe by':'Safe to spend';
+    if(S.empty){ bal.textContent='Add your pay'; bal.classList.add('pxbs-none'); } else { bal.classList.remove('pxbs-none'); bal.textContent=money(a,Math.abs(S.left)); }
+    var dl=sec.querySelector('.pxbs-day'); if(!dl){ dl=document.createElement('div'); dl.className='pxbs-day'; bal.parentNode.insertBefore(dl,bal.nextSibling); }
+    dl.innerHTML=S.empty?'Your take-home pay goes in Setup':S.left>0?'About '+money(a,S.daily)+' a day until '+esc(S.w.name.slice(0,3))+' '+S.w.dim+'<span>, after bills and savings</span>':'Bills and savings come to more than what\'s left';
+    if(card) card.setAttribute('aria-label','Safe to spend '+bal.textContent+'. Turn the card over to see how it\'s worked out.');
+    if(lim){ var p=S.flexBudget>0?Math.min(100,S.flexSpent/S.flexBudget*100):0, tx=S.pace==='on'?'On pace':S.pace==='ahead'?money(a,S.diff)+' ahead of pace':S.pace==='under'?money(a,-S.diff)+' under pace':'';
+      lim.innerHTML='<div class="pxbs-lk">Everyday spending</div><div class="bk-bar"><i style="width:'+p.toFixed(1)+'%"></i>'+(S.frac?'<b style="left:'+(S.frac*100).toFixed(1)+'%"></b>':'')+'</div>'+
+        '<div class="bk-cap"><span>'+money(a,S.flexSpent)+(S.flexBudget>0?' of '+money(a,S.flexBudget):' spent')+'</span><span class="pxbs-'+(S.pace||'none')+'">'+tx+'</span></div>'; }
+    var back=sec.querySelector('.pxo-cback:not([hidden])'); if(back) back.innerHTML=working();
+    bal.dataset.pxbs=sig; }
+  function working(){ var a=A(); if(!a) return ''; var S=safe(a), m=function(v){ return money(a,v); };
+    if(S.empty) return '<h4 class="pxbs-wk">How safe to spend works</h4><p>Your take-home pay, minus spending so far, bills still due, and the savings you plan to set aside.</p><small>Add your pay in Setup to see it</small>';
+    var L=S.rest>0?[['Pay in so far',m(S.inLogged)],['Pay still to come','+'+m(S.rest)]]:[['Pay this month',m(S.pay)]]; L=L.concat([['Spent so far','\u2212'+m(S.spent)],['Bills still due','\u2212'+m(S.billsDue)],['Savings to set aside','\u2212'+m(S.saveLeft)]]);
+    if(S.debtLeft>0) L.push(['Debt payments','\u2212'+m(S.debtLeft)]);
+    return '<h4 class="pxbs-wk">How it\'s worked out</h4><dl>'+L.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; }).join('')+'<dt class="pxbs-eq">Safe to spend</dt><dd class="pxbs-eq">'+(S.left<0?'\u2212':'')+m(Math.abs(S.left))+'</dd></dl><small>Tap to turn back</small>'; }
+  window.__pxSafeWorking=working;
+  var pcq=0; new MutationObserver(function(){ if(pcq) return; pcq=requestAnimationFrame(function(){ pcq=0; try{ paintCard(); }catch(e){} }); }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 
   /* ============ 6. rollover (only for categories you turn it on for) ============ */
   function carry(a,cat,w){ var on=T(a).roll&&T(a).roll[cat]; if(!on) return 0; var lim=baseLimit(a,cat); if(!lim) return 0; var c=0, k=on;
