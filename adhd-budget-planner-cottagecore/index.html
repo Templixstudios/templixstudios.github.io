@@ -4055,7 +4055,7 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
     var X=c.X;
     W.push(K.card('c4 pb-sx','Set-asides',K.link('setasides','All'),X.length?'<div class="pb-sxl">'+X.slice(0,5).map(function(x){ var sv=savedOf(st,x), tg=n(x.target), pc=tg?K.clamp(sv/tg*100,0,100):0; return '<div>'+K.ring(pc/100,46,6)+'<span><b>'+esc(x.name)+'</b><em>'+Mr(sv)+(tg?' / '+Mr(tg):'')+' · '+Mr(x.per)+' '+ET('per paycheck')+'</em></span><i class="'+(moved(st,p,x)?'on':'')+'">'+(moved(st,p,x)?'✓':'')+'</i></div>'; }).join('')+'</div>':K.empty('Add a savings goal or sinking fund.','setasides','Set-asides')));
     // quick add
-    W.push(K.card('c4 pb-qa','Log a purchase','','<form data-qs class="pb-qf"><input data-a type="number" step="any" inputmode="decimal" placeholder="'+esc(api.state.setup.currency||'$')+'0"><input data-w placeholder="'+ET('What was it?')+'"><select data-c>'+Object.keys(CC).map(function(k){ return '<option>'+ET(k)+'</option>'; }).join('')+'</select><button class="pk-btn">'+ET('Take it off')+'</button></form><div class="pk-muted">'+ET('Recent')+': '+c.sp.slice().sort(function(a,b){ return a.date<b.date?1:-1; }).slice(0,3).map(function(r){ return esc(r.what||T(r.cat))+' '+Mr(r.amt); }).join(' · ')+'</div>'));
+    W.push(K.card('c4 pb-qa','Log a purchase','','<form data-qs class="pb-qf"><input data-a type="number" step="any" inputmode="decimal" data-px-name="'+ET('Amount')+'" placeholder="'+esc(api.state.setup.currency||'$')+'0"><input data-w placeholder="'+ET('What was it?')+'"><select data-c>'+Object.keys(CC).map(function(k){ return '<option>'+ET(k)+'</option>'; }).join('')+'</select><button class="pk-btn">'+ET('Take it off')+'</button></form><div class="pk-muted">'+ET('Recent')+': '+c.sp.slice().sort(function(a,b){ return a.date<b.date?1:-1; }).slice(0,3).map(function(r){ return esc(r.what||T(r.cat))+' '+Mr(r.amt); }).join(' · ')+'</div>'));
     api.content.innerHTML='<div class="home dx bp pk pb">'+K.notice(api)+W.join('')+'</div>'; K.wire(api);
     var f=api.content.querySelector('[data-qs]'); f.onsubmit=function(e){ e.preventDefault(); var a=n(f.querySelector('[data-a]').value); if(!a) return; var ks=Object.keys(CC); st.data.spending=st.data.spending||[]; st.data.spending.unshift({date:K.today(),what:f.querySelector('[data-w]').value.trim(),cat:ks[f.querySelector('[data-c]').selectedIndex],amt:String(a),_u:Date.now()}); api.save(); api.toast(T('Logged')); api.renderActive(); };
   };
@@ -6067,7 +6067,7 @@ document.addEventListener('focusin',function(x){ if(P&&x.target!==P.e&&!P.el.con
 document.addEventListener('focusout',function(){ untag(); soon(); });
 document.addEventListener('change',soon,true); document.addEventListener('click',soon); document.addEventListener('toggle',soon,true);
 addEventListener('scroll',function(x){ if(P&&!P.el.contains(x.target)) place(); if(tag) colTag(); },true); addEventListener('resize',function(){ place(); soon(); });
-mo.observe(document.body,{childList:true,subtree:true}); soon();
+mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','hidden']}); soon();
 })();
 </script><!--/px-fields-->
 </body></html>

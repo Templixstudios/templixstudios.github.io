@@ -6664,7 +6664,7 @@ document.addEventListener('focusin',function(x){ if(P&&x.target!==P.e&&!P.el.con
 document.addEventListener('focusout',function(){ untag(); soon(); });
 document.addEventListener('change',soon,true); document.addEventListener('click',soon); document.addEventListener('toggle',soon,true);
 addEventListener('scroll',function(x){ if(P&&!P.el.contains(x.target)) place(); if(tag) colTag(); },true); addEventListener('resize',function(){ place(); soon(); });
-mo.observe(document.body,{childList:true,subtree:true}); soon();
+mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','hidden']}); soon();
 })();
 </script><!--/px-fields-->
 </body></html>

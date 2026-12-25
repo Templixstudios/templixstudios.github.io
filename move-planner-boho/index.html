@@ -4120,7 +4120,7 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
   window.PX_KINDS.moveday=function(sec,api){ var st=api.state, s=S(st), t=api.t; lists(st); var DP=st.data.dayplan, E=st.data.ess;
     var mv=(st.data.contacts||[]).filter(function(r){ return r.chosen||r.role==='Movers'; })[0];
     var html=K.head(api,'Moving day','Your day hour by hour, and the box you open first. Tap to tick, change any line, or add your own.',[[mdate(st)?K.dmini(mdate(st)):'–','Moving day'],[DP.filter(function(x){ return x.done; }).length+' / '+DP.length,'Plan done'],[E.filter(function(x){ return x.done; }).length+' / '+E.length,'In the box']]);
-    function list(L,key,time){ return '<div class="mv-ml">'+L.map(function(x,i){ return '<div class="mv-mi'+(x.done?' on':'')+'"><button class="mv-chk" data-tg="'+key+'|'+i+'">'+(x.done?ic(TICK,'none',2.6):'')+'</button>'+(time?'<input class="mv-tm" data-ed="'+key+'|'+i+'|time" value="'+esc(x.time||'')+'">':'')+'<input data-ed="'+key+'|'+i+'|t" value="'+esc(x.t)+'"><button class="mv-x" data-rm="'+key+'|'+i+'" aria-label="'+ET('Remove')+'">×</button></div>'; }).join('')+'<div class="mv-add">'+(time?'<input class="mv-tm" data-nt="'+key+'" placeholder="15:00">':'')+'<input data-nw="'+key+'" placeholder="'+ET('Add a line…')+'"><button class="pk-btn sm" data-ad="'+key+'">'+ET('Add')+'</button></div></div>'; }
+    function list(L,key,time){ return '<div class="mv-ml">'+L.map(function(x,i){ return '<div class="mv-mi'+(x.done?' on':'')+'"><button class="mv-chk" data-tg="'+key+'|'+i+'">'+(x.done?ic(TICK,'none',2.6):'')+'</button>'+(time?'<input class="mv-tm" data-ed="'+key+'|'+i+'|time" data-px-name="Time" aria-label="Time" value="'+esc(x.time||'')+'">':'')+'<input data-ed="'+key+'|'+i+'|t" value="'+esc(x.t)+'"><button class="mv-x" data-rm="'+key+'|'+i+'" aria-label="'+ET('Remove')+'">×</button></div>'; }).join('')+'<div class="mv-add">'+(time?'<input class="mv-tm" data-nt="'+key+'" data-px-name="Time" aria-label="Time" placeholder="15:00">':'')+'<input data-nw="'+key+'" placeholder="'+ET('Add a line…')+'"><button class="pk-btn sm" data-ad="'+key+'">'+ET('Add')+'</button></div></div>'; }
     var info='<div class="mv-info"><div><span class="pk-lab">'+ET('From')+'</span><b>'+esc(s.from||'–')+'</b></div><div><span class="pk-lab">'+ET('To')+'</span><b>'+esc(s.to||'–')+'</b></div><div><span class="pk-lab">'+ET('Keys')+'</span><b>'+esc(s.keys||'–')+'</b></div>'+(mv?'<div><span class="pk-lab">'+ET(mv.role||'Movers')+'</span><b>'+esc(mv.name)+'</b><span>'+esc(mv.phone||'')+'</span></div>':'')+'</div>';
     api.content.innerHTML=html+'<div class="dx bp pk mv pk-grid">'+K.card('c12','Key details','',info)+K.card('c7','Hour by hour','',list(DP,'dayplan',true))+K.card('c5 mv-essp','Essentials box','',list(E,'ess',false))+'</div>'; K.wire(api);
     var c=api.content;
@@ -6189,7 +6189,7 @@ document.addEventListener('focusin',function(x){ if(P&&x.target!==P.e&&!P.el.con
 document.addEventListener('focusout',function(){ untag(); soon(); });
 document.addEventListener('change',soon,true); document.addEventListener('click',soon); document.addEventListener('toggle',soon,true);
 addEventListener('scroll',function(x){ if(P&&!P.el.contains(x.target)) place(); if(tag) colTag(); },true); addEventListener('resize',function(){ place(); soon(); });
-mo.observe(document.body,{childList:true,subtree:true}); soon();
+mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','hidden']}); soon();
 })();
 </script><!--/px-fields-->
 </body></html>
