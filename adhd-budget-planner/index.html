@@ -4203,14 +4203,19 @@ function mean(D){ var c=D.c, days=s1(D.dl,'day'), P=c.plan, ahead=P>0&&D.at>0?Ma
   if(c.over){ var b=-D.left; return ['This paycheck is stretched',days+' to payday. '+(b>c.xt+c.ct?'Worth a look at what can wait.':'Bills and savings are still covered.')]; }
   if(D.today<0) return ['Today went over','You still have '+Mr(D.left)+(D.dl>1?', so it’s '+Mr(Math.floor(D.left/(D.dl-1)))+' a day from tomorrow.':'. Payday is tomorrow.')];
   if(D.dl===1) return ['Payday is tomorrow','You have '+Mr(D.left)+' left, and everything else is held back.'];
-  var h='You have '+Mr(D.left)+' for the next '+days+'. ';
-  if(ahead>=big) return ['You’re in good shape',h+'That’s '+Mr(ahead)+' more than an even pace.'];
-  if(ahead<=-big) return ['Easy does it',h+'That’s '+Mr(-ahead)+' less than an even pace, and '+Mr(c.allow)+' a day still gets you there.'];
-  return ['You’re right on pace',h+'Bills and savings are already held back.']; }
-function gauge(f,c){ f=Math.round(K.clamp(f,0,1)*1000)/10; var p='M35.700 216a132 132 0 1 1 228.600 0'; return '<svg class="gauge '+c+'" viewBox="0 0 300 236" aria-hidden="true"><path d="'+p+'"/>'+(f?'<path class="v" data-f="'+f+'" pathLength="100" stroke-dasharray="'+(f>=100?'100 0':f+' 200')+'" d="'+p+'"/>':'')+'</svg>'; }
+  if(ahead>=big) return ['You’re in good shape','Bills and savings are already held back.',[Mr(ahead),'ahead of pace']];
+  if(ahead<=-big) return ['Easy does it',Mr(c.allow)+' a day still gets you to payday.',[Mr(-ahead),'behind pace']];
+  return ['You’re right on pace','Bills and savings are already held back.',[Mr(c.allow),'a day']]; }
+/* the dial: a ring of ticks, the money left today as a thick arc, and a knob where it ends */
+function gauge(f,c){ f=Math.round(K.clamp(f,0,1)*1000)/10; var p='M49.541 208a116 116 0 1 1 200.918 0', t='', i, a, x, y;
+  for(i=0;i<=60;i++){ a=(150+i*4)*Math.PI/180; x=Math.cos(a); y=Math.sin(a); t+='<path class="t'+(i/.6<=f+.01&&f?' on':'')+'" d="M'+(150+x*133).toFixed(1)+' '+(150+y*133).toFixed(1)+'L'+(150+x*(i%15?139:143)).toFixed(1)+' '+(150+y*(i%15?139:143)).toFixed(1)+'"/>'; }
+  return '<svg class="gauge '+c+'" viewBox="0 0 300 226" aria-hidden="true">'+t+'<path d="'+p+'"/>'+(f?'<path class="v" data-f="'+f+'" pathLength="100" stroke-dasharray="'+(f>=100?'100 0':f+' 200')+'" d="'+p+'"/>':'')+'<g class="kn" style="transform:rotate('+(150+f*2.4)+'deg)"><circle cx="266" cy="150" r="12"/></g></svg>'; }
+/* fill the dial from one value to another, knob and all */
+L.dial=function(v,a,b,ms,wait){ if(!v||!v.animate) return; var o={duration:ms,delay:wait||0,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'}, k=v.parentNode.querySelector('.kn');
+  v.animate([{strokeDasharray:Math.max(.1,a)+' 200'},{strokeDasharray:b+' 200'}],o); if(k) k.animate([{transform:'rotate('+(150+a*2.4)+'deg)'},{transform:'rotate('+(150+b*2.4)+'deg)'}],o); };
 L.gauge=gauge;
 function head(D){ var c=D.c, bad=c.over||D.today<0, a=c.over?'Over for this paycheck':D.today<0?'Over for today':'Safe to spend today', b=c.over?-D.left:Math.abs(D.today), m=mean(D), t=Mr(b);
-  return '<div class="tr-hero" data-flip tabindex="0" role="button" aria-expanded="false" aria-label="'+a+' '+t+'. Show the working"><div class="gw">'+gauge(bad?1:c.allow?D.today/c.allow:0,bad?'wa':'')+'<div class="gn"><span>'+a+'</span><b data-num="'+b+'" style="--l:'+t.length+'">'+t+'</b><em>'+(c.over?'':'of '+Mr(c.allow))+'</em></div></div><h2>'+m[0]+'</h2><p>'+m[1]+'</p>'+working(D)+'</div>'; }
+  return '<div class="tr-hero" data-flip tabindex="0" role="button" aria-expanded="false" aria-label="'+a+' '+t+'. Show the working"><span class="hk">'+a+'</span><div class="gw">'+gauge(bad?1:c.allow?D.today/c.allow:0,bad?'wa':'')+'<div class="gn"><b data-num="'+b+'" style="--l:'+t.length+'">'+t+'</b><em>'+(c.over?'':'of '+Mr(c.allow))+'</em></div></div><h2>'+m[0]+'</h2><p>'+m[1]+'</p>'+(m[2]?'<dl class="hs">'+[[Mr(D.left),'left to spend'],[D.dl,D.dl===1?'day to go':'days to go'],m[2]].map(function(x){ return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'; }).join('')+'</dl>':'')+'<span class="hw" aria-hidden="true">See how it adds up</span>'+working(D)+'</div>'; }
 function next(D){
   if(L.reveal){ var c=D.c; return '<div class="tr-nx"><h2>Your plan is ready</h2><p>'+(c.B.length?(c.B.length===1?'Your bill sits':'Your '+c.B.length+' bills sit')+' on the day '+(c.B.length===1?'it’s':'they’re')+' due, all the way down to payday.':'Bills will sit on the day they’re due, all the way down to payday.')+' The big number already has '+(c.X.length?(c.B.length?'your bills and savings':'your savings'):'your bills')+' taken off.</p><div class="tr-bt"><button type="button" class="b1" data-ready>Got it</button></div></div>'; }
   return L.back&&L.back(D)||''; }
@@ -4254,7 +4259,7 @@ function wire(D){
 /* the number rolls from what it was to what it is */
 function roll(D){ var C=api.content, b=C.querySelector('[data-num]'), to=+b.getAttribute('data-num'), from=L.last, v=C.querySelector('.gauge .v'), g=v?+v.getAttribute('data-f'):0, g0=L.lastG; L.last=to; L.lastG=g;
   if(RM()||document.documentElement.classList.contains('nofx')) return;
-  if(v&&v.animate&&g0!==g){ v.animate([{strokeDasharray:(g0==null?0.1:Math.max(.1,g0))+' 200'},{strokeDasharray:g+' 200'}],{duration:g0==null?900:600,easing:'cubic-bezier(.2,.7,.2,1)'}); }
+  if(g0!==g) L.dial(v,g0||0,g,g0==null?900:600);
   C.querySelectorAll('.gbar u[data-from]').forEach(function(u){ if(u.animate) u.animate([{width:u.getAttribute('data-from')+'%'},{width:u.style.width}],{duration:700,easing:'ease-out'}); });
   if(from==null||from===to) return;
   var t0=performance.now(); (function f(t){ var k=Math.min(1,(t-t0)/600); if(!b.isConnected) return; b.firstChild.data=Mr(k<1?from+(to-from)*(1-Math.pow(1-k,3)):to); if(k<1) requestAnimationFrame(f); })(t0); }
@@ -7256,6 +7261,20 @@ html body input[type=checkbox]:checked{background-color:var(--btn)!important;bor
 @media(min-width:1000px){html body #content .th-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 /* phone: a question's buttons run under the amount too, whatever its width */
 @media(max-width:700px){.it.warn:has(.tr-bt)>.tx{display:contents}.it.warn:has(.tr-bt)>:is(time,strong){grid-row:1}.it.warn:has(.tr-bt)>time{grid-column:1}.it.warn:has(.tr-bt)>strong{grid-column:4}.it.warn:has(.tr-bt)>.cap{grid-column:2;grid-row:1/span 3}.it.warn:has(.tr-bt)>.tx>:not(.tr-bt){grid-column:3}.tr .it.warn>.tx>.tr-bt{grid-column:3/-1;margin-right:0}}
+/* ================= the main number: one dark panel, a dial with ticks and a knob, three facts under it ================= */
+:root{--hb:color-mix(in srgb,var(--now) 84%,#000);--hi:#fff;--hm:rgba(255,255,255,.74);--hl:rgba(255,255,255,.17);--hg:#4cc38a;--hw:#f0a24a}
+html.dark:root{--hb:var(--tile)}
+html .nm{background:var(--hb);color:var(--hi);padding:26px 26px 22px}
+.nm .tr-hero,.tr .nm h2,.nm .gn b{color:var(--hi)!important}.nm :is(p,.gn),.nm .mo-l{color:var(--hm)!important}
+.nm .gauge{stroke:var(--hl);stroke-width:15}.nm .gauge .v{stroke:var(--hg)}.nm .gauge.wa{stroke:var(--hl)}.nm .gauge.wa .v{stroke:var(--hw)}
+.gauge .t{stroke-width:2;stroke:rgba(255,255,255,.26)}.gauge .t.on{stroke:var(--hg)}.gauge.wa .t.on{stroke:var(--hw)}
+.kn{transform-origin:150px 150px}.kn circle{fill:#fff;stroke:var(--hb);stroke-width:5}
+.nm .gn{top:27%}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;border-top:1px solid var(--hl);padding-top:16px}.hs>div{display:flex;flex-direction:column-reverse;padding:0 6px}.hs>div+div{border-left:1px solid var(--hl)}.hs :is(dt,dd){margin:0}.hs dd{font:600 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--hi)}.hs dt{font-size:14.5px;color:var(--hm);white-space:nowrap}
+.hw{display:inline-block;margin-top:16px;font-weight:600;font-size:15px;color:var(--hi);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45)}
+.nm .mo-l{border-top-color:var(--hl)!important}.nm .mo-l button{color:var(--hi)!important}
+.hk{display:block;font-weight:600;font-size:18px;color:var(--hi);margin-bottom:12px}.nm .gn{top:31%}.nm .gn em{font-size:16.5px}
+@media(max-width:700px){html .nm{padding:20px 18px 18px}.hk{margin-bottom:8px}.hs>div{padding:0 2px}}
 /* ================= the looks: page color, text and buttons by day and by night. What a color means never changes:
    green is your money, blue is bills, amber needs you. ================= */
 :root{--good:#1c8f5a;--goodk:#14704a;--goodt:#dcebe3;--bl:#2f6bd8;--blt:#dbe5f8;--warn:#d07a1c;--warnk:#96500b;--warnt:#f8e6d2;--sp:#59636f;--spt:#e4e7eb;--task:#aab3bc;--taskk:#59636f}
