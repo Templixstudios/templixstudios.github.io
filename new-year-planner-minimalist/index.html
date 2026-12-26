@@ -2215,6 +2215,7 @@ body:has(.pxu-skel) .sidebar{background:transparent!important;transition:none!im
   /* ---------- undo for deletes ---------- */
   function snap(){ var a = api(); if (!a || !a.state) return null; try { return JSON.stringify({ setup: a.state.setup, data: a.state.data }); } catch(e){ return null; } }
   function restore(js){ var a = api(); if (!a || !js) return; var o = JSON.parse(js), st = a.state; st.setup = o.setup; st.data = o.data; a.save(); a.renderActive(); toast(tr('Restored'), 'undo'); }
+  window.__pxToast = toast; window.__pxSnap = snap;
   function offerUndo(before, msg){
     setTimeout(function(){ var after = snap(); if (!before || !after || after === before) return; toast(msg || tr('Deleted'), 'trash', [tr('Undo'), function(){ restore(before); }], 5200); }, 30);
   }
@@ -4536,8 +4537,23 @@ window.__CONFIG__=window.TEMPLATES.newyear;
 
   function isTable(s){ return s.kind==='table' || s.kind==null || s.kind==='budget'; }
   function freshData(){ var d={}; SECTIONS.forEach(function(s){ if(isTable(s)) d[s.id] = (s.seed||[]).map(function(r){ var o=Object.assign({}, r); if(LANG!=='en'){ (s.cols||[]).forEach(function(c){ if(c.type==='text'&&typeof o[c.k]==='string'&&o[c.k]) o[c.k]=tc(o[c.k]); }); } return o; }); else if(s.kind==='seating') d[s.id]={tables:[]}; }); return d; }
-  function save(){ state._u=Date.now(); if(!PREVIEW){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ try{ toast(t('Storage is full: remove the couple photo or back up and clear old data')); }catch(_){} } } flagSaved(); }
-  function load(){ if(PREVIEW) return null; try{ var v=localStorage.getItem(KEY); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  /*px-safe-engine*/
+  var SAFE=window.__pxSafe=window.__pxSafe||{};
+  /* true for a planner that can be opened; odd rows are dropped instead of breaking a page */
+  function readPlanner(v){ var o; try{ o=typeof v==='string'?JSON.parse(v):v; }catch(e){ return null; } if(!o||typeof o!=='object'||Array.isArray(o)||(!o.setup&&!o.data)) return null;
+    if((o.setup&&(typeof o.setup!=='object'||Array.isArray(o.setup)))||(o.data&&(typeof o.data!=='object'||Array.isArray(o.data)))) return null; var d=o.data||{}, bad=false;
+    SECTIONS.forEach(function(s){ if(!isTable(s)||d[s.id]==null) return; if(!Array.isArray(d[s.id])) bad=true; else d[s.id]=d[s.id].filter(function(r){ return r&&typeof r==='object'&&!Array.isArray(r); }); }); return bad?null:o; }
+  SAFE.read=readPlanner;
+  SAFE.forget=function(){ ['-last','-damaged'].forEach(function(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} }); };
+  SAFE.last=function(){ try{ var o=readPlanner(localStorage.getItem(KEY+'-last')); return o?{o:o,t:o._u}:null; }catch(e){ return null; } };
+  function save(){ state._u=Date.now(); if(SAFE.bad!=null) return; if(!PREVIEW){ var js=JSON.stringify(state), err=null; try{ localStorage.setItem(KEY,js); }catch(e){ err=e; try{ localStorage.removeItem(KEY+'-last'); localStorage.setItem(KEY,js); err=null; }catch(e2){ err=e2; } }
+      if(err){ var s=document.getElementById('saveState'); if(s) s.textContent='Not saved yet'; if(SAFE.failed) SAFE.failed(err); else SAFE.unsaved=true; return; } if(SAFE.saved) SAFE.saved(); }
+    if(SAFE.after) SAFE.after(); flagSaved(); }
+  function load(){ if(PREVIEW) return null; var v=null; try{ v=localStorage.getItem(KEY); }catch(e){ return null; } if(!v) return null; var o=readPlanner(v);
+    if(!o){ SAFE.bad=v; try{ localStorage.setItem(KEY+'-damaged',v); }catch(e){} return null; }
+    /* one earlier copy, from the start of each day, in case the newest is ever damaged */
+    try{ var day=new Date().toDateString(); if(localStorage.getItem(KEY+'-lastday')!==day){ localStorage.setItem(KEY+'-last',v); localStorage.setItem(KEY+'-lastday',day); } }catch(e){}
+    return o; }
   /* auto-fill plausible sample data so screenshots look full (charts, rings, tables) */
   function demoISO(off){ var d=new Date(); d.setDate(d.getDate()+off); return d.toISOString().slice(0,10); }
   var DEMO_AMTS=[1200,420,68,150,340,90,1500,52,780,240,60,1980];
@@ -5490,7 +5506,7 @@ window.__CONFIG__=window.TEMPLATES.newyear;
     if(!document.getElementById('uxToast')){ var t=document.createElement('div'); t.id='uxToast'; t.className='ux-toast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
     if(!document.getElementById('uxModal')){ var m=document.createElement('div'); m.id='uxModal'; m.className='ux-modal'; m.innerHTML='<div class="ux-card" role="dialog" aria-modal="true" aria-labelledby="uxmT"><button type="button" class="ux-x" id="uxmX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="uxmT"></h3><p id="uxmB"></p><div class="ux-lose" id="uxmL" hidden><b id="uxmLT"></b><ul></ul></div><div class="ux-actions"><button class="ux-btn" id="uxmC">Cancel</button><button class="ux-btn danger" id="uxmK"></button></div></div>'; document.body.appendChild(m); m.addEventListener('click',function(e){ if(e.target===m)m.classList.remove('show'); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape')m.classList.remove('show'); }); }
   }
-  var _toastT; function toast(msg){ ensureUX(); var t=document.getElementById('uxToast'); t.textContent=msg; t.classList.add('show'); clearTimeout(_toastT); _toastT=setTimeout(function(){t.classList.remove('show');},2000); }
+  var _toastT; function toast(msg){ if(window.__pxSafe&&window.__pxSafe.toast&&window.__pxSafe.toast(msg)) return; ensureUX(); var t=document.getElementById('uxToast'); t.textContent=msg; t.classList.add('show'); clearTimeout(_toastT); _toastT=setTimeout(function(){t.classList.remove('show');},2000); }
   var _saveT; function flagSaved(){ var s=document.getElementById('saveState'); if(!s)return; s.classList.add('saving'); s.textContent='Saving…'; clearTimeout(_saveT); _saveT=setTimeout(function(){ s.classList.remove('saving'); s.textContent='All changes saved'; },260); }
   function confirmModal(title,body,label,onC,lose){ ensureUX(); var m=document.getElementById('uxModal'); document.getElementById('uxmT').textContent=title; document.getElementById('uxmB').textContent=body; var k=document.getElementById('uxmK'); k.textContent=label||'Confirm'; var c=document.getElementById('uxmC'); var x=document.getElementById('uxmX'); var L=document.getElementById('uxmL'); if(L){ var ul=L.querySelector('ul'); ul.innerHTML=''; if(lose&&lose.items&&lose.items.length){ document.getElementById('uxmLT').textContent=lose.title||t('You will lose'); lose.items.forEach(function(s){ var li=document.createElement('li'); li.textContent=s; ul.appendChild(li); }); L.hidden=false; } else L.hidden=true; } k.className='ux-btn '+((lose&&lose.danger===false)||(!lose&&!/^(delete|clear|remove|reset|replace|restore|eliminar|supprimer|löschen|borrar|effacer)/i.test(label||''))?'primary':'danger'); function close(){ m.classList.remove('show'); k.onclick=null; c.onclick=null; if(x)x.onclick=null; } k.onclick=function(){ close(); onC(); }; c.onclick=close; if(x)x.onclick=close; m.classList.add('show'); setTimeout(function(){ try{c.focus();}catch(e){} },30); }
   function closeMenu(){ var sb=document.getElementById('sidebar'),sc=document.getElementById('scrim'); if(sb)sb.classList.remove('open'); if(sc)sc.classList.remove('show'); }
@@ -5727,11 +5743,11 @@ window.__CONFIG__=window.TEMPLATES.newyear;
     catch(e){ toast('Could not create a backup'); }
   }
   function restoreData(text){
-    var obj; try{ obj=JSON.parse(text); }catch(e){ toast('That file could not be read'); return; }
-    if(!obj||typeof obj!=='object'||(!obj.setup&&!obj.data)){ toast('That is not a planner backup'); return; }
+    var obj; try{ obj=JSON.parse(text); }catch(e){ toast('That file couldn’t be opened. Look for one ending in “-backup.json”.'); return; }
+    obj=readPlanner(obj); if(!obj){ toast('That isn’t a planner backup. Look for a file ending in “-backup.json”.'); return; }
     var _tot=0,_tabs=0; SECTIONS.forEach(function(x){ var d=state.data[x.id]; if(Array.isArray(d)&&d.length){ _tot+=d.length; _tabs++; } }); (function(f){return function(a,b,c,d){f(a,b,c,d,{title:'This replaces',items:[_tot+' entries across '+_tabs+' tabs in this planner','Your setup details and settings']});};})(confirmModal)('Replace your planner with this backup?','Everything in the planner now is swapped for what is in the backup file. Save a backup of the current planner first if you might need it.','Replace with backup',function(){
       var fresh=freshData(); state={setup:{},data:fresh}; (SETUPDEF.fields||[]).forEach(function(f){ state.setup[f.k]=f.def!=null?f.def:''; });
-      Object.assign(state.setup, obj.setup||{}); if(obj.data) Object.keys(obj.data).forEach(function(k){ if(state.data[k]!==undefined) state.data[k]=obj.data[k]; });
+      Object.assign(state.setup, obj.setup||{}); if(obj.data) Object.keys(obj.data).forEach(function(k){ state.data[k]=obj.data[k]; });
       save(); active='__dash'; buildTabs(); renderActive(); toast('Backup restored'); });
   }
   try{ if(!PREVIEW && navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
@@ -6166,4 +6182,102 @@ html.dark .sidebar{background:color-mix(in srgb,var(--accent) 12%,var(--bg))!imp
   document.documentElement.style.setProperty('--pxu-mark','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
 })();
 </script><!--/px-unslop-->
+<!--px-safe--><style id="px-safe-css">
+/* px-safe: saving problems, damaged data, undo, swipe to close */
+.pxk-bar{position:fixed;z-index:1250;left:50%;top:calc(72px + env(safe-area-inset-top,0px));transform:translateX(-50%);box-sizing:border-box;width:min(620px,calc(100vw - 24px));padding:18px 20px;background:var(--surface,#fff);color:var(--ink,#222);border:2px solid #b3341f;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.24);font:400 16px/1.45 var(--body,system-ui,sans-serif)}
+.pxk-bar b,.pxk-full h1{display:block;font-weight:700;font-size:18px;line-height:1.3;margin:0 0 4px;color:inherit}
+.pxk-bar p,.pxk-full p{margin:0;font-size:16px;line-height:1.45;color:inherit}
+.pxk-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pxk-act button{appearance:none;box-sizing:border-box;min-height:46px;padding:0 18px;border:1.5px solid color-mix(in srgb,var(--ink,#222) 34%,transparent);border-radius:8px;background:transparent;color:inherit;font:600 16px/1.2 var(--body,system-ui,sans-serif);cursor:pointer}
+.pxk-act button.p{background:var(--ink,#222);border-color:var(--ink,#222);color:var(--surface,#fff)}
+.pxk-act button.t{border-color:transparent;padding:0 10px}
+:is(.pxk-bar,.pxk-full) button:focus-visible{outline:3px solid var(--ink,#222);outline-offset:2px}
+.pxk-full{position:fixed;inset:0;z-index:125;overflow:auto;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg,#eee)}
+.pxk-full>div{box-sizing:border-box;width:min(560px,100%);padding:28px;border-radius:14px;background:var(--surface,#fff);color:var(--ink,#222);font-family:var(--body,system-ui,sans-serif)}
+.pxk-full h1{font-size:26px;line-height:1.2;margin:0 0 10px;font-family:var(--display,inherit);outline:none}
+.pxk-full p+p{margin-top:10px}.pxk-full .pxk-act{flex-direction:column;margin-top:22px}.pxk-full .pxk-act button{width:100%}
+.pxk-full .er{margin-top:12px;font-weight:600}.pxk-full .er:empty{display:none}
+.pxm-toast span{font-size:15px}.pxm-toast button{font-size:15px!important;padding:12px 16px!important;margin:-4px -4px -4px 0!important}
+@media(max-width:700px){.pxk-bar{top:calc(60px + env(safe-area-inset-top,0px));padding:16px}.pxk-bar .pxk-act button{flex:1 1 auto}.pxk-full>div{padding:22px 18px}
+ .pxm-toasts{width:calc(100vw - 24px)!important;max-width:none!important;align-items:stretch!important}.pxm-toast{border-radius:14px!important}.pxm-toast span{flex:1}
+ /* a small handle says "pull me down" */
+ .tr-more>.in::before,.tl-ov>.tl-dg::before{content:"";display:block;width:40px;height:5px;border-radius:3px;margin:-4px auto 4px;background:color-mix(in srgb,var(--ink,#222) 28%,transparent);grid-column:1/-1}}
+@media print{.pxk-bar,.pxk-full{display:none!important}}
+</style>
+<script id="px-safe-js">
+(function(){
+if(window.__pxSafe&&window.__pxSafe.on) return;
+var S=window.__pxSafe=window.__pxSafe||{}; S.on=1;
+function A(){ try{ return window.__PXAPI&&window.__PXAPI(); }catch(e){ return null; } }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function when(t){ var d=new Date(t); return isNaN(d)?'':d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+' at '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }
+function file(name,text){ var u=URL.createObjectURL(new Blob([text],{type:'application/json'})), a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); }
+
+/* ---------- a change that could not be saved: say so until it is ---------- */
+var bar=null, hid=false, why='';
+S.failed=function(e){ why=e&&/quota|full/i.test(String(e.name)+e.message)||e&&(e.code===22||e.code===1014)?'full':'off'; S.unsaved=true; if(!bar&&!hid&&document.body) draw(); };
+S.saved=function(){ if(!S.unsaved) return; S.unsaved=false; hid=false; if(bar){ bar.remove(); bar=null; } var a=A(); if(a) (window.__pxToast||a.toast)('Saved again. Nothing was lost.'); };
+function draw(done){ if(bar) bar.remove(); bar=document.createElement('div'); bar.className='pxk-bar'; bar.setAttribute('role','alert');
+  bar.innerHTML='<b>'+(done?'Backup saved. Keep that file.':'Your last change isn’t saved yet')+'</b><p>'+(why==='full'
+      ?(done?'To save here again, delete some old entries you don’t need, or clear another planner you no longer use in this browser. Then try again.':'This browser has run out of space for your planner. Everything is still on screen, so save a backup before you close this page.')
+      :(done?'To save here again, open the planner in a normal window, not a private one, and restore that file.':'This browser isn’t letting the planner save. That happens in private windows, or when cookies and site data are blocked. Save a backup before you close this page.'))
+    +'</p><div class="pxk-act">'+(done?'<button type="button" class="p" data-r>Try again</button><button type="button" class="t" data-h>Hide</button>':'<button type="button" class="p" data-b>Save a backup</button><button type="button" data-r>Try again</button>')+'</div>';
+  document.body.appendChild(bar);
+  bar.onclick=function(ev){ var b=ev.target.closest('button'), a=A(); if(!b||!a) return; if(b.hasAttribute('data-b')){ a.backupData(); draw(true); bar.querySelector('button').focus(); } else if(b.hasAttribute('data-h')){ bar.remove(); bar=null; hid=true; setTimeout(function(){ hid=false; },120000); } else { a.save(); if(S.unsaved){ var p=bar.querySelector('p'); p.textContent='Still no luck. '+p.textContent.replace(/^Still no luck\. /,''); } } }; }
+addEventListener('beforeunload',function(e){ if(S.unsaved){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- saved data that can't be read ---------- */
+function recover(){ var bad=S.bad, last=S.last&&S.last(), el=document.createElement('div'); el.className='pxk-full'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','pxkT');
+  el.innerHTML='<div><h1 id="pxkT" tabindex="-1">We couldn’t open your saved planner</h1><p>Part of what’s stored in this browser is damaged. It wasn’t anything you did, and nothing has been deleted.</p>'
+    +(last?'<p>There’s an earlier copy that opens fine'+(last.t&&when(last.t)?', from '+esc(when(last.t)):'')+'. Changes after that would need adding again.</p>':'<p>If you have a backup file, restore it to get your planner back.</p>')
+    +'<p class="er" role="alert"></p><div class="pxk-act">'+(last?'<button type="button" class="p" data-l>Open the earlier copy</button>':'')+'<button type="button"'+(last?'':' class="p"')+' data-f>Restore a backup file</button><button type="button" data-d>Download the damaged data</button><button type="button" class="t" data-n>Start with a blank planner</button></div></div>';
+  document.body.appendChild(el); el.querySelector('h1').focus(); var er=el.querySelector('.er'), sure=false;
+  document.querySelectorAll('.shell,.tabbar').forEach(function(x){ x.inert=true; });
+  function out(msg){ S.bad=null; el.remove(); document.querySelectorAll('.shell,.tabbar').forEach(function(x){ x.inert=false; }); var a=A(); a.save(); a.go('__dash'); if(msg&&!S.unsaved) (window.__pxToast||a.toast)(msg); }
+  function use(o){ var a=A(), s=a.state; s.setup=Object.assign(s.setup,o.setup||{}); Object.keys(o.data||{}).forEach(function(k){ s.data[k]=o.data[k]; }); }
+  el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; er.textContent='';
+    if(b.hasAttribute('data-l')){ use(last.o); out('Your planner is back.'); }
+    else if(b.hasAttribute('data-d')){ file('planner-damaged-data.txt',bad); er.textContent='Downloaded. Keep it until you have your numbers back.'; }
+    else if(b.hasAttribute('data-f')){ A().pickFile('.json,application/json',function(t){ var o=S.read(t); if(!o) { er.textContent='That file isn’t a planner backup. Look for one ending in “-backup.json”.'; return; } use(o); out('Your backup is back in place.'); }); }
+    else if(!sure){ sure=true; b.textContent='Yes, start blank'; er.textContent='The damaged data will be kept in this browser, but the planner will open empty.'; }
+    else out(''); }; }
+function start(){ if(S.bad!=null) recover(); if(S.unsaved&&!bar) draw(); }
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',function(){ setTimeout(start,0); }):setTimeout(start,0);
+
+/* ---------- the same planner open in two tabs: pick up the other tab's changes, so neither writes over the other ---------- */
+addEventListener('storage',function(e){ var a=A(); if(!a||a.PREVIEW||a.DEMO||e.key!==a.KEY||!e.newValue||S.unsaved||S.bad!=null) return; var o=S.read(e.newValue); if(!o||!(o._u>(a.state._u||0))) return;
+  a.state.setup=o.setup||{}; Object.keys(o.data||{}).forEach(function(k){ a.state.data[k]=o.data[k]; }); a.state._u=o._u; var f=document.activeElement; if(!(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)&&document.hasFocus())) a.renderActive(); });
+
+/* ---------- undo: any message that follows a change can take that change back ---------- */
+var before=null, mine=null;
+function note(){ if(before==null&&window.__pxSnap) before=window.__pxSnap(); setTimeout(function(){ before=null; },0); }
+['click','submit','change'].forEach(function(k){ document.addEventListener(k,function(e){ if(e.target.closest&&e.target.closest('.pxm-toasts,.pxk-bar,.pxk-full')) return; note(); },true); });
+S.toast=function(msg){ if(/clean slate/.test(msg)){ if(S.forget) S.forget(); return false; } if(S.quiet||!before||!window.__pxToast) return false; var b=before, now=window.__pxSnap(); if(b===now) return false;
+  window.__pxToast(msg,'check',['Undo',function(){ var a=A(), o=JSON.parse(b); mine=null; a.state.setup=o.setup; a.state.data=o.data; a.state._u=Date.now(); a.save(); a.renderActive(); window.__pxToast('Undone.','undo'); }],6500);
+  var l=document.querySelectorAll('.pxm-toast'); mine={el:l[l.length-1],s:now}; return true; };
+/* a later change makes that undo out of date, so it goes */
+S.after=function(){ if(mine&&mine.el.isConnected) setTimeout(function(){ if(mine&&window.__pxSnap()!==mine.s){ mine.el.remove(); mine=null; } },0); };
+
+/* ---------- half-typed entries survive a reload, or the page being drawn again ---------- */
+function dkey(f){ var a=A(), t=document.querySelector('#tabs .active'); return a?a.KEY+'-draft|'+(t&&t.title||'')+'|'+(f.id||f.getAttribute('aria-label')||f.placeholder||f.name||''):''; }
+function draftable(f){ return f&&f.matches&&f.matches('#content form input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=search])')&&!f.closest('table,.tf-r'); }
+document.addEventListener('input',function(e){ var f=e.target; if(!draftable(f)||f.__pxd) return; try{ var k=dkey(f); if(f.value) sessionStorage.setItem(k,f.value); else sessionStorage.removeItem(k); }catch(x){} },true);
+document.addEventListener('submit',function(e){ [].forEach.call(e.target.querySelectorAll('input'),function(f){ if(draftable(f)) try{ sessionStorage.removeItem(dkey(f)); }catch(x){} }); },true);
+function drafts(){ document.querySelectorAll('#content form input').forEach(function(f){ if(f.__pxk||!draftable(f)) return; f.__pxk=1; if(f.value) return; var v=null; try{ v=sessionStorage.getItem(dkey(f)); }catch(x){} if(v){ f.__pxd=1; f.value=v; f.dispatchEvent(new Event('input',{bubbles:true})); f.__pxd=0; } }); }
+function watch(){ var c=document.getElementById('content'); if(!c) return; new MutationObserver(drafts).observe(c,{childList:true,subtree:true}); drafts(); }
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',watch):watch();
+
+/* ---------- swipe down to close, on phones ---------- */
+var SH='.tr-more>.in,.tl-ov>.tl-dg,.pxq>.pxq-card,.ux-modal.show>.ux-card', g=null;
+document.addEventListener('touchstart',function(e){ g=null; if(innerWidth>700||e.touches.length>1) return; var t=e.target, s=t.closest&&t.closest(SH); if(!s||t.closest('input[type=range],textarea')) return;
+  for(var x=t;x&&x!==s.parentNode;x=x.parentNode) if(x.scrollTop>0) return; g={s:s,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),d:0,on:false}; },{passive:true});
+document.addEventListener('touchmove',function(e){ if(!g) return; var dy=e.touches[0].clientY-g.y, dx=e.touches[0].clientX-g.x; if(!g.on){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; if(dy<=0||Math.abs(dx)>dy){ g=null; return; } g.on=true; g.y+=8; dy-=8; g.s.style.setProperty('transition','none','important'); g.s.style.setProperty('animation','none','important'); }
+  if(e.cancelable) e.preventDefault(); g.d=Math.max(0,dy); g.s.style.setProperty('transform','translateY('+g.d+'px)','important'); },{passive:false});
+function end(cancel){ var h=g; g=null; if(!h||!h.on) return; var shut=!cancel&&(h.d>110||h.d>36&&h.d/(Date.now()-h.t)>.55), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function done(){ ['transform','transition','animation'].forEach(function(k){ h.s.style.removeProperty(k); }); if(!shut) h.s.style.setProperty('animation','none'); }
+  function close(){ var o=h.s.parentNode; done(); if(!o) return; ['mousedown','click'].forEach(function(k){ o.dispatchEvent(new MouseEvent(k,{bubbles:true})); }); }
+  if(still) return shut?close():done(); h.s.style.setProperty('transition','transform .2s ease-out','important'); h.s.style.setProperty('transform',shut?'translateY(110%)':'none','important'); setTimeout(shut?close:done,200); }
+document.addEventListener('touchend',function(){ end(false); }); document.addEventListener('touchcancel',function(){ end(true); });
+})();
+</script><!--/px-safe-->
 </body></html>
