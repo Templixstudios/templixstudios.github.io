@@ -1,25 +1,25 @@
 {
   "name": "Habit Tracker",
   "short_name": "Habits",
-  "description": "A habit garden that grows with your streaks, one-tap check-ins, a monthly grid, habit stacks and rewards.",
+  "description": "Every habit gets its own calendar page. Cross off today and the page flips to the next one.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f3f2",
-  "theme_color": "#f7f3f2",
+  "background_color": "#e6e9ec",
+  "theme_color": "#e6e9ec",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "icon-maskable-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
