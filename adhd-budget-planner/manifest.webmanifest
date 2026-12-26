@@ -1,6 +1,6 @@
 {
-  "name": "ADHD Budget Planner",
-  "short_name": "ADHD Budget",
+  "name": "Paydial: ADHD Budget Planner",
+  "short_name": "Paydial",
   "description": "Safe-to-spend budget made for ADHD brains: one number, bills by paycheck, no formulas.",
   "start_url": "./",
   "scope": "./",
