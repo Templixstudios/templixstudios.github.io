@@ -4214,6 +4214,10 @@ function gauge(f,c){ f=Math.round(K.clamp(f,0,1)*1000)/10; var p='M49.541 208a11
 L.dial=function(v,a,b,ms,wait){ if(!v||!v.animate) return; var o={duration:ms,delay:wait||0,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'}, k=v.parentNode.querySelector('.kn');
   v.animate([{strokeDasharray:Math.max(.1,a)+' 200'},{strokeDasharray:b+' 200'}],o); if(k) k.animate([{transform:'rotate('+(150+a*2.4)+'deg)'},{transform:'rotate('+(150+b*2.4)+'deg)'}],o); };
 L.gauge=gauge;
+/* the name and the mark: a small version of the dial. The product line stays under the name, so nobody has to guess what it is */
+L.brand={name:'ADHD Budget Planner',line:'by Templix Studios'};
+L.mark=function(){ return '<svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><g fill="none" stroke-width="7.2" stroke-linecap="round"><path class="a" d="M15.98,45.75A18.5 18.5 0 1 1 48.02,45.75"/><path class="b" d="M15.98,45.75A18.5 18.5 0 0 1 46.58,25.11"/></g><circle cx="46.58" cy="25.11" r="5.8"/></svg>'; };
+L.lockup=function(){ return L.mark()+'<span>'+L.brand.name+'<small>'+L.brand.line+'</small></span>'; };
 function head(D){ var c=D.c, bad=c.over||D.today<0, a=c.over?'Over for this paycheck':D.today<0?'Over for today':'Safe to spend today', b=c.over?-D.left:Math.abs(D.today), m=mean(D), t=Mr(b);
   return '<div class="tr-hero" data-flip tabindex="0" role="button" aria-expanded="false" aria-label="'+a+' '+t+'. Show the working"><span class="hk">'+a+'</span><div class="gw">'+gauge(bad?1:c.allow?D.today/c.allow:0,bad?'wa':'')+'<div class="gn"><b data-num="'+b+'" style="--l:'+t.length+'">'+t+'</b><em>'+(c.over?'':'of '+Mr(c.allow))+'</em></div></div><h2>'+m[0]+'</h2><p>'+m[1]+'</p>'+(m[2]?'<dl class="hs">'+[[Mr(D.left),'left to spend'],[D.dl,D.dl===1?'day to go':'days to go'],m[2]].map(function(x){ return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'; }).join('')+'</dl>':'')+'<span class="hw" aria-hidden="true">See how it adds up</span>'+working(D)+'</div>'; }
 function next(D){
@@ -4234,7 +4238,7 @@ function home(){
     +'<section class="ln">'+(nx?'<div class="bd-nx">'+nx+'</div>':'')+'<h3>Until payday</h3>'+line_(D,w)+'</section>'
     +'<div class="sd"><section class="rings" aria-label="This paycheck">'+rings(D)+'</section><section class="tr-log"><h3>Bought something?</h3><form data-qs autocomplete="off"><label class="a"><span>'+cur+'</span><input id="tr-a" type="number" step="any" min="0" inputmode="decimal" placeholder="0" aria-label="Amount"></label><input id="tr-w" class="w" placeholder="What was it?" aria-label="What was it?"><button class="b1">Log it</button></form>'+(L.nsBtn?L.nsBtn(D):'')+'</section>'
     +(L.kitWire&&set?'<section class="buy"><h3>Can I buy it?</h3><div data-ask></div></section>':'')+'</div></div>'
-    +(set?'<div class="tr-note">'+K.notice(api)+'</div>':'')+(L.kit&&!L.reveal&&set?L.kit(D):'')+'</div>';
+    +(set?'<div class="tr-note">'+K.notice(api)+'</div>':'')+(L.kit&&!L.reveal&&set?L.kit(D):'')+(set&&!L.reveal?'<footer class="tr-ft">'+L.mark()+'<p><b>'+L.brand.name+'</b> by Templix Studios<br>Your money details stay on this device.</p></footer>':'')+'</div>';
   still(); K.wire(api); wire(D); if(L.kitWire) L.kitWire(D,api.content,redraw); roll(D); L.w=w; L.D=D; if(L.openWire) L.openWire(D);
 }
 /* drawn in place, without the page-change fade, so the screen stays still while you use it */
@@ -4301,7 +4305,7 @@ function flow(at){
   if(at===5){ h='<h2>What’s already gone out?</h2><p>Since your last payday, '+esc(K.dshort(p.s))+'. A rough guess is fine.</p><div class="tf-d"><label for="tf-sp">Everyday spending so far</label>'+money('tf-sp',row&&row.amt,'0')+'</div>'
     +(had.length?'<div class="tf-d"><label>Tick the bills that are already paid</label>'+had.map(function(b,i){ return '<label class="tf-ck"><input type="checkbox" data-h="'+i+'"'+(b.paid||px(st).trail!=='done'?' checked':'')+'><span>'+esc(b.b.name)+'</span><b>'+Mr(b.b.amt)+'</b></label>'; }).join('')+'</div>':''); nextL='Show my plan'; }
   var stones=[1,2,3,4,5].map(function(i){ return '<i class="'+(i<at?'done':i===at?'now':'')+'">'+(i<at?'✓':i)+'</i>'; }).join('');
-  C.innerHTML='<div class="home tr tf">'+(L.only?'':'<div class="tf-st" role="img" aria-label="'+(at?'Question '+at+' of 5':'Five questions')+'">'+stones+'<i class="end">Payday</i></div>')+'<form class="tf-q" novalidate>'+h+'<p class="tf-er" role="alert"></p><div class="tr-bt"><button class="b1">'+nextL+'</button>'
+  C.innerHTML='<div class="home tr tf">'+(L.only?'':'<div class="tf-st" role="img" aria-label="'+(at?'Question '+at+' of 5':'Five questions')+'">'+stones+'<i class="end">Payday</i></div>')+'<form class="tf-q" novalidate>'+(at===0&&!L.only?'<div class="bn big">'+L.lockup()+'</div>':'')+h+'<p class="tf-er" role="alert"></p><div class="tr-bt"><button class="b1">'+nextL+'</button>'
     +(at===0?'<button type="button" class="b2" data-self>I’ll fill it in myself</button>':'<button type="button" class="b2" data-back>'+(L.only?'Cancel':'Back')+'</button>')+(at===3||at===4&&!L.only?'<button type="button" class="b2" data-skip>Skip for now</button>':'')+'</div></form></div>';
   var q=function(s){ return C.querySelector(s); }, er=function(m,el){ q('.tf-er').textContent=m; if(el) el.focus(); };
   var to=function(i){ if(L.only){ L.only=0; L.flow=null; L.fresh=null; return changed(); } L.flow=i; if(px(st).trail!=='done') px(st).trail=String(i); api.save(); redraw(); try{ scrollTo(0,0); }catch(e){} };
@@ -4377,7 +4381,7 @@ function none(){ var c=document.getElementById('content'); if(!c) return; c.quer
   document.querySelectorAll('.wrap.tr-none').forEach(function(w){ if(!w.querySelector('td.empty-cell')) w.classList.remove('tr-none'); }); }
 new MutationObserver(function(){ none(); }).observe(document.documentElement,{childList:true,subtree:true});
 function menu(){ var bar=document.querySelector('.topbar'), T=document.getElementById('tabs'); if(!bar||!T||document.querySelector('.tr-nav')) return;
-  var d=document.createElement('nav'); d.className='tr-nav'; d.setAttribute('aria-label','Main'); d.innerHTML='<b>ADHD Budget</b>'+MAIN.map(function(p){ return '<button type="button" data-p="'+p[0]+'">'+p[1]+'</button>'; }).join('')+'<button type="button" data-m aria-expanded="false">More tools</button>'; bar.insertBefore(d,bar.firstChild);
+  var d=document.createElement('nav'); d.className='tr-nav'; d.setAttribute('aria-label','Main'); d.innerHTML='<b class="bn">'+L.lockup()+'</b>'+MAIN.map(function(p){ return '<button type="button" data-p="'+p[0]+'">'+p[1]+'</button>'; }).join('')+'<button type="button" data-m aria-expanded="false">More tools</button>'; bar.insertBefore(d,bar.firstChild);
   d.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; if(b.hasAttribute('data-m')) return panel(); panel(false); var i=item(b.getAttribute('data-p')); if(i) i.click(); };
   document.addEventListener('click',function(e){ var m=e.target.closest&&e.target.closest('[data-tb-more]'); if(m){ e.preventDefault(); e.stopPropagation(); panel(); return; } if(e.target.closest&&e.target.closest('.tabbar')) panel(false); if(document.querySelector('.tr-more')&&!e.target.closest('.tr-more,.tr-nav')) panel(false); if(!e.target.closest('.tr-card,[data-day],[data-pot]')) closeCard(); },true);
   /* small screens: the space around a tick box ticks it, and tapping a calendar day lists what is on it */
@@ -7271,7 +7275,7 @@ html body :is(.gd-benefit-t,.page-cta-t,.gd-tool-go,.pb-sec h3,.pb-sec h3 b,.pb-
 html body input[type=checkbox]:checked{background-color:var(--btn)!important;border-color:var(--btn)!important}
 @media(min-width:1000px){html body #content .th-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 /* phone: a question's buttons run under the amount too, whatever its width */
-@media(max-width:700px){.it.warn:has(.tr-bt)>.tx{display:contents}.it.warn:has(.tr-bt)>:is(time,strong){grid-row:1}.it.warn:has(.tr-bt)>time{grid-column:1}.it.warn:has(.tr-bt)>strong{grid-column:4}.it.warn:has(.tr-bt)>.cap{grid-column:2;grid-row:1/span 3}.it.warn:has(.tr-bt)>.tx>:not(.tr-bt){grid-column:3}.tr .it.warn>.tx>.tr-bt{grid-column:3/-1;margin-right:0}}
+@media(max-width:700px),(min-width:1000px) and (max-width:1420px){.it.warn:has(.tr-bt)>.tx{display:contents}.it.warn:has(.tr-bt)>:is(time,strong){grid-row:1}.it.warn:has(.tr-bt)>time{grid-column:1}.it.warn:has(.tr-bt)>strong{grid-column:4}.it.warn:has(.tr-bt)>.cap{grid-column:2;grid-row:1/span 3}.it.warn:has(.tr-bt)>.tx>:not(.tr-bt){grid-column:3}.tr .it.warn>.tx>.tr-bt{grid-column:3/-1;margin-right:0}}
 /* ================= the main number: one dark panel, a dial with ticks and a knob, three facts under it ================= */
 :root{--hi:#fff;--hm:rgba(255,255,255,.88);--hl:rgba(255,255,255,.22);--hw:#ffc078}
 /*looks*/
