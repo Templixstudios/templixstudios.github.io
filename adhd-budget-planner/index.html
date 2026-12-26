@@ -4092,7 +4092,7 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
 </script>
 <!--px-trail-js--><script>
 /* ADHD Budget Planner, the board (Adam, Dec 26 2026): the paycheck is a board of day tiles from payday to payday.
-   Bills sit inside the tile of the day they are due, a coin marks today, and savings fill up with coins. No drawings.
+   Bills sit inside the tile of the day they are due, a coin marks today, and savings fill up with banknotes. No drawings.
    This file has the Today screen, the first-run questions, the top menu and the More tools panel. Sums come from ext.js (window.__pbx),
    so every page shows the same safe-to-spend number. Styles are in trail.css; tools/pxtrail_inject.py puts both in the app. */
 (function(){
@@ -4163,12 +4163,12 @@ function board(D,w){
   L.was=now_;
   return '<div class="bd-g'+(g.rows>4?' small':'')+'" style="--c:'+g.cols+';--h:'+g.h+'px">'+h+'</div>';
 }
-/* ten coins for each thing you save for */
+/* ten notes for each thing you save for */
 function frac(s){ var g=n(s.x.target); return g?K.clamp(s.sv/g,0,1):0; }
 L.coins=function(f,from){ var k=f>=1?10:f>0?Math.max(1,Math.min(9,Math.round(f*10))):0, h='', i; for(i=0;i<10;i++) h+='<i class="'+(i<k?'on':'')+(from!=null&&i>=from&&i<k?' new':'')+'"></i>'; return '<span class="coins" data-k="'+k+'">'+h+'</span>'; };
 function pots(D){ var S=D.sets, max=4, show=S.length>max?S.slice(0,max-1):S, more=S.length-show.length, was=L.wasC||{}, now_={};
   var h=show.map(function(s){ var tg=n(s.x.target), c=L.coins(frac(s),was[s.x.rid]); now_[s.x.rid]=+/data-k="(\d+)"/.exec(c)[1]; return '<button type="button" class="pot" data-pot="'+s.x.rid+'">'+c+'<b>'+esc(s.x.name)+'</b><span>'+Mr(s.sv)+(tg?' of '+Mr(tg):' saved')+'</span></button>'; }).join('');
-  if(!S.length||more) h+='<button type="button" class="pot" data-to="'+(more?'setasides':'plant')+'">'+L.coins(0)+'<b>'+(more?more+' more':'Start saving for something')+'</b><span>'+(more?'See all savings':'It fills up with coins')+'</span></button>';
+  if(!S.length||more) h+='<button type="button" class="pot" data-to="'+(more?'setasides':'plant')+'">'+L.coins(0)+'<b>'+(more?more+' more':'Start saving for something')+'</b><span>'+(more?'See all savings':'It fills up with cash')+'</span></button>';
   L.wasC=now_; return h; }
 /* a small board, for the picture of each look on the Appearance page */
 L.thumb=function(id){ var h='', i; for(i=0;i<15;i++) h+='<i class="'+(i===14?'pay':i===5?'now':[4,7,9,13].indexOf(i)>-1?'bill':i<5?'past':'')+'" style="order:'+(Math.floor(i/5)*5+(Math.floor(i/5)%2?4-i%5:i%5))+'"></i>'; return '<span class="bd-m" data-sc="'+id+'">'+h+'</span>'; };
@@ -4186,7 +4186,7 @@ function head(D){ var c=D.c, days=D.dl+(D.dl===1?' day':' days'), a,b,e;
   else { a='Safe to spend today'; b=D.today; e=days+' to payday, '+Mr(D.left)+' left'; }
   return '<div class="tr-hero" data-flip tabindex="0" role="button" aria-expanded="false" aria-label="'+a+' '+Mr(b)+'. Show the working"><span>'+a+'</span><b data-num="'+b+'" style="--l:'+Mr(b).length+'">'+Mr(b)+'</b><em>'+e+'</em>'+working(D)+'</div>'; }
 function next(D){
-  if(L.reveal){ var c=D.c; return '<div class="tr-nx"><h2>Your board is ready</h2><p>Each tile is a day. Your '+(c.B.length?c.B.length+(c.B.length===1?' bill':' bills')+' for this paycheck '+(c.B.length===1?'waits':'wait')+' on the day '+(c.B.length===1?'it’s':'they’re')+' due':'bills will wait on the day they’re due')+(c.X.length?', and your savings fill up with coins':'')+'. The big number already has all of it taken off.</p><div class="tr-bt"><button type="button" class="b1" data-ready>Got it</button></div></div>'; }
+  if(L.reveal){ var c=D.c; return '<div class="tr-nx"><h2>Your board is ready</h2><p>Each tile is a day. Your '+(c.B.length?c.B.length+(c.B.length===1?' bill':' bills')+' for this paycheck '+(c.B.length===1?'waits':'wait')+' on the day '+(c.B.length===1?'it’s':'they’re')+' due':'bills will wait on the day they’re due')+(c.X.length?', and your savings fill up with cash':'')+'. The big number already has all of it taken off.</p><div class="tr-bt"><button type="button" class="b1" data-ready>Got it</button></div></div>'; }
   var s=D.steps[0];
   if(!s) return '<div class="tr-nx"><h2>Nothing needs you right now</h2><p>'+(D.c.B.length||D.sets.length?'Bills are held back and savings are moved. ':'')+'Next payday is '+esc(K.dshort(D.p.e))+'.</p></div>';
   return '<div class="tr-nx"><span class="k">Do this next</span><h2>'+esc(s.q)+'</h2><p>'+esc(s.d)+'</p><div class="tr-bt"><button type="button" class="b1" data-yes>'+esc(s.yes)+'</button><button type="button" class="b2" data-no>'+(s.no||'Not now')+'</button></div></div>'; }
@@ -4258,7 +4258,7 @@ function flow(at){
     +'<div class="tf-d"'+((S.freq||'').indexOf('Twice')===0?' hidden':'')+'><label for="tf-day">Your next payday</label><input id="tf-day" type="date" value="'+esc(K.ok(S.payday)?p.e:'')+'"></div>'; }
   if(at===2) h='<h2>How much usually lands?</h2><p>Your take-home pay for one payday. If it changes, use a low one.</p>'+money('tf-pay',S.pay,'1850');
   if(at===3) h='<h2>Which bills come out?</h2><p>Tap the ones you have, then add the amount and the day of the month.</p>'+chips(BILLS.map(function(b){ return b[0]; }),st.data.bills)+'<div class="tf-ls">'+(st.data.bills||[]).map(function(b,i){ return line(b,i,[['name','Bill','text'],['amt','Amount','number'],['due','Day due','number']]); }).join('')+'</div>';
-  if(at===4){ h='<h2>What are you saving for?</h2><p>Each one fills up with coins as you save. A little from each paycheck is plenty.</p>'+chips(POTS,st.data.setasides)+'<div class="tf-ls">'+(st.data.setasides||[]).map(function(b,i){ return line(b,i,[['name','Saving for','text'],['per','Each payday','number'],['target','Goal','number']]); }).join('')+'</div>'
+  if(at===4){ h='<h2>What are you saving for?</h2><p>Each one fills up with cash as you save. A little from each paycheck is plenty.</p>'+chips(POTS,st.data.setasides)+'<div class="tf-ls">'+(st.data.setasides||[]).map(function(b,i){ return line(b,i,[['name','Saving for','text'],['per','Each payday','number'],['target','Goal','number']]); }).join('')+'</div>'
     +(L.only?'':'<div class="tf-d"><label for="tf-cu">Leave a cushion in the account each payday?</label>'+money('tf-cu',S.cushion,'0')+'</div>'); if(L.only) nextL='Add it'; }
   if(at===5){ h='<h2>What’s already gone out?</h2><p>Since your last payday, '+esc(K.dshort(p.s))+'. A rough guess is fine.</p><div class="tf-d"><label for="tf-sp">Everyday spending so far</label>'+money('tf-sp',row&&row.amt,'0')+'</div>'
     +(had.length?'<div class="tf-d"><label>Tick the bills that are already paid</label>'+had.map(function(b,i){ return '<label class="tf-ck"><input type="checkbox" data-h="'+i+'"'+(b.paid||px(st).trail!=='done'?' checked':'')+'><span>'+esc(b.b.name)+'</span><b>'+Mr(b.b.amt)+'</b></label>'; }).join('')+'</div>':''); nextL='Show my board'; }
@@ -4292,7 +4292,9 @@ function finish(){ var st=api.state, first=px(st).trail!=='done', p=X.per(st,K.t
   px(st).trail='done'; L.flow=null; L.fresh=null; L.reveal=1; L.last=0; changed(); try{ scrollTo(0,0); }catch(e){} }
 L.start=function(){ L.flow=1; if(api) api.go('__dash'); };
 
-window.PX_DASH=function(a){ api=a; closeCard(); var f=a.DEMO&&L.flow==null?null:flowAt(a.state); if(f==null) home(); else flow(f); };
+/* the sign on every coin and note is the buyer's own currency */
+function money(st){ var c=String(st.setup.currency||'$'); document.documentElement.style.setProperty('--cur',JSON.stringify(/\$/.test(c)?'$':c.slice(0,2))); }
+window.PX_DASH=function(a){ api=a; money(a.state); closeCard(); var f=a.DEMO&&L.flow==null?null:flowAt(a.state); if(f==null) home(); else flow(f); };
 /* width changes: lay the path again without losing what is being typed */
 var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(!api||!L.D) return; var l=api.content.querySelector('.bd-in'), w=width(); if(!l||w===L.w) return; closeCard(); L.w=w; l.innerHTML=board(L.D,w); still(); },120); });
 
@@ -4349,10 +4351,10 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',men
 
 /* ================= other pages ================= */
 if(window.PXF&&PXF.after) PXF.after(function(s,a){ api=a; var C=a.content; if(!C) return;
-  document.documentElement.classList.toggle('tr-home',s.id==='__dash');
+  money(a.state); document.documentElement.classList.toggle('tr-home',s.id==='__dash');
   /* a heading sits over what it names: numbers to the right, tick boxes in the middle */
   C.querySelectorAll('.tablecard table').forEach(function(T){ var r=T.querySelector('tbody tr'); if(!r) return; [].forEach.call(r.children,function(td,i){ var th=T.querySelectorAll('thead th')[i]; if(!th||th.classList.contains('selcol')) return; th.classList.toggle('nh',td.matches('.num,.calc')); th.classList.toggle('tc',!!td.querySelector('input[type=checkbox]')); }); });
-  if(s.id==='setasides'){ var h=C.querySelector('.gj-head'); if(h){ h.querySelector('h3').textContent='Your savings'; var p=h.querySelector('span'); if(p) p.textContent='Tap + to add money. Each goal fills up with ten coins.'; }
+  if(s.id==='setasides'){ var h=C.querySelector('.gj-head'); if(h){ h.querySelector('h3').textContent='Your savings'; var p=h.querySelector('span'); if(p) p.textContent='Tap + to add money. Each goal fills up with cash as you save.'; }
     var R=K.ensureIds((a.state.data.setasides||[])); C.querySelectorAll('.gj-card').forEach(function(c){ if(c.querySelector('.coins')) return; var r=R[+c.getAttribute('data-i')]; if(!r) return; var tg=n(r.target); c.insertAdjacentHTML('afterbegin',L.coins(tg?K.clamp(X.savedOf(a.state,r)/tg,0,1):0)); }); }
   if(s.id==='__setup'&&!C.querySelector('.tr-again')){ var sub=C.querySelector('.sec-sub'); if(sub){ var b=document.createElement('button'); b.type='button'; b.className='btn-ghost2 tr-again'; b.textContent='Walk me through it'; b.onclick=L.start; sub.insertAdjacentElement('afterend',b); } }
 });
@@ -4640,7 +4642,7 @@ function facts(D){ var st=D.st, t=D.t, d=st.data, open=function(k,f){ return (d[
   var yr={Week:52,Month:12,Quarter:4,Year:1};
   return [['Before you spend',[['buy','Can I Buy It?',W.length?s1(W.length,'thing')+' parked'+(up.length?', '+up.length+' ready':''):'What a price does to your days'],['spending','Limits',lim?lim.k+': '+(lim.l<0?Mr(-lim.l)+' over':Mr(lim.l)+' left'):'A heads-up before it’s gone'],['px_shopping','Shopping List',(function(o){ return o.length?s1(o.length,'thing')+' to get':'See the total before you go'; })(open('px_shopping',function(r){ return (r.item||r.name)&&!r.got; }))],['px_wishlist','Wishlist',W.length?Mr(sum(W,'price'))+' of wants':'Things you’d like one day']]],
     ['Stay on top',[['checkin','Weekly Check-in',lc?'Last one '+K.dshort(lc):'Ten minutes, one thing at a time'],['todos','Money To-Dos',td.length?s1(td.length,'chore')+', pick one':'Calls to make, trials to cancel'],['returns','Returns',R.length?Mr(sum(R,'amt'))+' to get back':'Get your money back in time'],['bills','Bills',un.length?un.length+' still to go out':D.c.B.length?'All paid this paycheck':'Get reminders on your phone'],['px_subs','Subscriptions',subs.length?Mr(subs.reduce(function(a,r){ return a+n(r.cost)*(yr[String(r.freq).replace(/ly$/,'')]||12); },0))+' a year'+(rv.length?', '+rv.length+' to review':''):'What they really cost a year']]],
-    ['Look ahead',[['plan','Paycheck Plan','Next six paychecks'],['setasides','Savings',D.sets.length?Mr(sum(D.sets.map(function(s){ return {v:s.sv}; }),'v'))+' saved so far':'Ten coins for each goal'],['px_debts','Debts',debt.length?Mr(sum(debt,'bal'))+' to go':'Which one to pay first'],['pxcal','Calendar','Bills, paydays and dates'],['px_challenge52','52-Week Challenge','A little every week']]],
+    ['Look ahead',[['plan','Paycheck Plan','Next six paychecks'],['setasides','Savings',D.sets.length?Mr(sum(D.sets.map(function(s){ return {v:s.sv}; }),'v'))+' saved so far':'Watch each goal fill up'],['px_debts','Debts',debt.length?Mr(sum(debt,'bal'))+' to go':'Which one to pay first'],['pxcal','Calendar','Bills, paydays and dates'],['px_challenge52','52-Week Challenge','A little every week']]],
     ['Look back',[['adhdtax','ADHD Tax',tax.length?Mr(sum(tax,'amt'))+' in 90 days':'Late fees, forgotten trials'],['flowers','No-Spend Days',g?s1(g,'coin')+' this paycheck':'Each one earns a coin'],['pxreport','Reports','Totals and trends'],['px_networth','Net Worth','What you own and owe'],['pxyear','Year in Review','Your year, month by month'],['__appearance','Change Look','Beach, city, snow and more']]]]
     .map(function(G){ return [G[0],G[1].filter(function(r){ return r[0]==='flowers'||r[0]==='__appearance'||has(r[0]); })]; }); }
 function ico(r){ var s=window.__CONFIG__.sections.filter(function(s){ return s.id===r[0]; })[0], d=r[0]==='__appearance'?'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13a3.500 3.500 0 110 7 3.500 3.500 0 010-7z':r[0]==='setasides'?'M4 8a8 3 0 1016 0A8 3 0 104 8zM4 8v4a8 3 0 0016 0V8M4 12v4a8 3 0 0016 0v-4':r[0]==='px_debts'?'M3 6h18v12H3zM3 10h18M7 14h4':r[0]==='px_networth'?'M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z':r[1]==='Limits'?'M4 18a8 8 0 1116 0M12 18l4-6':r[0]==='flowers'?'M12 3a9 9 0 110 18 9 9 0 010-18zM8.500 12.500l2.500 2.500 4.500-5.500':s&&s.icon||''; return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'; }
@@ -7157,6 +7159,7 @@ html body{background:var(--sheet)!important}.topbar{background:transparent!impor
 .tf-pl button[aria-pressed=true]{background:var(--now);color:var(--nowk)}.tf :is(input:not([type=checkbox]),.tf-ck,.tf-pl button){border-radius:8px!important}.tf input:not([type=checkbox]){border:1.5px solid color-mix(in srgb,var(--ink) 30%,var(--surface))!important}.tf input::placeholder{color:var(--muted)!important}
 .tf h2{font-weight:700!important}
 @media(max-width:1300px) and (min-width:701px){.bd-g:not(.small) .dy .coin.me{width:46px;height:46px;--ring:7px;box-shadow:inset 0 0 0 7px var(--coin2),0 4px 0 var(--coin3);right:10px;bottom:14px}.dy.now:has(.coin) .t{max-width:calc(100% - 42px)}}
+@media(max-width:1159px) and (min-width:701px){.bd-g:not(.small) .dy.now:has(.coin) .t{max-width:calc(100% - 52px)}}
 @media(max-width:1300px) and (min-width:1160px){.tr-hero>b{font-size:min(185px,calc(660px/var(--l,3)))}.bd-top{grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:0 44px}.dy .n{font-size:26px}.tr .dy{padding:12px 13px;font-size:16.5px}.coins{max-width:150px}.bd-pots{gap:14px 18px}.tr-log form{flex-wrap:wrap}.tr-log .b1{flex:1 0 100%}}
 @media(max-width:1159px){.tr-hero>b{font-size:min(150px,calc(78vw/var(--l,3)))}.bd-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;padding-top:14px}.bd-a,.bd-b{display:contents}.tr-hero{grid-area:1/1}.bd-nx{grid-area:1/2;border:0;margin:0;padding-top:4px}.bd-in{grid-area:2/1/auto/span 2;margin-top:30px}.bd-pots{grid-area:3/1/auto/span 2}.tr-log{grid-area:4/1/auto/span 2}.tr .dy{font-size:16px;padding:11px 12px}.dy .n{font-size:24px}.bd-g{--g:11px}.dy .coin.me{width:48px;height:48px}.home.tr>.bd-top{position:relative}}
 @media(max-width:700px){
@@ -7178,6 +7181,16 @@ html body{background:var(--sheet)!important}.topbar{background:transparent!impor
 /* one font everywhere, and links inside a sentence keep the line spacing */
 html body #content :is(button,input,select,textarea),html body #content .g-tool *{font-family:inherit!important}
 html body #content [data-sendfile].linkbtn{display:inline!important;min-height:0!important;padding:6px 0!important}
+
+/* money that reads as money: a coin has a raised rim and a sign, savings are banknotes */
+:root{--cink:#6f4300;--crim:#dc9510;--note:#1f7d4c;--notel:#d3efda}
+.coin,.mo-k,.ad-gd i.on,.tf-st i.now::after{container-type:size;background:var(--coin)!important;box-shadow:inset 0 0 0 max(1.5px,var(--rm,3px)) var(--crim),inset 0 0 0 calc(var(--rm,3px) + 2px) var(--coin2),0 var(--lift,0px) 0 var(--coin3)!important}
+.coin,.mo-k,.ad-gd i.on{display:grid!important;place-items:center}
+.coin::after,.mo-k::after,.ad-gd i.on::after{content:var(--cur,"$");font:800 13px/1 var(--display);font-size:62cqh;color:var(--cink);font-style:normal;letter-spacing:0}
+.dy .coin.me{--lift:4px;--rm:4px}.mo-k,.bd-g.small .coin{--rm:2px}
+.coins{gap:7px;max-width:216px}#content .gj-card .coins{gap:6px}.coins>i{container-type:size;display:grid!important;place-items:center;aspect-ratio:1.62;border-radius:4px;background:var(--slot)}
+.coins>i.on{background:var(--notel);box-shadow:inset 0 0 0 2px var(--note)}
+.coins>i.on::after{content:var(--cur,"$");display:grid;place-items:center;width:66cqh;height:66cqh;border-radius:50%;background:var(--note);color:#fff;font:800 11px/1 var(--display);font-size:52cqh;font-style:normal}
 /* ================= the looks: colors by day and by night, and the shape of a tile. Nothing is drawn. ================= */
 html:root,html [data-sc=trail]{--sheet:#eef2ee;--tile:#cfe0d3;--tilek:#17231d;--past:#b3c9b9;--pastk:#2f4536;--pd:#1f7a4d;--pay:#1f7a4d;--payk:#fff;--bill:#d13a20;--now:#17231d;--nowk:#fff;--slot:color-mix(in srgb,#17231d 13%,#eef2ee)}
 html.dark:root,html.dark [data-sc=trail]{--sheet:#101713;--tile:#2c3d33;--tilek:#eef4ef;--past:#202c25;--pastk:#a9bcb0;--pd:#217a4e;--pay:#86d0a6;--payk:#0d1712;--bill:#c93f26;--now:#eef4ef;--nowk:#101713;--slot:color-mix(in srgb,#eef4ef 16%,#101713)}
@@ -7206,7 +7219,7 @@ html.dark[data-theme-id=snow],html.dark [data-sc=snow]{--sheet:#0e161d;--tile:#2
 html:is([data-theme-id=beach],[data-theme-id=mountain],[data-theme-id=desert],[data-theme-id=autumn]) .dy{align-items:center;text-align:center;justify-content:center;gap:4px}
 html:is([data-theme-id=beach],[data-theme-id=mountain],[data-theme-id=desert],[data-theme-id=autumn]) .dy .t{margin:0;max-width:78%}
 html:is([data-theme-id=beach],[data-theme-id=mountain],[data-theme-id=desert],[data-theme-id=autumn]) .dy.now:not(.bill) .t{display:none}
-html:is([data-theme-id=beach],[data-theme-id=mountain],[data-theme-id=desert],[data-theme-id=autumn]) .dy .coin{position:relative;right:auto;bottom:auto;margin-top:2px}
+html:is([data-theme-id=beach],[data-theme-id=mountain],[data-theme-id=desert],[data-theme-id=autumn]) .dy .coin{position:relative;right:auto!important;bottom:auto!important;margin-top:2px}
 html:is([data-theme-id=beach],[data-theme-id=mountain],[data-theme-id=desert],[data-theme-id=autumn]) .dy.pay .t{max-width:100%}html:is([data-theme-id=beach],[data-theme-id=mountain],[data-theme-id=desert],[data-theme-id=autumn]) .bd-g:not(.small) .dy.pay .t b{font-size:clamp(25px,2.5vw,36px)}
 /* the look picker */
 .th-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
