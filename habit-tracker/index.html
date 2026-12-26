@@ -6440,7 +6440,7 @@ html body .topbar{max-width:1440px!important;width:100%!important;box-sizing:bor
 .wire{position:absolute;left:18px;right:18px;top:-17px;height:36px;z-index:30;pointer-events:none;background:radial-gradient(circle at 50% 27px,#8f979c 0 4.500px,transparent 5px) 0 0/29px 36px round no-repeat,linear-gradient(90deg,transparent 11px,#5d666b 11px 12.500px,#eef1f3 12.500px 15px,#79828a 15px 17px,transparent 17px) 0 0/29px 28px round no-repeat}
 /*---- Today ----*/
 .td-pg{overflow-x:clip}.main2{display:grid;grid-template-columns:minmax(0,940px) minmax(0,1fr);gap:52px;align-items:start}
-.pad{position:relative;height:640px;margin-top:22px;perspective:2200px;scroll-margin:30px}
+.pad{position:relative;height:640px;margin-top:22px;perspective:6400px;scroll-margin:30px}
 .hpg{position:absolute;inset:0 0 24px;border-radius:4px 4px 22px 22px;background:var(--surface);transform-origin:50% 0;transition:transform .62s cubic-bezier(.45,.05,.4,1);backface-visibility:hidden;display:grid;grid-template-columns:366px minmax(0,1fr);overflow:hidden;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
 .hpg.away{transform:rotateX(112deg);visibility:hidden;transition:transform .62s cubic-bezier(.45,.05,.4,1),visibility 0s .5s}
 .hpg.s1{transform:translateY(9px) scaleX(.985)}.hpg.s2{transform:translateY(18px) scaleX(.97)}.hpg.s3{transform:translateY(27px) scaleX(.955)}
@@ -6569,6 +6569,8 @@ html body .topbar{max-width:1440px!important;width:100%!important;box-sizing:bor
 .fc #saveNotice{display:flex!important;align-items:center;gap:12px;flex-wrap:wrap}.fc #saveNotice .wb-main{flex:1 1 260px}.fc #saveNotice .wb-x{position:static!important;width:44px;height:44px;font-size:22px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transform:none!important}.fc #saveNotice .page-cta-btn{margin:0!important}
 @media(max-width:700px){.fc #saveNotice .wb-main{flex-basis:100%}.fc #saveNotice .page-cta-btn{flex:1!important;width:auto!important}}
 html body #content .ls button[aria-current]>.sw{background:var(--c)!important;color:var(--k)!important}html body #content .ls button.d[aria-current]>.sw{background:var(--surface)!important}
+/* room for the page as it swings toward you */
+html body #content .fc.td-pg{margin-inline:-14px;padding-inline:14px}@media(min-width:900px){html body #content .fc.td-pg{margin-inline:-32px;padding-inline:32px}}
 /*---- moments after something done well (joy.js) ----*/
 .jpaper{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:9500}
 .jbig{position:absolute;inset:0 0 24px;z-index:28;border-radius:4px 4px 22px 22px;overflow:hidden;background:var(--c);color:var(--k);transform-origin:50% 0;backface-visibility:hidden;cursor:pointer}
