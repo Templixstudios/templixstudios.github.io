@@ -3292,7 +3292,7 @@ td:has(>.pxr){white-space:nowrap;width:1%}
   }
   // demo mode: if the sample data sits in another month or year, centre the page on it
   function anchor(a, items, now, inWin){ if (!a.DEMO || !items.length || items.some(inWin)) return now; var it = items[Math.min(items.length - 1, Math.floor(items.length * 0.7))]; return new Date(it.d); }
-  var HUES = ['var(--accent)', '#5b8def', '#e0a23a', '#3fa37a', '#c0587e', '#8a6fd1', '#d9693c', '#3a9fb3', '#7a8b3c', '#b35c9c'];
+  var HUES = ['var(--good)', 'var(--bl)', 'var(--warn)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)', 'var(--c8)', 'var(--c9)', 'var(--sp)'];
   function hue(i){ return HUES[i % HUES.length]; }
   function secLab(a, s){ return a.tt ? a.tt(s.label) : s.label; }
   var MON = function(d, a){ return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }); };
@@ -5908,13 +5908,13 @@ window.__CONFIG__=window.TEMPLATES.paycheck;
 
   /* ---------- 1. colour themes ---------- */
   var PRESETS=[
-    {id:'trail',name:'Meadow',sw:['#f1f4f3'],light:{bg:'#f1f4f3',surface:'#ffffff',ink:'#12171e',muted:'#5a6570',primary:'#17784b',accent:'#17784b',line:'#e0e5e3'},dark:{bg:'#0f1412',surface:'#1a201d',ink:'#f1f4f5',muted:'#a9b4bd',primary:'#7fd3a8',accent:'#7fd3a8',line:'#353b38'}},
-    {id:'mountain',name:'Mountains',sw:['#e8edf2'],light:{bg:'#e8edf2',surface:'#ffffff',ink:'#16283a',muted:'#4f6070',primary:'#17784b',accent:'#17784b',line:'#d3dbe3'},dark:{bg:'#0d141b',surface:'#18222c',ink:'#f1f4f5',muted:'#a9b4bd',primary:'#7fd3a8',accent:'#7fd3a8',line:'#343d45'}},
-    {id:'beach',name:'Beach',sw:['#faf3e6'],light:{bg:'#faf3e6',surface:'#ffffff',ink:'#0c3b4a',muted:'#4d656d',primary:'#17784b',accent:'#17784b',line:'#e9dfca'},dark:{bg:'#0b191e',surface:'#152930',ink:'#f1f4f5',muted:'#a9b4bd',primary:'#7fd3a8',accent:'#7fd3a8',line:'#314349'}},
-    {id:'city',name:'City',sw:['#ebecf0'],light:{bg:'#ebecf0',surface:'#ffffff',ink:'#23252d',muted:'#595d69',primary:'#17784b',accent:'#17784b',line:'#d8dae1'},dark:{bg:'#101115',surface:'#1c1e24',ink:'#f1f4f5',muted:'#a9b4bd',primary:'#7fd3a8',accent:'#7fd3a8',line:'#37393e'}},
-    {id:'desert',name:'Desert',sw:['#f8ece1'],light:{bg:'#f8ece1',surface:'#ffffff',ink:'#4a2416',muted:'#725443',primary:'#17784b',accent:'#17784b',line:'#ead8c8'},dark:{bg:'#1a1310',surface:'#291e19',ink:'#f1f4f5',muted:'#a9b4bd',primary:'#7fd3a8',accent:'#7fd3a8',line:'#433935'}},
-    {id:'autumn',name:'Autumn Woods',sw:['#f3eee2'],light:{bg:'#f3eee2',surface:'#ffffff',ink:'#3b2230',muted:'#69545a',primary:'#17784b',accent:'#17784b',line:'#e1d9c8'},dark:{bg:'#171214',surface:'#261d21',ink:'#f1f4f5',muted:'#a9b4bd',primary:'#7fd3a8',accent:'#7fd3a8',line:'#40383c'}},
-    {id:'snow',name:'Snow Day',sw:['#eaf3fb'],light:{bg:'#eaf3fb',surface:'#ffffff',ink:'#0f3057',muted:'#4b6178',primary:'#17784b',accent:'#17784b',line:'#d1e0ed'},dark:{bg:'#0b141e',surface:'#162332',ink:'#f1f4f5',muted:'#a9b4bd',primary:'#7fd3a8',accent:'#7fd3a8',line:'#323d4b'}}
+    {id:'trail',name:'Meadow',sw:['#eef4f0'],light:{bg:'#eef4f0',surface:'#ffffff',ink:'#12171e',muted:'#56636a',primary:'#17754a',accent:'#17754a',line:'#dbe5df'},dark:{bg:'#0d1411',surface:'#19211d',ink:'#f1f4f5',muted:'#b5b8b7',primary:'#9bcdb6',accent:'#9bcdb6',line:'#373e3a'}},
+    {id:'mountain',name:'Mountains',sw:['#eeecf5'],light:{bg:'#eeecf5',surface:'#ffffff',ink:'#262340',muted:'#5d5a72',primary:'#6958b1',accent:'#6958b1',line:'#dddaea'},dark:{bg:'#110f1a',surface:'#1f1c2d',ink:'#f1f4f5',muted:'#b7b6bc',primary:'#bdb5df',accent:'#bdb5df',line:'#3c3a48'}},
+    {id:'beach',name:'Beach',sw:['#fbf1dc'],light:{bg:'#fbf1dc',surface:'#ffffff',ink:'#0b3a44',muted:'#4d656b',primary:'#0a717f',accent:'#0a717f',line:'#ecdfc2'},dark:{bg:'#08181c',surface:'#11292f',ink:'#f1f4f5',muted:'#b3bbbc',primary:'#a1cfd6',accent:'#a1cfd6',line:'#30454a'}},
+    {id:'city',name:'City',sw:['#e9eaee'],light:{bg:'#e9eaee',surface:'#ffffff',ink:'#1f222b',muted:'#575b68',primary:'#4756d2',accent:'#4756d2',line:'#d5d7de'},dark:{bg:'#0f1014',surface:'#1c1e26',ink:'#f1f4f5',muted:'#b6b7ba',primary:'#acb3eb',accent:'#acb3eb',line:'#3a3b42'}},
+    {id:'desert',name:'Desert',sw:['#fae8d8'],light:{bg:'#fae8d8',surface:'#ffffff',ink:'#4a2416',muted:'#76513f',primary:'#1f7361',accent:'#1f7361',line:'#edd3bd'},dark:{bg:'#1b110c',surface:'#2c1d16',ink:'#f1f4f5',muted:'#bbb7b4',primary:'#9bc6bd',accent:'#9bc6bd',line:'#473a34'}},
+    {id:'autumn',name:'Autumn Woods',sw:['#f4ecd8'],light:{bg:'#f4ecd8',surface:'#ffffff',ink:'#3b2230',muted:'#6b525a',primary:'#5e6e18',accent:'#5e6e18',line:'#e4d8bb'},dark:{bg:'#17100f',surface:'#281c1f',ink:'#f1f4f5',muted:'#bab6b7',primary:'#b9c296',accent:'#b9c296',line:'#443a3c'}},
+    {id:'snow',name:'Snow Day',sw:['#e4f0fb'],light:{bg:'#e4f0fb',surface:'#ffffff',ink:'#0f3057',muted:'#486078',primary:'#196ba9',accent:'#196ba9',line:'#cadded'},dark:{bg:'#091422',surface:'#142439',ink:'#f1f4f5',muted:'#b4b9c0',primary:'#a3cae7',accent:'#a3cae7',line:'#334053'}}
   ];
   function presetById(id){ for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].id===id) return PRESETS[i]; return null; }
   function themeCardsHTML(){ var cur=appearance.theme||CONFIG.defaultTheme||'blush';
@@ -7173,7 +7173,7 @@ html body{background:var(--sheet)!important}
 .tr .ds{position:relative;flex:0 0 auto;width:48px;padding:7px 0 9px;border:0;border-radius:14px;background:none;color:var(--ink);font:600 18px/1.25 var(--body);text-align:center;cursor:pointer}.ds:hover{background:var(--tile)}
 .ds small,.ds b,.ds u{position:relative;z-index:1}.ds small{display:block;font-size:14px;font-weight:500;color:var(--muted)}.ds b{display:block;font-weight:600}.ds.past b{color:var(--muted);font-weight:500}.ds u{display:block;width:6px;height:6px;border-radius:50%;margin:4px auto 0;text-decoration:none}
 .ds u.b{background:var(--bl)}.ds u.w{background:var(--warn)}.ds u.g{background:var(--good)}.ds u.p{background:var(--slot)}.ds u.k{width:11px;height:6px;margin-top:3px;border-radius:0;border:solid var(--good);border-width:0 0 2.5px 2.5px;width:9px;height:5px;transform:rotate(-45deg)}
-.ds .me{position:absolute;inset:0;border-radius:14px;background:var(--now)}.ds.on:not(.mv) :is(b,small){color:var(--nowk)}.ds.on:not(.mv) small{opacity:.78}.ds.on:hover{background:none}.ds.on u.k{border-color:#6fd3a0}html.dark .ds.on u.k{border-color:#1c8f5a}
+.ds .me{position:absolute;inset:0;border-radius:14px;background:var(--now)}.ds.on:not(.mv) :is(b,small){color:var(--nowk)}.ds.on:not(.mv) small{opacity:.78}.ds.on:hover{background:none}.ds.on u.k{border-color:var(--hg)}html.dark .ds.on u.k{border-color:var(--hb)}
 /* the number and what it means */
 .nm{display:flex;flex-direction:column;justify-content:center;padding:22px 28px 26px;text-align:center}
 .tr-hero{position:relative;z-index:6;cursor:pointer;border-radius:14px;color:var(--ink)}
@@ -7192,7 +7192,7 @@ html body{background:var(--sheet)!important}
 .cap{position:relative;z-index:1;display:flex;justify-content:center;width:48px;min-height:48px;padding-top:13px;border-radius:24px;color:#fff;font-style:normal}.cap svg{width:22px;height:22px;flex:none}.cap em{font-weight:650;font-size:20px;line-height:22px}
 .tx{padding-top:3px;line-height:1.35;min-width:0;align-self:center}.ln .tx>button[data-day],.ln .tx>button[data-to]{display:block;max-width:100%;padding:0;border:0;background:none;color:inherit;font:600 17px/1.35 var(--body);text-align:left;cursor:pointer;overflow-wrap:anywhere}.tx>button::after{content:"";position:absolute;inset:-3px -10px 9px;border-radius:14px}.tx>button:hover::after{background:color-mix(in srgb,var(--ink) 4%,transparent)}.tr .tx>button:focus-visible{outline:0!important}.tx>button:focus-visible::after{outline:3px solid var(--ink)}
 .tx>b,.tx>button b{font-weight:600;font-size:17px}.tx small{display:block;font-size:15px;color:var(--muted)}.tx .tr-bt{position:relative;z-index:2;margin:10px 0 4px;gap:4px}.it strong{font-weight:600;font-size:17px;padding-top:4px;white-space:nowrap}
-.warn .cap{background:var(--warn)}.warn .tx small{color:var(--warnk)}.now .cap{background:var(--now);color:var(--nowk)}.now time{color:var(--ink);font-weight:650}.bill .cap{background:var(--bl)}.task .cap{background:var(--surface);color:var(--taskk);box-shadow:inset 0 0 0 2px var(--task)}.done .cap{background:var(--goodt);color:var(--goodk)}.done :is(b,strong){color:var(--muted)!important;font-weight:500!important}.do .cap{background:var(--now);color:var(--nowk)}.pay .cap{background:var(--good);min-height:64px;align-items:center;padding:0}html.dark .pay .cap{background:#23875a}.it.pay time{padding-top:21px}.pay strong{color:var(--goodk);font-size:24px;letter-spacing:-.02em;align-self:center;padding:0 0 2px}
+.warn .cap{background:var(--warn)}.warn .tx small{color:var(--warnk)}.now .cap{background:var(--now);color:var(--nowk)}.now time{color:var(--ink);font-weight:650}.bill .cap{background:var(--bl)}.task .cap{background:var(--surface);color:var(--taskk);box-shadow:inset 0 0 0 2px var(--task)}.done .cap{background:var(--goodt);color:var(--goodk)}.done :is(b,strong){color:var(--muted)!important;font-weight:500!important}.do .cap{background:var(--now);color:var(--nowk)}.pay .cap{background:var(--good);min-height:64px;align-items:center;padding:0}html.dark .pay .cap{background:color-mix(in srgb,var(--good) 82%,#000)}.it.pay time{padding-top:21px}.pay strong{color:var(--goodk);font-size:24px;letter-spacing:-.02em;align-self:center;padding:0 0 2px}
 .gap p{grid-column:3/-1;font-size:15px;color:var(--muted);padding:3px 0 5px}.gap.more .b2{grid-column:3/-1;justify-self:start;margin-left:-14px;text-decoration:underline;text-underline-offset:3px}
 .tr :is(.b1,.b2){min-height:44px;font-size:16px;font-weight:600;border-radius:8px!important}.tr .b1:hover{background:color-mix(in srgb,var(--btn) 88%,#888)}
 .bd-nx{background:var(--tile);border-radius:14px;padding:18px 20px;margin-bottom:20px}.tr .bd-nx h2{font-size:22px!important}.bd-nx p{font-size:16.5px;line-height:1.45;margin-top:6px!important}.bd-nx .tr-bt{margin-top:14px}
@@ -7273,9 +7273,15 @@ html body input[type=checkbox]:checked{background-color:var(--btn)!important;bor
 /* phone: a question's buttons run under the amount too, whatever its width */
 @media(max-width:700px){.it.warn:has(.tr-bt)>.tx{display:contents}.it.warn:has(.tr-bt)>:is(time,strong){grid-row:1}.it.warn:has(.tr-bt)>time{grid-column:1}.it.warn:has(.tr-bt)>strong{grid-column:4}.it.warn:has(.tr-bt)>.cap{grid-column:2;grid-row:1/span 3}.it.warn:has(.tr-bt)>.tx>:not(.tr-bt){grid-column:3}.tr .it.warn>.tx>.tr-bt{grid-column:3/-1;margin-right:0}}
 /* ================= the main number: one dark panel, a dial with ticks and a knob, three facts under it ================= */
-:root{--hb:#27634c;--hi:#fff;--hm:rgba(255,255,255,.86);--hl:rgba(255,255,255,.22);--hg:#8fe3b8;--hw:#ffc078}
-html[data-theme-id=trail]{--hb:#27634c}html.dark[data-theme-id=trail]{--hb:#24473a}html[data-theme-id=mountain]{--hb:#355873}html.dark[data-theme-id=mountain]{--hb:#29425a}html[data-theme-id=beach]{--hb:#1f5f86}html.dark[data-theme-id=beach]{--hb:#1d4663}html[data-theme-id=city]{--hb:#4c515e}html.dark[data-theme-id=city]{--hb:#3a3f4a}html[data-theme-id=desert]{--hb:#80462f}html.dark[data-theme-id=desert]{--hb:#573325}html[data-theme-id=autumn]{--hb:#6d3f55}html.dark[data-theme-id=autumn]{--hb:#4e3040}html[data-theme-id=snow]{--hb:#2f5b98}html.dark[data-theme-id=snow]{--hb:#26446f}
-html.dark:root:not([data-theme-id]){--hb:#24473a}
+:root{--hi:#fff;--hm:rgba(255,255,255,.88);--hl:rgba(255,255,255,.22);--hw:#ffc078}
+/*looks*/
+:root{--hb:#27634c;--hg:#8fe3b8}html.dark:root{--hb:#1b4535}
+html[data-theme-id=mountain]{--hb:#57508a;--hg:#c6b9ff}html.dark[data-theme-id=mountain]{--hb:#3d3861}
+html[data-theme-id=beach]{--hb:#0f6c80;--hg:#7fe3e6}html.dark[data-theme-id=beach]{--hb:#0a4c5a}
+html[data-theme-id=city]{--hb:#383c49;--hg:#aab6ff}html.dark[data-theme-id=city]{--hb:#272a33}
+html[data-theme-id=desert]{--hb:#9a4a2f;--hg:#9fe0cb}html.dark[data-theme-id=desert]{--hb:#6c3421}
+html[data-theme-id=autumn]{--hb:#6d3f55;--hg:#d6e27f}html.dark[data-theme-id=autumn]{--hb:#4c2c3b}
+html[data-theme-id=snow]{--hb:#2a60a6;--hg:#a3dbff}html.dark[data-theme-id=snow]{--hb:#1d4374}
 html .nm{background:var(--hb);color:var(--hi);padding:26px 26px 22px}
 .nm .tr-hero,.tr .nm h2,.nm .gn b{color:var(--hi)!important}.nm :is(p,.gn),.nm .mo-l{color:var(--hm)!important}
 .nm .gauge{stroke:var(--hl);stroke-width:15}.nm .gauge .v{stroke:var(--hg)}.nm .gauge.wa{stroke:var(--hl)}.nm .gauge.wa .v{stroke:var(--hw)}
@@ -7307,24 +7313,36 @@ html .nm{background:var(--hb);color:var(--hi);padding:26px 26px 22px}
 @media(max-width:1000px){.tr-kit .k-all.r2{flex-direction:row-reverse;align-items:center;justify-content:space-between;min-height:0;gap:16px}.k-all.r2 .k-ic{margin:0;padding:0;flex-wrap:nowrap;gap:18px}}
 @media(max-width:700px){.k-all.r2 .k-ic{gap:12px}.k-all.r2 .k-ic svg:nth-child(n+4){display:none}}
 html body .tr-more .gs [aria-pressed=true]{background:var(--btn)!important;color:var(--btnk)!important}html body .tr-more .ls svg{stroke:var(--ink)!important}
-/* ================= the looks: page color, text and buttons by day and by night. What a color means never changes:
-   green is your money, blue is bills, amber needs you. ================= */
-:root{--good:#1c8f5a;--goodk:#14704a;--goodt:#dcebe3;--bl:#2f6bd8;--blt:#dbe5f8;--warn:#d07a1c;--warnk:#96500b;--warnt:#f8e6d2;--sp:#59636f;--spt:#e4e7eb;--task:#aab3bc;--taskk:#59636f}
-html.dark{--good:#3fa876;--goodk:#7fd3a8;--goodt:#213d30;--bl:#5b8def;--blt:#22314f;--warn:#d9892f;--warnk:#f0b36c;--warnt:#46311b;--sp:#a7b1bb;--spt:#333b43;--task:#66717b;--taskk:#c3cbd2}
-html:root,html [data-sc=trail]{--sheet:#f1f4f3;--now:#12171e;--nowk:#fff;--btn:#12171e;--btnk:#fff;--scs:#fff;--tile:#e6e9e8;--tilek:#12171e;--slot:#d4d7d7}
-html.dark:root,html.dark [data-sc=trail]{--sheet:#0f1412;--now:#f1f4f5;--nowk:#0f1412;--btn:#f1f4f5;--btnk:#0f1412;--scs:#1a201d;--tile:#2a302d;--tilek:#f1f4f5;--slot:#434846}
-html[data-theme-id=mountain],html [data-sc=mountain]{--sheet:#e8edf2;--now:#16283a;--nowk:#fff;--btn:#16283a;--btnk:#fff;--scs:#fff;--tile:#dde3e9;--tilek:#16283a;--slot:#cdd3da}
-html.dark[data-theme-id=mountain],html.dark [data-sc=mountain]{--sheet:#0d141b;--now:#f1f4f5;--nowk:#0d141b;--btn:#f1f4f5;--btnk:#0d141b;--scs:#18222c;--tile:#28313b;--tilek:#f1f4f5;--slot:#424a52}
-html[data-theme-id=beach],html [data-sc=beach]{--sheet:#faf3e6;--now:#0c3b4a;--nowk:#fff;--btn:#0c3b4a;--btnk:#fff;--scs:#fff;--tile:#eeeade;--tilek:#0c3b4a;--slot:#dbdbd2}
-html.dark[data-theme-id=beach],html.dark [data-sc=beach]{--sheet:#0b191e;--now:#f1f4f5;--nowk:#0b191e;--btn:#f1f4f5;--btnk:#0b191e;--scs:#152930;--tile:#25383e;--tilek:#f1f4f5;--slot:#3f5055}
-html[data-theme-id=city],html [data-sc=city]{--sheet:#ebecf0;--now:#23252d;--nowk:#fff;--btn:#23252d;--btnk:#fff;--scs:#fff;--tile:#e1e2e6;--tilek:#23252d;--slot:#d1d2d7}
-html.dark[data-theme-id=city],html.dark [data-sc=city]{--sheet:#101115;--now:#f1f4f5;--nowk:#101115;--btn:#f1f4f5;--btnk:#101115;--scs:#1c1e24;--tile:#2c2e33;--tilek:#f1f4f5;--slot:#45464b}
-html[data-theme-id=desert],html [data-sc=desert]{--sheet:#f8ece1;--now:#4a2416;--nowk:#fff;--btn:#4a2416;--btnk:#fff;--scs:#fff;--tile:#efe2d7;--tilek:#4a2416;--slot:#e1d2c7}
-html.dark[data-theme-id=desert],html.dark [data-sc=desert]{--sheet:#1a1310;--now:#f1f4f5;--nowk:#1a1310;--btn:#f1f4f5;--btnk:#1a1310;--scs:#291e19;--tile:#382e29;--tilek:#f1f4f5;--slot:#504642}
-html[data-theme-id=autumn],html [data-sc=autumn]{--sheet:#f3eee2;--now:#3b2230;--nowk:#fff;--btn:#3b2230;--btnk:#fff;--scs:#fff;--tile:#eae4d9;--tilek:#3b2230;--slot:#dbd3cb}
-html.dark[data-theme-id=autumn],html.dark [data-sc=autumn]{--sheet:#171214;--now:#f1f4f5;--nowk:#171214;--btn:#f1f4f5;--btnk:#171214;--scs:#261d21;--tile:#352d31;--tilek:#f1f4f5;--slot:#4d4649}
-html[data-theme-id=snow],html [data-sc=snow]{--sheet:#eaf3fb;--now:#0f3057;--nowk:#fff;--btn:#0f3057;--btnk:#fff;--scs:#fff;--tile:#dfe9f3;--tilek:#0f3057;--slot:#cedae6}
-html.dark[data-theme-id=snow],html.dark [data-sc=snow]{--sheet:#0b141e;--now:#f1f4f5;--nowk:#0b141e;--btn:#f1f4f5;--btnk:#0b141e;--scs:#162332;--tile:#263240;--tilek:#f1f4f5;--slot:#404b57}
+/* ================= name and mark ================= */
+.mk{flex:none;width:38px;height:38px}.mk rect{fill:var(--hb)}.mk path{fill:none;stroke-width:7;stroke-linecap:round}.mk .a{stroke:var(--hl)}.mk .b{stroke:var(--hg)}.mk circle{fill:#fff;stroke:var(--hb);stroke-width:2.500}
+.tr-nav b.bn,.bn.big{display:flex;align-items:center;gap:11px;font:650 20px/1.1 var(--display);letter-spacing:-.025em;color:var(--ink);white-space:nowrap}.bn small{display:block;font:500 13px/1.2 var(--body);letter-spacing:0;color:var(--muted);margin-top:2px}.tr-nav b.bn{margin-right:26px}
+.bn.big{font-size:27px;gap:15px;margin-bottom:30px}.bn.big .mk{width:58px;height:58px}.bn.big small{font-size:15.5px;margin-top:4px}
+.tr-ft{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px 44px;color:var(--muted)}.tr-ft p{margin:0;font-size:15px;line-height:1.45}.tr-ft b{color:var(--ink);font-weight:600}.tr .tr-kit{padding-bottom:36px}
+@media(max-width:1240px) and (min-width:701px){.tr-nav b.bn{margin-right:14px}.tr-nav .bn>span{display:none}}
+@media(max-width:700px){.tr-nav b.bn{font-size:19px;gap:10px;margin:0}.tr-nav .mk{width:36px;height:36px}.tr-ft{padding-bottom:110px}.tr .tr-kit{padding-bottom:26px}}
+/* ================= the look reaches every page: chart and calendar colors, small labels ================= */
+:root{--c4:color-mix(in srgb,var(--good) 55%,var(--bl));--c5:color-mix(in srgb,var(--bl) 60%,var(--warn));--c6:color-mix(in srgb,var(--good) 62%,var(--ink));--c7:color-mix(in srgb,var(--bl) 62%,var(--ink));--c8:color-mix(in srgb,var(--good) 55%,var(--surface));--c9:color-mix(in srgb,var(--bl) 55%,var(--surface));--bad:#b3362a}
+html.dark{--bad:#ee8b7e}
+html body #content .pk-tag.ok{background:var(--goodt)!important;color:var(--goodk)!important}
+html body #content .pxy-row i:not(:empty){color:var(--ink)!important;background:color-mix(in srgb,var(--c) calc(18% + var(--o)*24%),var(--surface))!important}
+html body #content button[aria-current]>span:first-child{background:var(--goodk)!important;color:var(--surface)!important}html body #content .pxp-gb em{color:var(--goodk)}
+.pay .cap{background:color-mix(in srgb,var(--good) 88%,#000)}
+/* ================= the looks: every look has its own full set of colors by day and by night (Adam, Dec 26). Made by looks.py.
+   The jobs stay the same in all of them: good = your money, bl = bills, warn = needs you, btn = the main button. ================= */
+html:root,html [data-sc=trail]{--good:#1c8f5a;--goodk:#17754a;--goodt:#dbede5;--bl:#2f6bd8;--blt:#e0e9f9;--warn:#d07a1c;--warnk:#925514;--warnt:#f7e7d6;--sp:#5e6166;--spt:#e5e5e6;--task:#a5a7aa;--taskk:#5e6166;--sheet:#eef4f0;--now:#12171e;--nowk:#fff;--btn:#12171e;--btnk:#fff;--scs:#fff;--tile:#e3e9e6;--tilek:#12171e;--slot:#d1d7d5}
+html.dark:root,html.dark [data-sc=trail]{--good:#3c9f71;--goodk:#9bcdb6;--goodt:#1a4632;--bl:#487ddd;--blt:#203a5d;--warn:#d3822a;--warnk:#e3af77;--warnt:#503c1d;--sp:#a8aba9;--spt:#373e3a;--task:#757a77;--taskk:#c6c8c6;--sheet:#0d1411;--now:#cde6db;--nowk:#0d1411;--btn:#cde6db;--btnk:#0d1411;--scs:#19211d;--tile:#29312d;--tilek:#f1f4f5;--slot:#424946}
+html[data-theme-id=mountain],html [data-sc=mountain]{--good:#6d5cb8;--goodk:#6958b1;--goodt:#e8e5f4;--bl:#1b8092;--blt:#ddecef;--warn:#c9741d;--warnk:#955615;--warnt:#f5e6d6;--sp:#6b697d;--spt:#e7e7ea;--task:#adabb6;--taskk:#6b697d;--sheet:#eeecf5;--now:#443e6c;--nowk:#fff;--btn:#443e6c;--btnk:#fff;--scs:#fff;--tile:#e4e2ec;--tilek:#262340;--slot:#d4d2dd}
+html.dark[data-theme-id=mountain],html.dark [data-sc=mountain]{--good:#8173c2;--goodk:#bdb5df;--goodt:#3a325c;--bl:#368f9f;--blt:#1e3e4f;--warn:#cc7c2b;--warnk:#dfac77;--warnt:#523628;--sp:#aaa9af;--spt:#3c3a48;--task:#797781;--taskk:#c7c6ca;--sheet:#110f1a;--now:#dfdbef;--nowk:#110f1a;--btn:#dfdbef;--btnk:#110f1a;--scs:#1f1c2d;--tile:#2f2c3c;--tilek:#f1f4f5;--slot:#474553}
+html[data-theme-id=beach],html [data-sc=beach]{--good:#0c8394;--goodk:#0a717f;--goodt:#d8ebee;--bl:#cc4a6c;--blt:#f7e4e9;--warn:#cb7a14;--warnk:#92580e;--warnt:#f6e7d5;--sp:#597980;--spt:#e4e9ea;--task:#a2b4b8;--taskk:#597980;--sheet:#fbf1dc;--now:#0c5464;--nowk:#fff;--btn:#0c5464;--btnk:#fff;--scs:#fff;--tile:#efe8d4;--tilek:#0b3a44;--slot:#dcd9c8}
+html.dark[data-theme-id=beach],html.dark [data-sc=beach]{--good:#2e94a3;--goodk:#a1cfd6;--goodt:#0f4851;--bl:#d2607e;--blt:#513444;--warn:#ce8222;--warnk:#e0af72;--warnt:#494127;--sp:#a5aeb0;--spt:#30454a;--task:#707f82;--taskk:#c4cacb;--sheet:#08181c;--now:#cae4e7;--nowk:#08181c;--btn:#cae4e7;--btnk:#08181c;--scs:#11292f;--tile:#22383e;--tilek:#f1f4f5;--slot:#3c5054}
+html[data-theme-id=city],html [data-sc=city]{--good:#4756d2;--goodk:#4756d2;--goodt:#e2e4f8;--bl:#b43a83;--blt:#f4e1ec;--warn:#cc7517;--warnk:#935411;--warnt:#f6e6d5;--sp:#67696f;--spt:#e6e7e8;--task:#aaabae;--taskk:#67696f;--sheet:#e9eaee;--now:#1f222b;--nowk:#fff;--btn:#1f222b;--btnk:#fff;--scs:#fff;--tile:#dfe0e4;--tilek:#1f222b;--slot:#cfd0d5}
+html.dark[data-theme-id=city],html.dark [data-sc=city]{--good:#616ed8;--goodk:#acb3eb;--goodt:#2b3160;--bl:#bd5292;--blt:#502846;--warn:#cf7d25;--warnk:#e0ac74;--warnt:#513822;--sp:#a9aaad;--spt:#3a3b42;--task:#77787d;--taskk:#c6c7c9;--sheet:#0f1014;--now:#d7daf5;--nowk:#0f1014;--btn:#d7daf5;--btnk:#0f1014;--scs:#1c1e26;--tile:#2c2e35;--tilek:#f1f4f5;--slot:#45464d}
+html[data-theme-id=desert],html [data-sc=desert]{--good:#22806c;--goodk:#1f7361;--goodt:#dcebe7;--bl:#7d4c9e;--blt:#ece4f0;--warn:#c4760e;--warnk:#91570a;--warnt:#f4e6d4;--sp:#846a61;--spt:#ebe7e5;--task:#baaca6;--taskk:#846a61;--sheet:#fae8d8;--now:#783a25;--nowk:#fff;--btn:#783a25;--btnk:#fff;--scs:#fff;--tile:#f1dece;--tilek:#4a2416;--slot:#e3cfbf}
+html.dark[data-theme-id=desert],html.dark [data-sc=desert]{--good:#419281;--goodk:#9bc6bd;--goodt:#293f33;--bl:#8d61aa;--blt:#482d44;--warn:#c87e1c;--warnk:#dcad6e;--warnt:#5a3814;--sp:#afa9a6;--spt:#473a34;--task:#807773;--taskk:#cac6c5;--sheet:#1b110c;--now:#cee3df;--nowk:#1b110c;--btn:#cee3df;--btnk:#1b110c;--scs:#2c1d16;--tile:#3b2d26;--tilek:#f1f4f5;--slot:#524640}
+html[data-theme-id=autumn],html [data-sc=autumn]{--good:#697a1b;--goodk:#5e6e18;--goodt:#e7eadb;--bl:#99406f;--blt:#f0e2e9;--warn:#cf691b;--warnk:#9d5015;--warnt:#f6e4d6;--sp:#7a6972;--spt:#e9e7e8;--task:#b5abb0;--taskk:#7a6972;--sheet:#f4ecd8;--now:#553142;--nowk:#fff;--btn:#553142;--btnk:#fff;--scs:#fff;--tile:#ebe2d0;--tilek:#3b2230;--slot:#dcd2c2}
+html.dark[data-theme-id=autumn],html.dark [data-sc=autumn]{--good:#7e8d3b;--goodk:#b9c296;--goodt:#3e3c1e;--bl:#a55780;--blt:#4e283a;--warn:#d27229;--warnk:#e2a576;--warnt:#5a331e;--sp:#ada9aa;--spt:#443a3c;--task:#7e7779;--taskk:#c9c6c7;--sheet:#17100f;--now:#dee2cd;--nowk:#17100f;--btn:#dee2cd;--btnk:#17100f;--scs:#281c1f;--tile:#372c2f;--tilek:#f1f4f5;--slot:#4f4547}
+html[data-theme-id=snow],html [data-sc=snow]{--good:#1d7cc4;--goodk:#196ba9;--goodt:#dbeaf6;--bl:#a83e74;--blt:#f2e2ea;--warn:#c8751c;--warnk:#945715;--warnt:#f5e6d6;--sp:#5c728d;--spt:#e5e8ed;--task:#a4b0bf;--taskk:#5c728d;--sheet:#e4f0fb;--now:#214b81;--nowk:#fff;--btn:#214b81;--btnk:#fff;--scs:#fff;--tile:#d9e6f3;--tilek:#0f3057;--slot:#c8d7e6}
+html.dark[data-theme-id=snow],html.dark [data-sc=snow]{--good:#3d8ecc;--goodk:#a3cae7;--goodt:#174268;--bl:#b25585;--blt:#462d4d;--warn:#cb7d2a;--warnk:#deac77;--warnt:#4a3c30;--sp:#a6acb4;--spt:#334053;--task:#727c88;--taskk:#c4c8ce;--sheet:#091422;--now:#cde2f2;--nowk:#091422;--btn:#cde2f2;--btnk:#091422;--scs:#142439;--tile:#243347;--tilek:#f1f4f5;--slot:#3e4b5d}
 /* the look picker */
 .th-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
 .th-card[data-sc]{padding:0;gap:0;border:0;border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line);align-items:stretch;text-align:left}.th-card[data-sc]:hover{transform:none;box-shadow:0 0 0 2px var(--muted)}.th-card[data-sc].on{box-shadow:0 0 0 3px var(--now)}
