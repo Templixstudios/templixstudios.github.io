@@ -7262,12 +7262,13 @@ html body input[type=checkbox]:checked{background-color:var(--btn)!important;bor
 /* phone: a question's buttons run under the amount too, whatever its width */
 @media(max-width:700px){.it.warn:has(.tr-bt)>.tx{display:contents}.it.warn:has(.tr-bt)>:is(time,strong){grid-row:1}.it.warn:has(.tr-bt)>time{grid-column:1}.it.warn:has(.tr-bt)>strong{grid-column:4}.it.warn:has(.tr-bt)>.cap{grid-column:2;grid-row:1/span 3}.it.warn:has(.tr-bt)>.tx>:not(.tr-bt){grid-column:3}.tr .it.warn>.tx>.tr-bt{grid-column:3/-1;margin-right:0}}
 /* ================= the main number: one dark panel, a dial with ticks and a knob, three facts under it ================= */
-:root{--hb:color-mix(in srgb,var(--now) 84%,#000);--hi:#fff;--hm:rgba(255,255,255,.74);--hl:rgba(255,255,255,.17);--hg:#4cc38a;--hw:#f0a24a}
-html.dark:root{--hb:var(--tile)}
+:root{--hb:#27634c;--hi:#fff;--hm:rgba(255,255,255,.86);--hl:rgba(255,255,255,.22);--hg:#8fe3b8;--hw:#ffc078}
+html[data-theme-id=trail]{--hb:#27634c}html.dark[data-theme-id=trail]{--hb:#24473a}html[data-theme-id=mountain]{--hb:#355873}html.dark[data-theme-id=mountain]{--hb:#29425a}html[data-theme-id=beach]{--hb:#1f5f86}html.dark[data-theme-id=beach]{--hb:#1d4663}html[data-theme-id=city]{--hb:#4c515e}html.dark[data-theme-id=city]{--hb:#3a3f4a}html[data-theme-id=desert]{--hb:#80462f}html.dark[data-theme-id=desert]{--hb:#573325}html[data-theme-id=autumn]{--hb:#6d3f55}html.dark[data-theme-id=autumn]{--hb:#4e3040}html[data-theme-id=snow]{--hb:#2f5b98}html.dark[data-theme-id=snow]{--hb:#26446f}
+html.dark:root:not([data-theme-id]){--hb:#24473a}
 html .nm{background:var(--hb);color:var(--hi);padding:26px 26px 22px}
 .nm .tr-hero,.tr .nm h2,.nm .gn b{color:var(--hi)!important}.nm :is(p,.gn),.nm .mo-l{color:var(--hm)!important}
 .nm .gauge{stroke:var(--hl);stroke-width:15}.nm .gauge .v{stroke:var(--hg)}.nm .gauge.wa{stroke:var(--hl)}.nm .gauge.wa .v{stroke:var(--hw)}
-.gauge .t{stroke-width:2;stroke:rgba(255,255,255,.26)}.gauge .t.on{stroke:var(--hg)}.gauge.wa .t.on{stroke:var(--hw)}
+.gauge .t{stroke-width:2;stroke:rgba(255,255,255,.32)}.gauge .t.on{stroke:var(--hg)}.gauge.wa .t.on{stroke:var(--hw)}
 .kn{transform-origin:150px 150px}.kn circle{fill:#fff;stroke:var(--hb);stroke-width:5}
 .nm .gn{top:27%}
 .hs{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;border-top:1px solid var(--hl);padding-top:16px}.hs>div{display:flex;flex-direction:column-reverse;padding:0 6px}.hs>div+div{border-left:1px solid var(--hl)}.hs :is(dt,dd){margin:0}.hs dd{font:600 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--hi)}.hs dt{font-size:14.5px;color:var(--hm);white-space:nowrap}
