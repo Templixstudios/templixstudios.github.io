@@ -6157,6 +6157,8 @@ px-l.pxl-tag{position:fixed;z-index:2147483000;opacity:1;padding:4px 9px;border-
 .pxd .f button{height:40px;padding:0 12px;font-weight:700}
 .pxd button:focus-visible{outline:2px solid var(--ink,#222);outline-offset:1px}
 @media(hover:hover){.pxd button:not(.s):not(:disabled):hover{background:color-mix(in srgb,var(--ink,#222) 9%,transparent)}}
+/* the name is placed from the box right around it, so a page that slides in can't leave it behind */
+:where(:has(>px-l)){position:relative}
 </style>
 <script id="px-fields-js">
 (function(){
@@ -6217,6 +6219,8 @@ function scan(){
   var m=put.map(function(q){ var a=q[0].el.getBoundingClientRect(), b=q[0].box.getBoundingClientRect(), c=getComputedStyle(q[0].box), x=q[1].getBoundingClientRect(), k=q[0].box===q[1];
     var pl=k?parseFloat(c.paddingLeft)+parseFloat(c.borderLeftWidth)+(q[1].tagName==='SELECT'&&parseFloat(c.paddingLeft)<9?4:0):Math.min(parseFloat(c.paddingLeft)+parseFloat(c.borderLeftWidth),x.left-b.left)||12; return [b.left-a.left+pl,b.top-a.top+5,b.width-pl-8]; });
   put.forEach(function(q,i){ var s=q[0].el.style; s.left=m[i][0]+'px'; s.top=m[i][1]+'px'; s.maxWidth=Math.max(20,m[i][2])+'px'; });
+  /* while the page slides in, places are measured from the moving part, so measure again when it stops */
+  if(put.length&&document.getAnimations) document.getAnimations().forEach(function(a){ var t=a.effect&&a.effect.target; if(a.__pxl||a.playState!=='running'||!t||!t.querySelector||!(a.effect.getComputedTiming().endTime<5000)||!t.querySelector('px-l')) return; a.__pxl=1; a.finished.then(soon,soon); });
   mo.takeRecords();
 }
 var raf=0, tm=0; function soon(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; scan(); }); clearTimeout(tm); tm=setTimeout(scan,320); }
