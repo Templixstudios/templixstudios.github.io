@@ -3320,7 +3320,7 @@ td:has(>.pxr){white-space:nowrap;width:1%}
     var G = [['Overdue', -1e9, -1], ['Today', 0, 0], ['Next 7 days', 1, 7], ['Next 30 days', 8, 30], ['Later', 31, 1e9]];
     var html = G.map(function(g){ var L = items.filter(function(it){ var dd = Math.round((it.d - t0) / 864e5); return dd >= g[1] && dd <= g[2]; }); if (!L.length) return '';
       return '<div class="pxg-grp' + (g[0] === 'Overdue' ? ' late' : '') + '"><div class="pxf-h"><b>' + P.esc(T(a, g[0])) + '</b><span>' + L.length + '</span></div><div class="pxf-card">' + L.slice(0, 40).map(function(it){ var dd = Math.round((it.d - t0) / 864e5);
-        return '<button type="button" class="pxg-i" data-go="' + it.s.id + '" data-q="' + P.esc(it.t) + '"><span class="pxg-dt"><b>' + it.d.getDate() + '</b><small>' + P.esc(it.d.toLocaleDateString(undefined, { month: 'short' })) + '</small></span><span class="pxg-t"><b>' + P.esc(it.t) + '</b><small><i style="background:' + hue(it.si) + '"></i>' + P.esc(secLab(a, it.s)) + ' · ' + P.esc(dd < 0 ? (dd === -1 ? T(a, 'yesterday') : (dd === -1 ? T(a, 'yesterday') : (dd === -1 ? T(a, 'yesterday') : (dd === -1 ? T(a, 'yesterday') : (dd === -1 ? T(a, 'yesterday') : (dd === -1 ? T(a, 'yesterday') : (-dd) + ' ' + T(a, 'days ago'))))))) : dd === 0 ? T(a, 'today') : dd === 1 ? T(a, 'tomorrow') : T(a, 'in') + ' ' + dd + ' ' + T(a, 'days')) + '</small></span>' + (it.m ? '<em>' + a.money(it.m) + '</em>' : '') + '</button>'; }).join('') + '</div></div>'; }).join('');
+        return '<button type="button" class="pxg-i" data-go="' + it.s.id + '" data-q="' + P.esc(it.t) + '"><span class="pxg-dt"><b>' + it.d.getDate() + '</b><small>' + P.esc(it.d.toLocaleDateString(undefined, { month: 'short' })) + '</small></span><span class="pxg-t"><b>' + P.esc(it.t) + '</b><small><i style="background:' + hue(it.si) + '"></i>' + P.esc(secLab(a, it.s)) + ' · ' + P.esc(dd < 0 ? (dd === -1 ? T(a, 'yesterday') : (-dd) + ' ' + T(a, 'days ago')) : dd === 0 ? T(a, 'today') : dd === 1 ? T(a, 'tomorrow') : T(a, 'in') + ' ' + dd + ' ' + T(a, 'days')) + '</small></span>' + (it.m ? '<em>' + a.money(it.m) + '</em>' : '') + '</button>'; }).join('') + '</div></div>'; }).join('');
     P.page(a, s, '<div class="pxg">' + (html || '<div class="pxf-card"><p class="pxf-empty">' + P.esc(T(a, 'Nothing coming up. Anything you add with a date will appear here, soonest first.')) + '</p></div>') + '</div>');
     a.content.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ a.go(b.getAttribute('data-go'), b.getAttribute('data-q')); }; });
   });
@@ -4229,7 +4229,7 @@ function roll(D){ var b=api.content.querySelector('[data-num]'), to=+b.getAttrib
 /* tap a day or a savings goal: a small card beside it */
 function closeCard(){ var c=document.querySelector('.tr-card'); if(c) c.remove(); }
 function card(btn,html,wireIt){ closeCard(); var sc=api.content.querySelector('.bd-b'), r=btn.getBoundingClientRect(), s=sc.getBoundingClientRect(), d=document.createElement('div');
-  d.className='tr-card'; d.setAttribute('role','dialog'); d.innerHTML='<button type="button" class="x" aria-label="Close">×</button>'+html; sc.appendChild(d);
+  d.className='tr-card'; d.setAttribute('role','dialog'); d.innerHTML='<button type="button" class="x" aria-label="Close">×</button>'+html; sc.appendChild(d); /* on small screens .bd-b has no box of its own */ s=(d.offsetParent||sc).getBoundingClientRect();
   var w=d.offsetWidth, h=d.offsetHeight, x=K.clamp(r.left-s.left+r.width/2-w/2,12,s.width-w-12), y=r.top-s.top-h-14; if(r.top-h-14<8) y=r.bottom-s.top+14; d.style.left=x+'px'; d.style.top=y+'px';
   d.querySelector('.x').onclick=function(){ closeCard(); btn.focus(); }; d.onkeydown=function(e){ if(e.key==='Escape'){ closeCard(); btn.focus(); } }; wireIt&&wireIt(d); var fb=d.querySelector('.b1,.x'); if(fb) try{ fb.focus({preventScroll:true}); }catch(e){} }
 function dayCard(D,btn){ var iso=btn.getAttribute('data-day'), st=D.st, B=D.c.B.filter(function(b){ return b.d===iso; }), end=iso===D.p.e, sp=D.c.sp.filter(function(r){ return r.date===iso; }), t=sp.reduce(function(a,r){ return a+n(r.amt); },0);
@@ -7491,6 +7491,8 @@ px-l.pxl-tag{position:fixed;z-index:2147483000;opacity:1;padding:4px 9px;border-
 .pxd .f button{height:40px;padding:0 12px;font-weight:700}
 .pxd button:focus-visible{outline:2px solid var(--ink,#222);outline-offset:1px}
 @media(hover:hover){.pxd button:not(.s):not(:disabled):hover{background:color-mix(in srgb,var(--ink,#222) 9%,transparent)}}
+/* the name is placed from the box right around it, so a page that slides in can't leave it behind */
+:where(:has(>px-l)){position:relative}
 </style>
 <script id="px-fields-js">
 (function(){
@@ -7551,6 +7553,8 @@ function scan(){
   var m=put.map(function(q){ var a=q[0].el.getBoundingClientRect(), b=q[0].box.getBoundingClientRect(), c=getComputedStyle(q[0].box), x=q[1].getBoundingClientRect(), k=q[0].box===q[1];
     var pl=k?parseFloat(c.paddingLeft)+parseFloat(c.borderLeftWidth)+(q[1].tagName==='SELECT'&&parseFloat(c.paddingLeft)<9?4:0):Math.min(parseFloat(c.paddingLeft)+parseFloat(c.borderLeftWidth),x.left-b.left)||12; return [b.left-a.left+pl,b.top-a.top+5,b.width-pl-8]; });
   put.forEach(function(q,i){ var s=q[0].el.style; s.left=m[i][0]+'px'; s.top=m[i][1]+'px'; s.maxWidth=Math.max(20,m[i][2])+'px'; });
+  /* while the page slides in, places are measured from the moving part, so measure again when it stops */
+  if(put.length&&document.getAnimations) document.getAnimations().forEach(function(a){ var t=a.effect&&a.effect.target; if(a.__pxl||a.playState!=='running'||!t||!t.querySelector||!(a.effect.getComputedTiming().endTime<5000)||!t.querySelector('px-l')) return; a.__pxl=1; a.finished.then(soon,soon); });
   mo.takeRecords();
 }
 var raf=0, tm=0; function soon(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; scan(); }); clearTimeout(tm); tm=setTimeout(scan,320); }
