@@ -4095,10 +4095,10 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
   window.PX_KINDS.box=function(sec,api){ var st=api.state, t=api.t, R=recipes(st), q=window.__mpQ||'', tg=window.__mpTag||'', open=window.__mpRec||''; window.__mpRec='';
     var all={}; R.forEach(function(r){ tags(r).forEach(function(x){ all[x]=1; }); });
     var F=R.filter(function(r){ return (!q||(r.name+' '+r.ingredients+' '+r.tags).toLowerCase().indexOf(q.toLowerCase())>-1)&&(!tg||tags(r).indexOf(tg)>-1); });
-    var html=K.head(api,'Recipe box','Your recipes as cards. Search by name or ingredient, filter by tag, and tap a card to see everything. Add or edit recipes on the Recipes list.',[[R.length,'Recipes'],[R.filter(function(r){ return r.fav; }).length,'Favourites']]);
+    var html=K.head(api,'Recipe box','Your recipes as cards. Search by name or ingredient, filter by tag, and tap a card to see everything. Add or edit recipes on the Recipes list.',[[R.length,'Recipes'],[R.filter(function(r){ return r.fav; }).length,'Favorites']]);
     var bar='<div class="mp-sbar"><input type="search" placeholder="'+ET('Search recipes or ingredients…')+'" value="'+esc(q)+'" data-q><div class="mp-tagf"><button class="bp-mp'+(tg?'':' on')+'" data-tag="">'+ET('All')+'</button>'+Object.keys(all).sort().map(function(x){ return '<button class="bp-mp'+(x===tg?' on':'')+'" data-tag="'+esc(x)+'">'+esc(x)+'</button>'; }).join('')+'</div></div>';
     var cards=F.map(function(r){ var i=(st.data.recipes||[]).indexOf(r); return '<details class="mp-rc"'+(open&&open===r.name?' open':'')+' data-name="'+esc(r.name)+'"><summary><span class="mp-ct">'+ET(r.meal||'Dinner')+(r.fav?' · ★':'')+'</span><b>'+esc(r.name)+'</b><span class="mp-cm">'+(r.time?esc(r.time)+' '+ET('min')+' · ':'')+ET('serves')+' '+esc(r.serves||'–')+(r.rating?' · '+esc(r.rating):'')+'</span><span class="mp-tags">'+tags(r).map(function(x){ return '<span class="pk-tag">'+esc(x)+'</span>'; }).join('')+'</span></summary>'
-      +'<div class="mp-rcb"><div><span class="pk-lab">'+ET('Ingredients')+'</span><ul class="mp-ing">'+ingr(r).map(function(x){ var sp=split(x); return '<li><b>'+esc(sp.q)+'</b> '+esc(sp.name)+'</li>'; }).join('')+'</ul></div><div><span class="pk-lab">'+ET('Method')+'</span><p>'+esc(r.method||t('Add the method on the Recipes list.'))+'</p>'+(r.source?'<p class="pk-muted">'+ET('Source')+': '+esc(r.source)+'</p>':'')+'<div class="mp-rca"><button class="pk-btn sm" data-tonight="'+i+'">'+ET('Cook tonight')+'</button><button class="pk-btn sm ghost" data-fav="'+i+'">'+(r.fav?ET('Unfavourite'):ET('Favourite'))+'</button><button class="pk-btn sm ghost" data-goto="recipes">'+ET('Edit')+'</button></div></div></div></details>'; }).join('');
+      +'<div class="mp-rcb"><div><span class="pk-lab">'+ET('Ingredients')+'</span><ul class="mp-ing">'+ingr(r).map(function(x){ var sp=split(x); return '<li><b>'+esc(sp.q)+'</b> '+esc(sp.name)+'</li>'; }).join('')+'</ul></div><div><span class="pk-lab">'+ET('Method')+'</span><p>'+esc(r.method||t('Add the method on the Recipes list.'))+'</p>'+(r.source?'<p class="pk-muted">'+ET('Source')+': '+esc(r.source)+'</p>':'')+'<div class="mp-rca"><button class="pk-btn sm" data-tonight="'+i+'">'+ET('Cook tonight')+'</button><button class="pk-btn sm ghost" data-fav="'+i+'">'+(r.fav?ET('Unfavorite'):ET('Favorite'))+'</button><button class="pk-btn sm ghost" data-goto="recipes">'+ET('Edit')+'</button></div></div></div></details>'; }).join('');
     api.content.innerHTML=html+'<div class="dx bp pk mp pk-grid"><div class="dcard dx-card c12">'+bar+(F.length?'<div class="mp-rcs">'+cards+'</div>':K.empty(R.length?'No recipes match.':'Add your first recipe.','recipes','Add a recipe'))+'</div></div>'; K.wire(api);
     var c=api.content, qi=c.querySelector('[data-q]'); qi.oninput=function(){ window.__mpQ=qi.value; clearTimeout(window.__mpT); window.__mpT=setTimeout(function(){ api.renderActive(); var x=api.content.querySelector('[data-q]'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },250); };
     c.querySelectorAll('[data-tag]').forEach(function(b){ b.onclick=function(){ window.__mpTag=b.getAttribute('data-tag'); api.renderActive(); }; });
@@ -4141,7 +4141,7 @@ for(var l in B){ window.__I18N__[l]=window.__I18N__[l]||{}; if(window.__I18N__[l
       {id:'list',name:'Shopping list',what:'Your list by aisle with tick boxes, amounts and space for extras.',
         build:function(){ var a=A(), st=a.state, by={}; shopL(st).filter(function(r){ return !r.got; }).forEach(function(r){ (by[r.aisle||'Other']=by[r.aisle||'Other']||[]).push(r); });
           return head('Shopping list',wk(a))+'<div class="mp-pcols">'+AISLES.filter(function(x){ return by[x]; }).map(function(x){ return '<div><h3>'+a.esc(a.t(x))+'</h3><ul>'+by[x].map(function(r){ return '<li>'+K.box()+a.esc(r.item)+(r.qty?' <em>'+a.esc(r.qty)+'</em>':'')+'</li>'; }).join('')+'</ul></div>'; }).join('')+'<div><h3>'+a.esc(a.t('Extras'))+'</h3><ul>'+[1,2,3,4,5].map(function(){ return '<li>'+K.box()+'</li>'; }).join('')+'</ul></div></div>'; }},
-      {id:'cards',name:'Recipe cards',what:'Your favourite recipes as cards with ingredients and method. Print and keep them in the kitchen.',
+      {id:'cards',name:'Recipe cards',what:'Your favorite recipes as cards with ingredients and method. Print and keep them in the kitchen.',
         build:function(){ var a=A(), st=a.state, R=recipes(st).filter(function(r){ return r.fav; }); if(!R.length) R=recipes(st); return head('Recipe cards',R.length+' '+a.t('recipes'))+R.map(function(r){ return '<div class="mp-pcard"><h2>'+a.esc(r.name)+'</h2><p class="pd-meta">'+a.esc([a.t(r.meal||''),r.time?r.time+' '+a.t('min'):'',r.serves?a.t('serves')+' '+r.serves:'',tags(r).join(', ')].filter(Boolean).join(' · '))+'</p><div class="mp-pc2"><ul>'+ingr(r).map(function(x){ return '<li>'+a.esc(x)+'</li>'; }).join('')+'</ul><p>'+a.esc(r.method||'')+'</p></div></div>'; }).join(''); }},
       {id:'pantry',name:'Pantry check',what:'Everything in the cupboards, fridge and freezer, with levels and use-by dates.',
         build:function(){ var a=A(), st=a.state; return head('Pantry check',K.dyear(K.today()))+a.tbl(['Item','Where','How much','Use by','Check'],(st.data.pantry||[]).filter(function(r){ return String(r.item||'').trim(); }).map(function(r){ return [r.item,a.t(r.where||''),a.t(r.level||''),K.ok(r.useby)?K.dmini(r.useby):'',window.PX_CALC.pantryCheck(r)]; })); }},
@@ -4271,13 +4271,13 @@ window.TEMPLATES.meal = {
         {k:'ingredients',h:'Ingredients',type:'text',w:360},
         {k:'method',h:'Method',type:'text',w:300},
         {k:'source',h:'Source or link',type:'text',w:150},
-        {k:'fav',h:'Favourite',type:'check'},
+        {k:'fav',h:'Favorite',type:'check'},
         {k:'rating',h:'Rating',type:'select',options:['★★★★★','★★★★','★★★','★★','★'],w:110}
       ],
       seed:[],
       summary:[
         {label:'Recipes', value:{agg:'count'}},
-        {label:'Favourites', value:{agg:'count',where:{field:'fav',eq:true}}},
+        {label:'Favorites', value:{agg:'count',where:{field:'fav',eq:true}}},
         {label:'Average time', value:{agg:'fn',fn:'avgTime'}}
       ]
     },
@@ -6620,4 +6620,77 @@ document.addEventListener('touchend',function(){ end(false); }); document.addEve
 .home.dx{grid-auto-flow:row dense}
 .hmi.did b{text-decoration:line-through;opacity:.6}
 @media(max-width:700px){.hmi.ed>select{flex:0 0 auto;max-width:136px;margin-left:0}.hmi.ed>input[type=number]{flex:0 0 84px;width:84px;margin-left:0}.hmi.ed .x{min-width:120px}.hmi.ed>input[type=text],.hmi.ed>input[type=date]{flex:1 1 100%;margin-left:0}}@media(max-width:700px){.mp-cell{hyphens:auto;overflow-wrap:normal!important;word-break:normal!important}}</style><!--/px-helpers-css-->
+<!--px-std--><style id="px-std-css">
+/* px-std: readable text and finger-sized controls (Jan 2027) */
+html body .sidebar .nav-group{color:color-mix(in srgb,var(--on-primary,#fff) 84%,transparent)!important}
+html body .sidebar .nav-item.active{background:color-mix(in srgb,var(--on-primary,#fff) 11%,transparent)!important}
+html body .sidebar.collapsed .nav-group{color:transparent!important}
+html body .sidebar :is(.brand small,.save-hint,.save-hint span,.save-hint .linkbtn,.save-state:not(.pxu-ok)){color:color-mix(in srgb,var(--on-primary,#fff) 90%,transparent)!important}
+.pxf-badge:not(.on){opacity:1!important}
+.pxf-badge:not(.on) b{color:var(--muted)!important}
+.pxf-badge:not(.on) svg{opacity:.55}
+.pxc-i.done{opacity:1!important}
+.rowdel,.pxr button{opacity:.75!important}
+tr:hover .rowdel,tr:hover .pxr button,.rowdel:focus-visible,.pxr button:focus-visible{opacity:1!important}
+#content .rowdel{line-height:0!important;-webkit-text-fill-color:transparent;align-content:center}
+.save-hint,.save-hint .linkbtn,.pxf-badge small,.chip span,.pxg-dt small,.pxc-d small,.linkbtn,.pk-bc .pk-bv,.dx-donut-c>span,.pxn-d small,.pxm-card>span{font-size:max(11.5px,1em)}
+.save-hint,.pxf-badge small,.chip span,.pxg-dt small,.pk-bc .pk-bv,.dx-donut-c>span{font-size:11.5px!important}
+[data-pxk]:not(#x#x):not(:hover){color:var(--pxk)!important}
+.pxk-i{display:inline-grid;vertical-align:-.16em;margin:0 .3em 0 .1em}.pxk-i svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:720px){
+#content :is(select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),.addbtn,.page-cta-btn,.dx-btn,.pk-btn,.sbc-act,.bp-mp,.bp-log,.pxbt-btn,.pxbt-chip,.bk-all,.pt-ck,.pt-ti),#content .pxs-more button,#content .pxs-pager button{min-height:44px!important}
+#content .pxs-pager button{min-width:44px}
+.topbar .tb-actions>.btn{min-width:44px}
+.sidebar .save-hint .linkbtn,#content :is(.pxbt-link,.pxu-top,.pxs-title>.linkbtn){position:relative}
+.sidebar .save-hint .linkbtn::after,#content :is(.pxbt-link,.pxu-top,.pxs-title>.linkbtn)::after{content:"";position:absolute;inset:-13px -8px}
+#content :is(.selcol,.pxs-all,.chk) input[type=checkbox]{width:24px;height:24px}
+#content :is(.pxc-top,.pxy-top)>button{min-width:44px;min-height:44px}
+#content .accent-sw{width:44px;height:44px}
+#content .pxr button{width:36px!important;height:44px!important}
+#content .rowdel{width:40px!important;height:44px!important}
+#content :is(.dx-link,.pxp-nudge>button,.gj-add>button){min-height:44px}
+}
+@media (max-width:640px){
+#content .pxc-d .pxc-i{font-size:0!important;height:8px!important;min-height:0!important;padding:0!important;color:transparent!important}
+}
+@media (pointer:coarse) and (min-width:721px){
+#content :is(.pxr button,.rowdel,.dx-link,.pxc-top>button,.pxy-top>button){position:relative}
+#content :is(.rowdel,.dx-link,.pxc-top>button,.pxy-top>button)::after{content:"";position:absolute;inset:-7px -2px}
+}
+</style>
+<script id="px-std-js">
+/* keeps every label readable in every color theme: nudges only text that is too faint for its background */
+(function(){try{
+var P=function(c){var m=c.match(/rgba?\(([^)]+)\)/),a;if(m){a=m[1].split(/[ ,\/]+/).map(Number);return[a[0],a[1],a[2],a[3]===undefined?1:a[3]]}m=c.match(/color\(srgb ([^)]+)\)/);if(m){a=m[1].split(/[ \/]+/).map(Number);return[a[0]*255,a[1]*255,a[2]*255,a[3]===undefined?1:a[3]]}return null},
+L=function(c){var f=[0,1,2].map(function(i){var v=c[i]/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*f[0]+.7152*f[1]+.0722*f[2]},
+M=function(a,b,t){return[0,1,2].map(function(i){return a[i]*t+b[i]*(1-t)})},
+R=function(a,b){a=L(a);b=L(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+function fix(){
+ var old=document.querySelectorAll('[data-pxk]'),i;for(i=0;i<old.length;i++){old[i].removeAttribute('data-pxk');old[i].style.removeProperty('--pxk')}
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),seen=new Set(),bg=new Map(),out=[],n;
+ function back(e){if(!e)return{c:[255,255,255],o:1};var g=bg.get(e);if(g!==undefined)return g;var s=getComputedStyle(e),p;
+  if(s.backgroundImage!=='none'){bg.set(e,null);return null}
+  var b=P(s.backgroundColor)||[0,0,0,0];if(b[3]>=1)g={c:b.slice(0,3),o:1};else{p=back(e.parentElement);g=p&&{c:b[3]>0?M(b,p.c,b[3]):p.c,o:p.o}}
+  if(g)g={c:g.c,o:g.o*parseFloat(s.opacity)};bg.set(e,g);return g}
+ while(n=w.nextNode()){if(!/\S/.test(n.nodeValue))continue;var e=n.parentElement;if(!e||seen.has(e))continue;seen.add(e);
+  if(e.closest('svg,script,style,noscript,option,[disabled],[aria-disabled=true],.sr-only'))continue;if(!e.offsetWidth&&!e.getClientRects().length)continue;
+  var s=getComputedStyle(e),z=parseFloat(s.fontSize);if(!z)continue;var b=back(e);if(!b)continue;var f=P(s.color);if(!f||!f[3])continue;
+  var big=z>=24||z>=18.6&&+s.fontWeight>=700,need=big?3.05:4.6,a=f[3]*b.o,v=M(f,b.c,a);if(R(v,b.c)>=need-.1)continue;
+  var d=L(v)>=L(b.c),ends=d?[[255,255,255],[20,20,20]]:[[20,20,20],[255,255,255]],hit=null;
+  for(var k=0;k<2&&!hit;k++){if(k&&R(M(ends[0],b.c,b.o),b.c)>=3.2){hit=ends[0];break}for(var t=.1;t<=1.001;t+=.1){var c=M(ends[k],f,t);if(R(M(c,b.c,b.o),b.c)>=need){hit=c;break}}}
+  if(!hit)hit=ends[0];out.push([e,'rgb('+hit.map(Math.round).join(',')+')'])}
+ for(i=0;i<out.length;i++){out[i][0].style.setProperty('--pxk',out[i][1]);out[i][0].setAttribute('data-pxk','')}
+}
+
+/* line icons in place of emoji in the planner's own labels; anything a buyer typed or picked is left alone */
+var IC={"🎂":"M4 21h16M5 21v-8h14v8M5 16c2 0 2 1.5 3.5 1.5S10 16 12 16s2 1.5 3.5 1.5S17 16 19 16M12 13V9M12 5.5v.1","🍽":"M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5s1-6 3-6z","🔧":"M14.5 6.5a4 4 0 0 1 5-3.9l-2.6 2.6 1.9 1.9 2.6-2.6a4 4 0 0 1-5.3 5L7.5 18.1a2 2 0 0 1-2.8-2.8l8.6-8.6","🛏":"M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-8v5M6.5 11.5v.1","💊":"M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7zM7 10l7 7","🔥":"M12 3c1 4 5 5.5 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.700 2C11.500 9 10.500 6 12 3z","🎨":"M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.300-2.500-.800-1.300 0-2.500 1.700-2.500h2.500A3.500 3.500 0 0 0 21 12.500C21 7 17 3 12 3zM7.500 11.500v.1M10 7.500v.1M15 7.500v.1","👑":"M4 18h16M4 15l-1-9 5 4 4-6 4 6 5-4-1 9z"},WH='.cc-bp,.cc-sub span,.cc-pf span,.fp-bd,.fp-wn em,.fp-wn small,.fp-wd small,.pxu-sc>small,.ft-ev>i,.fb-eqi,.gt-p small,.gt-p>span,.hl-rf,.hl-flr,.hl-fp,.dcard>.pk-btn,.dcard>.pk-btn.ghost,.rn-pc,.lp-hc>em,.lp-ring>i';
+function icons(){var L=document.querySelectorAll(WH),i,n,m;for(i=0;i<L.length;i++)for(n=L[i].firstChild;n;n=n.nextSibling)if(n.nodeType===3&&(m=n.nodeValue.match(/^(\s*\d*)(\p{Extended_Pictographic})\uFE0F?\s?([\s\S]*)$/u))&&IC[m[2]]){var s=document.createElement('span');s.className='pxk-i';s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[m[2]]+'"/></svg>';n.nodeValue=m[1];L[i].insertBefore(s,n.nextSibling);if(m[3])L[i].insertBefore(document.createTextNode(m[3]),s.nextSibling);break}}
+var T=0;function later(){clearTimeout(T);T=setTimeout(function(){requestAnimationFrame(function(){try{icons()}catch(e){}try{fix()}catch(e){}})},60)}
+window.__pxstd=function(){icons();fix()};
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-theme','data-preset']});
+document.addEventListener('transitionend',function(e){if(e.target===document.body||e.target.id==='content')later()});
+if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}catch(e){}
+later();setTimeout(later,700);
+}catch(e){}})();
+</script><!--/px-std-->
 </body></html>
