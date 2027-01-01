@@ -1,5 +1,5 @@
-/* New Year 2027 Bundle offline support: network first (so updates arrive), cache fallback (so it opens offline). */
-var CACHE = 'new-year-2027-hqzmwrtk-v1';
+/* 2027 Planner Bundle offline support: network first (so updates arrive), cache fallback (so it opens offline). */
+var CACHE = 'new-year-2027-hqzmwrtk-v2';
 var FILES = ["./", "./index.html", "./inter.woff2", "./t/planner-2027.webp", "./t/new-year-planner.webp", "./t/vision-board.webp", "./t/budget-planner.webp", "./t/habit-tracker.webp", "./t/selfcare-planner.webp", "./t/reading-journal.webp"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

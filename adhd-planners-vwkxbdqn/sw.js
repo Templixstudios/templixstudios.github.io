@@ -1,5 +1,5 @@
-/* ADHD Planner Bundle offline support: network first (so updates arrive), cache fallback (so it opens offline). */
-var CACHE = 'adhd-planners-vwkxbdqn-v1';
+/* ADHD Bundle offline support: network first (so updates arrive), cache fallback (so it opens offline). */
+var CACHE = 'adhd-planners-vwkxbdqn-v2';
 var FILES = ["./", "./index.html", "./inter.woff2", "./t/adhd-planner.webp", "./t/adhd-budget-planner.webp", "./t/adhd-new-year-planner.webp", "./t/habit-tracker.webp", "./t/cleaning-planner.webp"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
