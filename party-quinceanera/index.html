@@ -6738,4 +6738,80 @@ document.addEventListener('touchend',function(){ end(false); }); document.addEve
 .bxg .fd textarea{width:100%;border:1.5px solid color-mix(in srgb,var(--bi) 42%,var(--bs));border-radius:11px;background:var(--bs);color:var(--bi);font:500 17px/1.45 var(--body);padding:11px 14px;box-sizing:border-box;resize:vertical}
 @media(max-width:700px){.ptl>div>.x{flex:1 1 100%}.ptl .sg{flex:1}.ptp>div{flex-wrap:wrap}.ptp>div .x{flex:1 1 100%}.ptp>div .in{max-width:none;flex:1 1 100%}#content .pt-tml,#content .pt-tml.pxs-fit{grid-template-columns:1fr 1fr!important}.ptc button,.ptn{padding:9px 10px;font-size:15px}}
 </style><!--/px-helpers-css-->
+<!--px-std--><style id="px-std-css">
+/* px-std: readable text and finger-sized controls (Jan 2027) */
+html body .sidebar .nav-group{color:color-mix(in srgb,var(--on-primary,#fff) 84%,transparent)!important}
+html body .sidebar .nav-item.active{background:color-mix(in srgb,var(--on-primary,#fff) 11%,transparent)!important}
+html body .sidebar.collapsed .nav-group{color:transparent!important}
+html body .sidebar :is(.brand small,.save-hint,.save-hint span,.save-hint .linkbtn,.save-state:not(.pxu-ok)){color:color-mix(in srgb,var(--on-primary,#fff) 90%,transparent)!important}
+.pxf-badge:not(.on){opacity:1!important}
+.pxf-badge:not(.on) b{color:var(--muted)!important}
+.pxf-badge:not(.on) svg{opacity:.55}
+.pxc-i.done{opacity:1!important}
+.rowdel,.pxr button{opacity:.75!important}
+tr:hover .rowdel,tr:hover .pxr button,.rowdel:focus-visible,.pxr button:focus-visible{opacity:1!important}
+#content .rowdel{line-height:0!important;-webkit-text-fill-color:transparent;align-content:center}
+.save-hint,.save-hint .linkbtn,.pxf-badge small,.chip span,.pxg-dt small,.pxc-d small,.linkbtn,.pk-bc .pk-bv,.dx-donut-c>span,.pxn-d small,.pxm-card>span{font-size:max(11.5px,1em)}
+.save-hint,.pxf-badge small,.chip span,.pxg-dt small,.pk-bc .pk-bv,.dx-donut-c>span{font-size:11.5px!important}
+[data-pxk]:not(#x#x):not(:hover){color:var(--pxk)!important}
+[data-pxn]:not(#x#x){transition:none!important}
+.pxk-i{display:inline-grid;vertical-align:-.16em;margin:0 .3em 0 .1em}.pxk-i svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:720px){
+#content :is(select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),.addbtn,.page-cta-btn,.dx-btn,.pk-btn,.sbc-act,.bp-mp,.bp-log,.pxbt-btn,.pxbt-chip,.bk-all,.pt-ck,.pt-ti),#content .pxs-more button,#content .pxs-pager button{min-height:44px!important}
+#content .pxs-pager button{min-width:44px}
+.topbar .tb-actions>.btn{min-width:44px}
+.sidebar .save-hint .linkbtn,#content :is(.pxbt-link,.pxu-top,.pxs-title>.linkbtn){position:relative}
+.sidebar .save-hint .linkbtn::after,#content :is(.pxbt-link,.pxu-top,.pxs-title>.linkbtn)::after{content:"";position:absolute;inset:-13px -8px}
+#content :is(.selcol,.pxs-all,.chk) input[type=checkbox]{width:24px;height:24px}
+#content :is(.pxc-top,.pxy-top)>button{min-width:44px;min-height:44px}
+#content .accent-sw{width:44px;height:44px}
+#content .pxr button{width:36px!important;height:44px!important}
+#content .rowdel{width:40px!important;height:44px!important}
+#content :is(.dx-link,.pxp-nudge>button,.gj-add>button){min-height:44px}
+}
+@media (max-width:640px){
+#content .pxc-d .pxc-i{font-size:0!important;height:8px!important;min-height:0!important;padding:0!important;color:transparent!important}
+}
+@media (pointer:coarse) and (min-width:721px){
+#content :is(.pxr button,.rowdel,.dx-link,.pxc-top>button,.pxy-top>button){position:relative}
+#content :is(.rowdel,.dx-link,.pxc-top>button,.pxy-top>button)::after{content:"";position:absolute;inset:-7px -2px}
+}
+</style>
+<script id="px-std-js">
+/* keeps every label readable in every color theme: nudges only text that is too faint for its background */
+(function(){try{
+var P=function(c){var m=c.match(/rgba?\(([^)]+)\)/),a;if(m){a=m[1].split(/[ ,\/]+/).map(Number);return[a[0],a[1],a[2],a[3]===undefined?1:a[3]]}m=c.match(/color\(srgb ([^)]+)\)/);if(m){a=m[1].split(/[ \/]+/).map(Number);return[a[0]*255,a[1]*255,a[2]*255,a[3]===undefined?1:a[3]]}return null},
+L=function(c){var f=[0,1,2].map(function(i){var v=c[i]/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*f[0]+.7152*f[1]+.0722*f[2]},
+M=function(a,b,t){return[0,1,2].map(function(i){return a[i]*t+b[i]*(1-t)})},
+R=function(a,b){a=L(a);b=L(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+function fix(){
+ var old=document.querySelectorAll('[data-pxk]'),i;for(i=0;i<old.length;i++){old[i].setAttribute('data-pxn','');old[i].removeAttribute('data-pxk');old[i].style.removeProperty('--pxk')}
+ var mv=new Set();try{document.getAnimations().forEach(function(a){if(a.playState!=='finished'&&a.effect&&a.effect.target)mv.add(a.effect.target)})}catch(e){}
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),seen=new Set(),bg=new Map(),out=[],n;
+ function back(e){if(!e)return{c:[255,255,255],o:1};var g=bg.get(e);if(g!==undefined)return g;var s=getComputedStyle(e),p;
+  if(s.backgroundImage!=='none'){bg.set(e,null);return null}
+  var b=P(s.backgroundColor)||[0,0,0,0];if(b[3]>=1)g={c:b.slice(0,3),o:1};else{p=back(e.parentElement);g=p&&{c:b[3]>0?M(b,p.c,b[3]):p.c,o:p.o}}
+  if(g)g={c:g.c,o:g.o*(mv.has(e)?1:parseFloat(s.opacity))};bg.set(e,g);return g}
+ while(n=w.nextNode()){if(!/\S/.test(n.nodeValue))continue;var e=n.parentElement;if(!e||seen.has(e))continue;seen.add(e);
+  if(e.closest('svg,script,style,noscript,option,[disabled],[aria-disabled=true],.sr-only'))continue;if(!e.offsetWidth&&!e.getClientRects().length)continue;
+  var s=getComputedStyle(e),z=parseFloat(s.fontSize);if(!z)continue;var b=back(e);if(!b||b.o<.35)continue;var f=P(s.color);if(!f||!f[3])continue;
+  var big=z>=24||z>=18.6&&+s.fontWeight>=700,need=big?3.05:4.6,a=f[3]*b.o,v=M(f,b.c,a);if(R(v,b.c)>=need-.1)continue;
+  var d=L(f)>=L(b.c),ends=d?[[255,255,255],[20,20,20]]:[[20,20,20],[255,255,255]],hit=null;
+  for(var k=0;k<2&&!hit;k++){if(k&&R(M(ends[0],b.c,b.o),b.c)>=3.2){hit=ends[0];break}for(var t=.1;t<=1.001;t+=.1){var c=M(ends[k],f,t);if(R(M(c,b.c,b.o),b.c)>=need){hit=c;break}}}
+  if(!hit)hit=R(M(ends[0],b.c,b.o),b.c)>=R(M(ends[1],b.c,b.o),b.c)?ends[0]:ends[1];if(R(M(hit,b.c,b.o),b.c)<=R(v,b.c))continue;out.push([e,'rgb('+hit.map(Math.round).join(',')+')'])}
+ for(i=0;i<out.length;i++){out[i][0].setAttribute('data-pxn','');out[i][0].style.setProperty('--pxk',out[i][1]);out[i][0].setAttribute('data-pxk','')}
+ var q=document.querySelectorAll('[data-pxn]');void document.body.offsetWidth;if(q.length)getComputedStyle(q[0]).color;for(i=0;i<q.length;i++)q[i].removeAttribute('data-pxn');window.__pxn=(window.__pxn||0)+1
+}
+
+/* line icons in place of emoji in the planner's own labels; anything a buyer typed or picked is left alone */
+var IC={"🎂":"M4 21h16M5 21v-8h14v8M5 16c2 0 2 1.5 3.5 1.5S10 16 12 16s2 1.5 3.5 1.5S17 16 19 16M12 13V9M12 5.5v.1","🍽":"M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5s1-6 3-6z","🔧":"M14.5 6.5a4 4 0 0 1 5-3.9l-2.6 2.6 1.9 1.9 2.6-2.6a4 4 0 0 1-5.3 5L7.5 18.1a2 2 0 0 1-2.8-2.8l8.6-8.6","🛏":"M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-8v5M6.5 11.5v.1","💊":"M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7zM7 10l7 7","🔥":"M12 3c1 4 5 5.5 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.700 2C11.500 9 10.500 6 12 3z","🎨":"M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.300-2.500-.800-1.300 0-2.500 1.700-2.500h2.500A3.500 3.500 0 0 0 21 12.500C21 7 17 3 12 3zM7.500 11.500v.1M10 7.500v.1M15 7.500v.1","👑":"M4 18h16M4 15l-1-9 5 4 4-6 4 6 5-4-1 9z"},WH='.cc-bp,.cc-sub span,.cc-pf span,.fp-bd,.fp-wn em,.fp-wn small,.fp-wd small,.pxu-sc>small,.ft-ev>i,.fb-eqi,.gt-p small,.gt-p>span,.hl-rf,.hl-flr,.hl-fp,.dcard>.pk-btn,.dcard>.pk-btn.ghost,.rn-pc,.lp-hc>em,.lp-ring>i';
+function icons(){var L=document.querySelectorAll(WH),i,n,m;for(i=0;i<L.length;i++)for(n=L[i].firstChild;n;n=n.nextSibling)if(n.nodeType===3&&(m=n.nodeValue.match(/^(\s*\d*)(\p{Extended_Pictographic})\uFE0F?\s?([\s\S]*)$/u))&&IC[m[2]]){var s=document.createElement('span');s.className='pxk-i';s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[m[2]]+'"/></svg>';n.nodeValue=m[1];L[i].insertBefore(s,n.nextSibling);if(m[3])L[i].insertBefore(document.createTextNode(m[3]),s.nextSibling);break}}
+var T=0;function later(ms){clearTimeout(T);T=setTimeout(function(){requestAnimationFrame(function(){try{icons()}catch(e){}try{fix()}catch(e){}})},typeof ms==='number'?ms:60)}
+window.__pxstd=function(){icons();fix()};
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-theme','data-preset']});
+['animationend','animationcancel','transitionend'].forEach(function(k){document.addEventListener(k,function(e){if(k!=='transitionend'||/color|opacity/.test(e.propertyName))later(k==='transitionend'?250:60)},true)});
+if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}catch(e){}
+later();setTimeout(later,700);
+}catch(e){}})();
+</script><!--/px-std-->
 </body></html>
