@@ -1,5 +1,5 @@
 /* New Year Goals Planner offline support: network first (so updates arrive), cache fallback (so it opens offline). */
-var CACHE = 'new-year-planner-v2';
+var CACHE = 'new-year-planner-v3';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
