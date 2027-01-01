@@ -8356,7 +8356,7 @@ function fix(){
   var b=P(s.backgroundColor)||[0,0,0,0];if(b[3]>=1)g={c:b.slice(0,3),o:1};else{p=back(e.parentElement);g=p&&{c:b[3]>0?M(b,p.c,b[3]):p.c,o:p.o}}
   if(g)g={c:g.c,o:g.o*(mv.has(e)?1:parseFloat(s.opacity))};bg.set(e,g);return g}
  while(n=w.nextNode()){if(!/\S/.test(n.nodeValue))continue;var e=n.parentElement;if(!e||seen.has(e))continue;seen.add(e);
-  if(e.closest('svg,script,style,noscript,option,[disabled],[aria-disabled=true],.sr-only'))continue;if(!e.offsetWidth&&!e.getClientRects().length)continue;
+  if(e.closest('svg,script,style,noscript,option,[disabled],[aria-disabled=true],.sr-only,.ds.on>*'))continue;if(!e.offsetWidth&&!e.getClientRects().length)continue;
   var s=getComputedStyle(e),z=parseFloat(s.fontSize);if(!z)continue;var b=back(e);if(!b||b.o<.35)continue;var f=P(s.color);if(!f||!f[3])continue;
   var big=z>=24||z>=18.6&&+s.fontWeight>=700,need=big?3.05:4.6,a=f[3]*b.o,v=M(f,b.c,a);if(R(v,b.c)>=need-.1)continue;
   var d=L(f)>=L(b.c),ends=d?[[255,255,255],[20,20,20]]:[[20,20,20],[255,255,255]],hit=null;
